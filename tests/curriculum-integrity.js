@@ -159,6 +159,7 @@ for (const lesson of Object.values(D.lessons)) {
     } else if (q.t === 'order') {
       assert.ok(Array.isArray(q.tiles) && Array.isArray(q.a), label + ' 排列題資料格式錯誤');
       assert.ok(q.tiles.every((tile) => typeof tile === 'string' && tile.trim()), label + ' 排列題有空白字塊');
+      assert.equal(new Set(q.tiles.map(normalize)).size, q.tiles.length, label + ' 排列題不可使用完全相同的字塊，避免介面無法分別選取');
       assert.ok(sameMultiset(q.tiles, q.a), label + ' 正解與可用字塊不一致');
       (q.alts || []).forEach((alt) => assert.ok(sameMultiset(q.tiles, alt), label + ' 合理替代答案與字塊不一致'));
     } else if (q.t === 'match') {
@@ -167,6 +168,8 @@ for (const lesson of Object.values(D.lessons)) {
         assert.ok(Array.isArray(pair) && pair.length === 2, label + ' 配對項目格式錯誤');
         pair.forEach((value) => assert.ok(typeof value === 'string' && value.trim(), label + ' 配對項目為空'));
       });
+      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[0])).size, q.pairs.length, label + ' 配對題左側項目不可重複');
+      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[1])).size, q.pairs.length, label + ' 配對題右側選項不可重複');
     }
   });
 
