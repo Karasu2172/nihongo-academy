@@ -127,6 +127,8 @@ n1Ids.forEach((id) => {
     const question = lesson.quiz[10 + index];
     assert.ok(Array.isArray(question.ok) && question.ok.length > 0, id + ' 第 ' + (index + 1) + ' 題必須有有效填空答案');
     assert.ok(question.q.includes('＿＿'), id + ' 填空題必須保留空格');
+    assert.ok(form.jp.includes(question.ok[0]), id + ' 第 ' + (index + 1) + ' 題填空答案必須存在於原始例句');
+    assert.equal(question.q, '補上句型：' + form.jp.replace(question.ok[0], '＿＿'), id + ' 填空位置必須精確對應原始例句');
   });
   lesson.quiz.forEach((question, index) => {
     if (question.t === 'mc' || question.t === 'listen') {
