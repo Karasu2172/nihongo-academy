@@ -132,6 +132,28 @@ assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.slice(0, 4).some((ques
 assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.slice(8, 10).some((question) => question.a !== 0)), 'N3 後 20 堂聽力題不可全部固定第一個選項為正解');
 assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz[13].a !== 0), 'N3 後 20 堂總結題不可全部固定第一個選項為正解');
 assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.filter((question) => question.t === 'tf' && question.a === true).length >= 2), 'N3 是非題答案分布不可一律只有一題為正確');
+generatedN3Lessons.forEach((lesson) => {
+  lesson.forms.forEach((form, index) => {
+    const question = lesson.quiz[index];
+    assert.equal(question.t, 'mc', lesson.id + ' 第 ' + (index + 1) + ' 題必須對應一組文法例句');
+    assert.equal(question.opts[question.a], lesson.classes[index][2], lesson.id + ' 第 ' + (index + 1) + ' 題正解必須對應該句型功能');
+  });
+  [0, 1].forEach((formIndex) => {
+    const question = lesson.quiz[8 + formIndex];
+    assert.equal(question.t, 'listen', lesson.id + ' 聽力題型索引錯誤');
+    assert.equal(question.say, lesson.forms[formIndex].kana, lesson.id + ' 聽力音檔文字必須對應本課假名');
+    assert.equal(question.opts[question.a], lesson.forms[formIndex].zh, lesson.id + ' 聽力正解必須對應例句翻譯');
+    const input = lesson.quiz[6 + formIndex];
+    assert.equal(input.t, 'input', lesson.id + ' 造句題型索引錯誤');
+    assert.ok(input.ok.includes(lesson.forms[formIndex].jp), lesson.id + ' 造句題可接受答案必須包含本課示範句');
+  });
+  assert.deepEqual(
+    Array.from(lesson.quiz[10].pairs),
+    Array.from(lesson.forms.map((form, index) => [form.k, lesson.classes[index][2]])),
+    lesson.id + ' 配對題必須完整對應四組文法功能'
+  );
+});
+
 
 const n3AttachmentChecks = [
   [D.lessons.n3_13, '普通形＋のに対して', 'N3-13 對比句型必須區分動詞／い形容詞與な形容詞接續'],
@@ -162,6 +184,16 @@ const n3IntegratedReading = D.lessons.n3_24.reading;
 assert.ok(n3IntegratedReading && n3IntegratedReading.jp && n3IntegratedReading.kana && n3IntegratedReading.zh, 'N3-24 必須提供完整日文、假名與中文短文');
 assert.ok(!Array.from(n3IntegratedReading.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), 'N3-24 閱讀短文假名欄不可混入漢字');
 assert.ok(D.lessons.n3_24.quiz.slice(0, 4).every((question) => question.q.startsWith('閱讀短文：')), 'N3-24 前四題必須檢查篇章理解，不可只有句型辨識');
+const readingAnswers = [
+  '語言與生活習慣的差異',
+  '居民開設日語教室',
+  '隨著學習進展而逐漸發生變化',
+  '存在差異也不代表無法互相理解'
+];
+D.lessons.n3_24.quiz.slice(0, 4).forEach((question, index) => {
+  assert.equal(question.opts[question.a], readingAnswers[index], 'N3-24 閱讀題 ' + (index + 1) + ' 正解必須與短文內容一致');
+});
+
 
 const n3EighteenAppearance = D.lessons.n3_18.forms.find((form) => form.k === '樣態辨析');
 assert.ok(n3EighteenAppearance && n3EighteenAppearance.kana === 'このけーきはおいしそうです', 'N3-18 樣態そうだ例句必須提供正確假名讀音');
