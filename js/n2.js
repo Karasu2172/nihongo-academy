@@ -365,7 +365,7 @@ const makeN2Quiz=(forms,classes,summary)=>{
  const tokenAt=index=>String(forms[index][3]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim();
  const fill=index=>{
   const token=tokenAt(index);
-  const example=forms[index][1];
+  const example=forms[index][0];
   return ['input','補上句型：'+(token&&example.includes(token)?example.replace(token,'＿＿'):example),[token],'依本課例句與接續形式填入核心句型。'];
  };
  return [
@@ -373,8 +373,8 @@ const makeN2Quiz=(forms,classes,summary)=>{
   ['mc','選出例句的正確意思：「'+forms[1][0]+'」',translations,1,'此題檢查第二組核心句型的語意。'],
   ['mc','「'+classes[0][0]+'」最接近哪個功能？',grammarFunctions,0,'依本課第一個句型的功能說明判斷。'],
   ['mc','「'+classes[1][0]+'」最接近哪個功能？',grammarFunctions,1,'依本課第二個句型的功能說明判斷。'],
-  ['tf','「'+forms[0][1]+'」可用來表達「'+forms[0][3]+'」。',true,'例句與中文意思相互對應。'],
-  ['tf','「'+forms[1][1]+'」可用來表達「'+forms[1][3]+'」。',true,'例句與中文意思相互對應。'],
+  ['tf','「'+forms[0][0]+'」可用來表達「'+forms[0][3]+'」。',true,'例句與中文意思相互對應。'],
+  ['tf','「'+forms[1][0]+'」可用來表達「'+forms[1][3]+'」。',true,'例句與中文意思相互對應。'],
   ['tf','「'+classes[0][0]+'」的核心功能是「'+classes[1][2]+'」。',false,'本課兩個句型的語意焦點不同。'],
   ['tf','「'+classes[1][0]+'」的核心功能是「'+classes[0][2]+'」。',false,'本課兩個句型的語意焦點不同。'],
   ['listen',forms[0][2],translations,0,'聽辨第一組核心句型。'],
