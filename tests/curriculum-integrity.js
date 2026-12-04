@@ -27,6 +27,7 @@ vm.createContext(sandbox);
   'js/n4g.js',
   'js/n4h.js',
   'js/n3.js',
+  'js/n3b.js',
   'js/basics.js',
   'js/practice.js',
   'js/grammar.js'
@@ -40,7 +41,7 @@ const G = sandbox.GRAMMAR_GRAPH;
 assert.ok(G && Array.isArray(G.levels) && Array.isArray(G.nodes), '文法知識圖譜未正確載入');
 assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程');
 assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
-assert.equal(G.counts.n3, 4, '知識圖譜必須完整連結首批 4 個 N3 課程');
+assert.equal(G.counts.n3, 24, '知識圖譜必須完整連結 24 個 N3 課程');
 assert.equal(G.nodes.length, 64, '目前知識圖譜應有 64 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
@@ -77,16 +78,16 @@ const lessonIds = Object.keys(D.lessons);
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
 const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
 const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
-const n3Ids = Array.from({ length: 4 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
+const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 79, '課程總數應為 79 堂');
+assert.equal(lessonIds.length, 99, '課程總數應為 99 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-01～N4-37');
 
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
-assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-04');
+assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-24');
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
 
 const moraQuestion = D.lessons.b09.quiz.find((q) => q.q === '「きって」共有幾拍？');
@@ -292,11 +293,11 @@ for (const lesson of Object.values(D.lessons)) {
 assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
 assert.equal(questionCounts.n5, 319, 'N5 測驗題數應為 319 題');
 assert.equal(questionCounts.n4, 555, 'N4 測驗題數應為 555 題');
-assert.equal(questionCounts.n3, 48, '首批 N3 測驗題數應為 48 題');
-assert.equal(questionCounts.total, 1072, '總測驗題數應為 1072 題');
+assert.equal(questionCounts.n3, 288, 'N3 測驗題數應為 288 題');
+assert.equal(questionCounts.total, 1312, '總測驗題數應為 1312 題');
 
 console.log('Nihongo Academy curriculum integrity: PASS');
-console.log('Lessons: 79 (beginner 15, N5 23, N4 37, N3 4)');
-console.log('Quiz items: 1072 (beginner 150, N5 319, N4 555, N3 48)');
+console.log('Lessons: 99 (beginner 15, N5 23, N4 37, N3 24)');
+console.log('Quiz items: 1312 (beginner 150, N5 319, N4 555, N3 288)');
 console.log('Scenarios: 18 (dialogue lines and comprehension questions validated)');
 console.log('All course references, vocabulary links, question structures, answer keys, explanations, scenario data and category minimums: PASS');
