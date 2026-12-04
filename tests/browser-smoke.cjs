@@ -172,6 +172,7 @@ async function main() {
     await page.locator('button[data-act="next"]').click();
     const formCount = await page.evaluate((lessonId) => window.DATA.lessons[lessonId].forms.length, id);
     assert.equal(await page.locator('.fc').count(), formCount, id + ' 文法卡片數量不符');
+    if (id.startsWith('n3_') && Number(id.slice(4)) >= 5) assert.ok((await page.locator('#app').innerText()).includes('易混淆觀念'), id + ' 應顯示易混淆觀念區塊');
 
     // Stage 3: shadowing and output.
     await page.locator('button[data-act="next"]').click();
@@ -186,6 +187,7 @@ async function main() {
     for (let i = 0; i < count; i++) await answerQuestion(page, id, i);
 
     assert.ok((await page.locator('#app').innerText()).includes('100%'), id + ' 全答對後應顯示 100%');
+    if (id === 'n3_24') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N3 課程'), '完成 N3-24 後應顯示正確級別的完成訊息');
     await page.locator('button[data-act="resdone"]').click();
   }
 
