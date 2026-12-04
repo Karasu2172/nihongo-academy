@@ -27,9 +27,10 @@ Safari 開啟網址 › 分享 › 加入主畫面。首次需連網，之後可
 - G22：全範圍自製綜合模擬。
 - 每堂包含情境、詞彙、教學例句、常見錯誤、練習與測驗；G19～G21 另有加強題。
 - N5 合計 22 堂、302 題（依目前課程資料生成）；通過條件：總分 ≥75%，且每個考核分類 ≥50%。
-## 部署方式（二選一，不要同時使用）
-- 方式 A（目前 repo 內有 workflow）：Settings › Pages › Source 選 **GitHub Actions**。
-- 方式 B：Source 選 **Deploy from a branch**（main / root），並刪除 `.github/workflows/pages.yml`，否則 workflow 會顯示失敗（網站本身仍會更新）。
+## 部署方式
+目前 repository 的預設分支是 `main`，目前專案根目錄沒有 `.github/workflows` 部署 workflow。若使用 GitHub Pages 的 Branch 部署方式，請在 Settings › Pages 選 **Deploy from a branch**，Branch 選 `main`，Folder 選 `/(root)`。若未來加入 GitHub Actions workflow，再依該 workflow 調整設定；不要同時啟用兩種部署方式。
+
+N5 擴充目前先提交於 `ui-2.0-industrial-orange` 分支；合併到 `main` 前，不會自動反映在以 `main` 部署的網站。
 ## 後續擴充（不屬於目前 N5 課程清單）
 Boss 挑戰、更多實戰情境、語音辨識與自動口說評分仍可獨立擴充；目前聽力與跟讀使用裝置日文語音合成，不等同真人錄音或發音評分。
 N4～N1 尚未開始（大綱中不放空殼）。
