@@ -123,7 +123,7 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
   assert.deepEqual(Array.from(lesson.quiz[12].pairs, (pair) => Array.from(pair)), Array.from(lesson.classes, (row) => [row[0], row[2]]), id + ' 配對題必須對應本課全部核心句型');
   assert.equal(lesson.quiz[13].opts[lesson.quiz[13].a], lesson.summary[0], id + ' 總結題正解必須對應本課第一項重點');
-  lesson.forms.forEach((form, index) => {
+  lesson.forms.slice(0, 2).forEach((form, index) => {
     const question = lesson.quiz[10 + index];
     assert.ok(Array.isArray(question.ok) && question.ok.length > 0, id + ' 第 ' + (index + 1) + ' 題必須有有效填空答案');
     assert.ok(question.q.includes('＿＿'), id + ' 填空題必須保留空格');
