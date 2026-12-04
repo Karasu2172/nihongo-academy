@@ -1,36 +1,114 @@
-# 日本語學院・Nihongo Academy（PWA）
+# 日本語學院・Nihongo Academy
 
-純 HTML/CSS/JS，免費、無伺服器；學習資料只存在你的裝置（localStorage）。
+以繁體中文教學的日語學習 PWA。使用 HTML、CSS、JavaScript，無需後端；學習資料保存在使用者裝置的 LocalStorage。
+
+## 目前課程範圍
+
+| 學習路線 | 課程 | 測驗 |
+|---|---:|---:|
+| 入門：文字、發音、基礎詞彙 | 15 堂 | 150 題 |
+| JLPT N5 學習課程 | 22 堂（G01～G22） | 302 題 |
+| JLPT N4 學習課程 | 10 堂（N4-01～N4-10） | 150 題 |
+| **目前已實作** | **47 堂** | **602 題** |
+
+入門課程與 JLPT 級別是不同學習路線。入門課程不會鎖住 N5；N4 則需完成 N5 後解鎖。
+
+目前 N5 內容涵蓋名詞句、助詞、數字與時間、形容詞、動詞變化、指示詞、存在句、疑問詞、基礎漢字、閱讀、聽力及自製綜合練習。N4 已完成第一階段的辭書形、普通形、可能形、意向形、計畫表達，以及經驗句、活動列舉、同時動作、嘗試與事先準備，共十堂課。課程與題目為自行編寫的教學內容，不是官方 JLPT 試題，也不代表官方考試分數。
+
+課程測驗通過條件：總正確率至少 75%，且每個考核分類至少 50%。
+
+## 專案結構
+
+- `index.html`：入口與 JavaScript 載入順序。
+- `css/style.css`：介面與響應式樣式。
+- `js/data.js`：共用資料、G01～G03、單字及初始課程目錄。
+- `js/n5b.js`：G04～G05。
+- `js/n5c.js`：G06～G07。
+- `js/n5d.js`：G08～G22 與 N5 課程順序。
+- `js/n4.js`：N4-01～N4-05，建立 N4 課程目錄與前五堂課。
+- `js/n4b.js`：N4-06～N4-08，經驗句、活動列舉與同時動作。
+- `js/n4c.js`：N4-09～N4-10，嘗試與事先準備。
+- `js/basics.js`：入門 b01～b15。
+- `js/app.js`：課程、測驗、XP、複習、學習紀錄及介面邏輯。
+- `service-worker.js`：PWA 快取與離線支援。
+- `tests/curriculum-integrity.js`：課程資料與測驗結構完整性檢查。
 
 ## 本機測試
-`python3 -m http.server 8080` 後開 http://localhost:8080 （雙擊 index.html 無法使用 Service Worker）。
+
+需要安裝 Node.js。於專案根目錄執行：
+
+```bash
+node tests/curriculum-integrity.js
+```
+
+此檢查會驗證課程數量、課程目錄引用、單字連結、教學欄位、例句拆解、題型結構、選項與答案索引、解析、考核分類題數，以及總題數。
+
+瀏覽器互動測試使用 Playwright，可在本機依序執行：
+
+```bash
+npm install --no-save playwright@1.56.1
+npx playwright install chromium
+python3 -m http.server 8080
+```
+
+另開終端機執行：
+
+```bash
+node tests/browser-smoke.cjs
+```
+
+此測試會以 Chromium 行動版尺寸與桌面尺寸走過 47 堂課及全部 602 題，並檢查解鎖、批改、XP、成就、LocalStorage、版面溢位及 PWA 離線入口。行動版是瀏覽器模擬，不等同 iPhone Safari 真機測試。
+
+## 自動完整性檢查
+
+`.github/workflows/curriculum-integrity.yml` 會在推送至指定分支及建立指向 `main` 或 `ui-2.0-industrial-orange` 的 Pull Request 時，自動執行課程完整性與 Playwright 瀏覽器冒煙測試。這是品質檢查 workflow，不負責部署 GitHub Pages；網站仍使用下方的 Branch 部署設定。
+
+若要測試 PWA 與 Service Worker，請使用本機 HTTP 伺服器，不要直接雙擊 `index.html`：
+
+```bash
+python3 -m http.server 8080
+```
+
+再以瀏覽器開啟 `http://localhost:8080`。
 
 ## GitHub Pages 部署
-1. 建立 Public repo，上傳全部檔案（index.html、css、js、icons、manifest.json、service-worker.js；`.github` 若上傳不到可略過）。
-2. Settings › Pages：Source 選 GitHub Actions；若沒上傳 workflow，改選 Deploy from a branch › main › / (root)。
-3. 網址：`https://<帳號>.github.io/<repo名>/`。所有資源皆為相對路徑，子路徑可用。
 
-## iPhone 安裝
-Safari 開啟網址 › 分享 › 加入主畫面。首次需連網，之後可離線。
+目前採用 GitHub Pages 的 Branch 部署方式：
 
-## 備份
-個人中心：匯出 JSON；若 iPhone 下載沒反應，用「複製備份文字」存到備忘錄，再用「從文字匯入」。
+1. Repository Settings → Pages。
+2. Source 選擇 **Deploy from a branch**。
+3. Branch 選擇 `ui-2.0-industrial-orange`，資料夾選 `/(root)`。
+4. 儲存後等待 Pages 部署完成。
 
-## 新增課程
-`js/data.js`（g01～g03）、`js/n5b.js`（g04～g05 與 N5 大綱）、`js/n5c.js`（g06～g07）：新增 `D.lessons.gXX`、加入 `D.order` 與 `D.curriculum`。
-更新網站後需開 App 兩次才見新版；要強制更新請改 `service-worker.js` 的 `nihongo-v5`。
+目前根目錄沒有 GitHub Actions Pages 部署 workflow。不要在沒有確認的情況下切換成 Actions 部署。
 
-## N5 目前進度（22 堂可學）
-- G01～G07：動詞基本變化、名詞句、助詞、數字時刻、形容詞、て形、ない形。
-- G08～G18：は・が、助詞擴充、日期星期、數量詞與價格、比較、辭書形、願望邀請、請求許可禁止、指示詞、存在句、疑問詞。
-- G19～G21：基礎漢字、短文閱讀、日常聽力。
-- G22：全範圍自製綜合模擬。
-- 每堂包含情境、詞彙、教學例句、常見錯誤、練習與測驗；G19～G21 另有加強題。
-- N5 合計 22 堂、302 題（依目前課程資料生成）；通過條件：總分 ≥75%，且每個考核分類 ≥50%。
-## 部署方式
-目前 repository 的預設分支是 `main`，目前專案根目錄沒有 `.github/workflows` 部署 workflow。若使用 GitHub Pages 的 Branch 部署方式，請在 Settings › Pages 選 **Deploy from a branch**，Branch 選 `main`，Folder 選 `/(root)`。若未來加入 GitHub Actions workflow，再依該 workflow 調整設定；不要同時啟用兩種部署方式。
+網站使用相對路徑，支援 GitHub Pages 專案子路徑部署。
 
-N5 擴充目前先提交於 `ui-2.0-industrial-orange` 分支；合併到 `main` 前，不會自動反映在以 `main` 部署的網站。
-## 後續擴充（不屬於目前 N5 課程清單）
-Boss 挑戰、更多實戰情境、語音辨識與自動口說評分仍可獨立擴充；目前聽力與跟讀使用裝置日文語音合成，不等同真人錄音或發音評分。
-N4～N1 尚未開始（大綱中不放空殼）。
+## iPhone 安裝與更新
+
+1. 使用 iPhone Safari 開啟 GitHub Pages 網址。
+2. 點選分享 → 加入主畫面。
+3. 首次載入需要網路；快取完成後可使用已快取內容離線瀏覽。
+
+每次修改會影響離線內容的靜態資源時，需同步更新 `service-worker.js` 的快取版本字串與快取檔案清單。更新後應在連網狀態重新開啟網站／App，確認新版已載入。**不要清除網站資料或 LocalStorage 來處理版本更新。**
+
+## 學習資料與備份
+
+- LocalStorage key：`nihongo-academy-v1`。
+- XP、課程完成狀態、測驗紀錄、複習排程與個人設定都保存在裝置端。
+- 修改資料結構時，必須保留既有 key 與向後相容性；不得在一般更新中重設使用者資料。
+- 可在個人中心匯出 JSON 備份，必要時再匯入還原。
+
+## 新增與維護課程
+
+1. 確認課程 ID、課程目錄與解鎖順序。
+2. 保持課程資料符合 `app.js` 使用的欄位格式。
+3. 每題必須有明確題幹、正確答案、解析與考核分類。
+4. 選擇題不可有空白或重複選項；輸入題要列出合理且有限的可接受答案。
+5. 每個考核分類至少配置兩題，避免單題決定整個分類是否通過。
+6. 修改課程後執行 `node tests/curriculum-integrity.js`，並另做瀏覽器互動測試。
+7. 不要改動 `nihongo-academy-v1`，也不要以清除快取或 LocalStorage 作為一般更新方式。
+
+## 後續開發原則
+
+目前優先完善入門、N5 與 N4 教學品質，再依序擴充 N4、N3、N2、N1。JLPT 專用考試中心待所有級別課程完成並經品質檢查後再開發。

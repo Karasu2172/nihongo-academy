@@ -64,7 +64,7 @@ return h+`<button class="btn full" data-act="resdone">完成</button>`}
 function startLesson(id,resume){const l=S.last&&resume?S.last:null;L={id,stage:l?l.stage:0,max:l?l.max:0,elapsed:l?l.elapsed:0,zh:false,flip:l?l.flip:[],sz:{}};V={type:'lesson'};render()}
 const tm=()=>{const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');return f(L.elapsed)+' / 30:00'};
 const vl=z=>z.vocab.map(id=>D.vocab.find(v=>v.id===id));
-const unlocked=id=>{const i=D.order.indexOf(id);return i<=0||!!S.done[D.order[i-1]]};
+const unlocked=id=>{const order=String(id).startsWith('n4_')?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&String(id).startsWith('n4_'))return D.order.every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
 const learned=()=>D.vocab.filter(v=>S.srs[v.id]);
 const sbtn=t=>`<button class="spk" data-say="${t}">🔊</button>`;
 function lessonV(){const z=D.lessons[L.id],st=L.stage,N=['情境輸入','單字與聽音','文法教學','跟讀與輸出','測驗與總結'],M=[8,6,6,6,4];
@@ -72,14 +72,14 @@ let h=`<div class="top"><button class="ghost" data-act="pause">⏸ 暫停</butto
 h+=[s0,s1,s2,s3,s4][st](z);
 return h+`<div class="foot">${st>0?'<button class="btn ghost" data-act="prev">← 上一階段</button>':''}${st<4?'<button class="btn" data-act="next">下一階段 →</button>':''}</div>`}
 const s0=z=>`<div class="card"><h3>${z.sceneTitle}</h3><p class="mut">先聽、先猜，再看中文。</p>${z.scene.map((l,i)=>`<div class="bub ${i%2?'b':'a'}">${sbtn(l.kana)}<div><div class="jp">${esc(l.jp)}</div><div class="kana">${l.kana}</div><div class="zh ${L.zh?'':'hid'}">${l.zh}</div></div></div>`).join('')}<button class="btn ghost sm" data-act="zh">${L.zh?'隱藏':'顯示'}中文</button></div>
-<div class="card"><h3>${z.formTitle}</h3><div class="f2">${z.forms.map(f=>`<div class="fc ${f.c}"><span class="mut">${f.k}</span><div class="jp">${f.jp}</div><div class="kana">${f.kana}</div><div class="ro">${f.ro}・${f.zh}</div><div class="mut">${f.how}</div>${sbtn(f.kana)}</div>`).join('')}</div><p class="mut">${z.formNote}</p></div>`;
+<div class="card"><h3>${z.formTitle}</h3><div class="f2">${z.forms.map(f=>`<div class="fc ${f.c}"><span class="mut">${f.k}</span><div class="jp">${f.jp}</div><div class="kana">${f.kana}</div><div class="ro">${f.ro?esc(f.ro)+'・':''}${esc(f.zh)}</div><div class="mut">${f.how}</div>${sbtn(f.kana)}</div>`).join('')}</div><p class="mut">${z.formNote}</p></div>`;
 const s1=z=>`<div class="card"><h3>單字與聽音</h3><p class="mut">先想意思，再點卡片翻面。已翻 <b id="fc">${L.flip.length}</b>/${z.vocab.length}</p><div class="vgrid">${vl(z).map((v,i)=>`<div class="vc ${L.flip.includes(i)?'on':''}" data-act="flip" data-i="${i}"><div class="f"><div class="jp">${v.jp}</div><div class="mut">點一下看答案</div></div><div class="b"><b>${v.zh}</b><div class="kana">${v.kana}</div><div class="ro">${v.ro?esc(v.ro)+'・':''}${esc(v.cat)}</div><div class="exs">${v.ex}<br>${v.exzh}</div></div>${sbtn(v.kana)}</div>`).join('')}</div></div>`;
-const s2=z=>`<div class="card"><h3>句子結構</h3>${z.sentences.map(s=>`<div style="margin:10px 0 16px"><div class="row">${sbtn(s.kana)}<div>${s.parts.map(p=>`<span class="chip ${p[2]}">${p[0]}<small>${p[1]}</small></span>`).join('')}</div></div><div class="kana">${s.kana}</div><div class="ro">${s.ro}</div><div>${s.zh}</div></div>`).join('')}<p class="mut">${z.timeNote}</p></div>
+const s2=z=>`<div class="card"><h3>句子結構</h3>${z.sentences.map(s=>`<div style="margin:10px 0 16px"><div class="row">${sbtn(s.kana)}<div>${s.parts.map(p=>`<span class="chip ${p[2]}">${p[0]}<small>${p[1]}</small></span>`).join('')}</div></div><div class="kana">${s.kana}</div>${s.ro?`<div class="ro">${esc(s.ro)}</div>`:''}<div>${s.zh}</div></div>`).join('')}<p class="mut">${z.timeNote}</p></div>
 <div class="card"><h3>❌ 常見錯誤</h3>${z.wrong.map(w=>`<p><span class="bad">✗ ${w[0]}</span> → <span class="good">✓ ${w[1]}</span><br><span class="mut">${w[2]}</span></p>`).join('')}</div>
 <div class="card"><h3>${z.tblTitle}</h3><table>${z.classes.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}<br><span class="mut">${c[2]}</span></td></tr>`).join('')}</table><p class="mut">${z.classNote}</p></div>${(z.extra||[]).map(x=>`<div class="card"><h3>${x[0]}</h3><table>${x[1].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<br><span class="mut">${r[2]}</span></td></tr>`).join('')}</table>${x[2]?`<p class="mut">${x[2]}</p>`:''}</div>`).join('')}`;
 const s3=z=>`<div class="card"><h3>跟讀與輸出</h3><p class="mut">1 聽原音 → 2 看日文 → 3 隱藏中文再聽 → 4 出聲跟讀 → 5 自我評估。本 App 無法評分發音，以你的自我評估為準。</p>${z.sentences.map((s,i)=>{const r=S.shadow[z.id+i];return`<div class="card"><div class="row">${sbtn(s.kana)}<div class="jp">${s.jp}</div></div><div class="zh ${L.sz[i]?'':'hid'}">${s.zh}</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="szh" data-i="${i}">${L.sz[i]?'隱藏':'顯示'}中文</button><button class="btn sm" data-act="rate" data-i="${i}" data-v="ok">✅ 我跟讀了</button><button class="btn ghost sm" data-act="rate" data-i="${i}" data-v="redo">🔁 要重練</button></div><div class="mut">${r=='ok'?'已標記：可以':r=='redo'?'已標記：需要重練':'尚未自評'}</div></div>`}).join('')}</div>`;
 const s4=z=>{const r=S.results[z.id],types=String(z.id).startsWith('b')?'混合題型（單選與輸入）':'混合題型（含聽力、輸入、排列）';return`<div class="card"><h3>測驗與總結</h3><p>${z.quiz.length} 題・${types}。先全部作答，再統一批改。</p>${r?`<p class="mut">上次：${r.c}/${r.t}　${r.pass?'✅ 已通過':'未通過'}</p>`:''}<button class="btn full" data-act="startq">開始測驗</button></div><div class="card"><h3>本堂重點</h3>${z.summary.map(s=>`<p>・${s}</p>`).join('')}</div>`};
-const nextMsg=id=>{if(String(id).startsWith('b'))return'入門課程已完成。JLPT N5 可直接開始，兩條學習路線互不設限。';const n=D.order[D.order.indexOf(id)+1];return n?'下一堂「'+D.lessons[n].title.split('：')[1]+'」已解鎖。':'目前已開放的 N5 課程都完成了；後續課程尚未製作，請用複習與挑戰練習。'};
+const nextMsg=id=>{if(String(id).startsWith('b'))return'本堂入門課程已完成。入門與 JLPT N5 是獨立學習路線，可依自己的進度選擇。';const n=D.order[D.order.indexOf(id)+1];return n?'下一堂「'+D.lessons[n].title.split('：')[1]+'」已解鎖。':'已完成目前所有 N5 課程。後續級別將逐步開發；現在可透過複習與挑戰鞏固已學內容。'};
 function lessonQuizEnd(res){const z=D.lessons[L.id],f={};res.forEach(r=>(r.q.form||[]).forEach(k=>{const o=f[k]||(f[k]={c:0,t:0});o.t++;if(r.ok)o.c++}));
 const c=res.filter(r=>r.ok).length,t=res.length,pass=c/t>=.75&&Object.values(f).every(o=>o.c/o.t>=.5);
 S.results[z.id]={c,t,pass,date:today(),f};S.hist.unshift({id:z.id,title:z.title,date:today(),c,t});S.hist=S.hist.slice(0,30);
@@ -116,13 +116,19 @@ function home(){
       </div>`;
   }else{
     const next=D.order.find(id=>!S.done[id]);
-    if(next&&D.lessons[next]){
+    const nextN4=(D.orderN4||[]).find(id=>!S.done[id]);
+    const beginnerNext=D.curriculum.flatMap(s=>s.units.flatMap(u=>u.lessons))
+      .find(item=>item&&item.id&&item.id.startsWith('b')&&!S.done[item.id]);
+    const nextId=next||nextN4||(beginnerNext&&beginnerNext.id);
+    if(nextId&&D.lessons[nextId]){
+      const isN5=nextId.startsWith('g');
+      const isN4=nextId.startsWith('n4_');
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
-          <div class="ef-mission-title">${esc(D.lessons[next].title)}</div>
-          <div class="ef-mission-meta">N5 課程 · 建議學習 30 分鐘</div>
-          <button class="btn full" data-act="start" data-id="${next}">
+          <div class="ef-mission-title">${esc(D.lessons[nextId].title)}</div>
+          <div class="ef-mission-meta">${isN5?'N5 課程':isN4?'N4 課程':'入門課程'} · 建議學習 30 分鐘</div>
+          <button class="btn full" data-act="start" data-id="${nextId}">
             開始課程 <span>→</span>
           </button>
         </div>`;
@@ -130,7 +136,7 @@ function home(){
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">DAILY OPERATION / 今日任務</div>
-          <div class="ef-mission-title">今日課程已完成</div>
+          <div class="ef-mission-title">目前所有課程已完成</div>
           <div class="ef-mission-meta">繼續複習，鞏固已學內容。</div>
           <button class="btn full" data-act="tab" data-t="review">
             前往複習 <span>→</span>
@@ -140,15 +146,16 @@ function home(){
   }
 
   const hist=S.hist.slice(0,3);
-  const completed=D.order.filter(id=>S.done[id]).length;
-  const total=D.order.length;
+  const allOrder=[...D.order,...(D.orderN4||[])];
+  const completed=allOrder.filter(id=>S.done[id]).length;
+  const total=allOrder.length;
 
   return `
   <div class="ef-home">
 
     <header class="ef-header">
       <div>
-        <div class="ef-kicker">EDUCATION SYSTEM / N5 PROGRAM</div>
+        <div class="ef-kicker">EDUCATION SYSTEM / JAPANESE LEARNING PROGRAM</div>
         <div class="ef-brand">日本語學院</div>
       </div>
       <div class="ef-header-mark">
@@ -374,7 +381,7 @@ function course(){
       </header>
 
       <section class="ef-course-overview">
-        <div class="ef-kicker">LEARNING PROGRAM / N5</div>
+        <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + N5</div>
         <div class="ef-course-overview-title">日本語課程總覽</div>
         <div class="ef-course-overview-stats">
           <div>
@@ -643,7 +650,7 @@ function challenge(){
   </div>`;
 }
 
-const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5（尚未開放）',()=>false],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
+const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
 function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
 function profile(){
 const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};
@@ -718,7 +725,7 @@ return`<div class="ef-profile">
         </div>`;
       }).join('')}
     </div>
-    <p class="ef-profile-note">能力數據依實際作答紀錄計算。漢字與閱讀尚未開放完整題目。</p>
+    <p class="ef-profile-note">能力數據依實際作答紀錄計算；漢字、閱讀與聽力題型會隨課程內容持續擴充。</p>
   </section>
 
   <section class="ef-profile-section">
