@@ -112,6 +112,13 @@ async function main() {
   }
   assert.ok((await page.locator('#app').innerText()).includes('LISTENING RESULT'), '聽力挑戰應顯示成績摘要');
   await page.locator('button[data-act="resdone"]').click();
+  const mixedSample = await page.evaluate(() => window.__NA.buildComprehensiveQuiz());
+  assert.equal(mixedSample.length, 20, '跨課程抽題應提供 20 題');
+  const sampledLessonIds = mixedSample.map((q) => q._id.split(':')[1]);
+  assert.equal(new Set(sampledLessonIds).size, 20, '跨課程測驗不可在同一回合重複抽到同一堂課');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('b')).length, 5, '跨課程測驗應包含 5 題入門課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('g')).length, 7, '跨課程測驗應包含 7 題 N5 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n4_')).length, 8, '跨課程測驗應包含 8 題 N4 課程');
   await page.locator('button[data-act="comprehensive"]').click();
   assert.ok((await page.locator('#app').innerText()).includes('1/20'), '跨課程綜合測驗應混合 20 題並可開始');
   page.once('dialog', (dialog) => dialog.accept());
@@ -212,16 +219,20 @@ async function main() {
   await pwaPage.goto(BASE, { waitUntil: 'networkidle' });
   await pwaPage.evaluate(() => navigator.serviceWorker.ready);
   const cacheReport = await pwaPage.evaluate(async () => {
+    const workerSource = await fetch('service-worker.js').then((response) => response.text());
+    const version = workerSource.match(/const V=['"](nihongo-[^'"]+)['"]/)?.[1];
+    if (!version) throw new Error('無法從 Service Worker 讀取快取版本');
     const names = await caches.keys();
-    const cache = await caches.open('nihongo-v30');
+    const cache = await caches.open(version);
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v30'),
+      version,
+      versionPresent: names.includes(version),
       requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立目前的 nihongo-v30 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立與程式碼版本一致的快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
