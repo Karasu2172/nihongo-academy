@@ -60,14 +60,14 @@ assert.ok(D.vocab.length >= 5, '聽力訓練需要至少五個可用單字');
 
 const lessonIds = Object.keys(D.lessons);
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
-const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
-const n4Ids = Array.from({ length: 35 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
+const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
+const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 72, '課程總數應為 72 堂');
-assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G22');
+assert.equal(lessonIds.length, 75, '課程總數應為 72 堂');
+assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
-assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-01～N4-35');
+assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-01～N4-37');
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
 
 const curriculumIds = [];
@@ -232,12 +232,12 @@ for (const lesson of Object.values(D.lessons)) {
 }
 
 assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
-assert.equal(questionCounts.n5, 304, 'N5 測驗題數應為 304 題');
-assert.equal(questionCounts.n4, 525, 'N4 測驗題數應為 525 題');
-assert.equal(questionCounts.total, 979, '總測驗題數應為 979 題');
+assert.equal(questionCounts.n5, 319, 'N5 測驗題數應為 319 題');
+assert.equal(questionCounts.n4, 555, 'N4 測驗題數應為 555 題');
+assert.equal(questionCounts.total, 1024, '總測驗題數應為 1024 題');
 
 console.log('Nihongo Academy curriculum integrity: PASS');
-console.log('Lessons: 72 (beginner 15, N5 22, N4 35)');
-console.log('Quiz items: 979 (beginner 150, N5 304, N4 525)');
+console.log('Lessons: 75 (beginner 15, N5 23, N4 37)');
+console.log('Quiz items: 1024 (beginner 150, N5 319, N4 555)');
 console.log('Scenarios: 18 (dialogue lines and comprehension questions validated)');
 console.log('All course references, vocabulary links, question structures, answer keys, explanations, scenario data and category minimums: PASS');
