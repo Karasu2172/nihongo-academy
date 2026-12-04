@@ -217,7 +217,7 @@ async function main() {
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v25 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應保留上一版 nihongo-v26 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
