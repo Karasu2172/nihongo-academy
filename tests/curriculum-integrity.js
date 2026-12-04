@@ -187,6 +187,15 @@ generatedN2Ids.forEach((id) => {
     assert.ok(sentence.parts.every((part) => !['前半句', '核心部分', '句尾'].includes(part[0])), id + ' 不可使用無內容的通用句子拆解標籤');
   });
   [0, 1].forEach((formIndex) => {
+    const inputQuestion = lesson.quiz[10 + formIndex];
+    assert.equal(inputQuestion.t, 'input', id + ' 第 ' + (formIndex + 1) + ' 題必須為句型填空');
+    assert.ok(inputQuestion.q.includes('＿＿'), id + ' 第 ' + (formIndex + 1) + ' 題必須明確標示填空位置');
+    assert.ok(Array.isArray(inputQuestion.ok) && inputQuestion.ok.length > 0, id + ' 第 ' + (formIndex + 1) + ' 題必須有可接受答案');
+    inputQuestion.ok.forEach((answer) => {
+      assert.ok(lesson.forms[formIndex].jp.includes(answer), id + ' 第 ' + (formIndex + 1) + ' 題答案必須出現在對應句型例句中：' + answer);
+    });
+  });
+  [0, 1].forEach((formIndex) => {
     const question = lesson.quiz[8 + formIndex];
     assert.equal(question.t, 'listen', id + ' 聽力題型索引錯誤');
     assert.equal(question.say, lesson.forms[formIndex].kana, id + ' 聽力文字必須對應本課假名例句');
