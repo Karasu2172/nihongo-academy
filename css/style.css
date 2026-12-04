@@ -3289,3 +3289,59 @@ button:disabled {
     font-size: 8px;
   }
 }
+
+/* =========================================
+   PHASE 3 — GRAMMAR KNOWLEDGE NETWORK
+========================================= */
+.gg-page{width:100%;animation:ef-enter .28s ease both}
+.gg-header{margin-bottom:18px;padding:5px 0 16px;border-bottom:1px solid rgba(255,255,255,.2)}
+.gg-kicker,.gg-detail-kicker{color:#FFF100;font-size:8px;font-weight:800;letter-spacing:.14em}
+.gg-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:8px}
+.gg-heading h1{margin:0 0 5px;color:#fff;font-size:25px;font-weight:850}
+.gg-heading p{margin:0;color:#A7A7A7;font-size:10px;line-height:1.7}
+.gg-heading>strong{color:#FFF100;font-size:27px;font-weight:900;white-space:nowrap}
+.gg-heading>strong span{color:#737373;font-size:9px}
+.gg-line{width:42px;height:3px;margin-top:14px;background:#FFF100}
+.gg-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:22px}
+.gg-overview>div{display:flex;flex-direction:column;gap:7px;min-width:0;padding:11px;background:#212121;border:1px solid rgba(255,255,255,.12)}
+.gg-overview span{color:#888;font-size:7px;letter-spacing:.08em}
+.gg-overview b{color:#FFF100;font-size:23px;font-weight:900}
+.gg-level-section,.gg-results{margin-bottom:21px}
+.gg-section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.16)}
+.gg-section-title span{color:#FFF100;font-size:8px;font-weight:800;letter-spacing:.1em}
+.gg-section-title b{color:#eee;font-size:13px}
+.gg-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.gg-level{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px;text-align:left;color:#ddd;background:#212121;border:1px solid rgba(255,255,255,.13);border-radius:2px}
+.gg-level strong{font-size:12px;font-weight:850}
+.gg-level span{color:#888;font-size:8px}
+.gg-level.active{border-color:#FFF100;background:#282713}
+.gg-level.active strong{color:#FFF100}
+.gg-level.planned{opacity:.7;border-style:dashed}
+.gg-note,.gg-muted{color:#888;font-size:9px;line-height:1.7}
+.gg-search{display:flex;flex-direction:column;gap:7px;margin:18px 0}
+.gg-search label{color:#ddd;font-size:10px;font-weight:700}
+.gg-search input{box-sizing:border-box;width:100%;min-height:42px;padding:10px 12px;color:#eee;background:#141414;border:1px solid rgba(255,255,255,.18);border-radius:2px;font:inherit;font-size:12px}
+.gg-search input:focus{outline:none;border-color:#FFF100}
+.gg-results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.gg-results-head h2{margin:0 0 3px;color:#eee;font-size:16px}
+.gg-results-head p{margin:0;color:#888;font-size:9px}
+.gg-results-head>span{color:#FFF100;font-size:10px;font-weight:800}
+.gg-node-list{display:flex;flex-direction:column;gap:6px}
+.gg-node{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;padding:11px 12px;text-align:left;color:#eee;background:#212121;border:1px solid rgba(255,255,255,.12);border-left:3px solid #777;border-radius:2px}
+.gg-node-index{color:#FFF100;font-size:8px;font-weight:800;letter-spacing:.1em}
+.gg-node>strong{font-size:12px;line-height:1.5}
+.gg-node-foot{display:flex;justify-content:space-between;color:#888;font-size:8px}
+.gg-node-foot b{color:#FFF100;font-size:13px}
+.gg-empty{padding:20px;text-align:center;color:#888;background:#212121;border:1px solid rgba(255,255,255,.1);font-size:10px}
+.gg-detail{padding:14px;background:#212121;border:1px solid rgba(255,255,255,.16);border-top:3px solid #FFF100}
+.gg-detail h2{margin:13px 0 5px;color:#fff;font-size:20px;line-height:1.45}
+.gg-detail h3{margin:18px 0 8px;padding-bottom:6px;color:#FFF100;border-bottom:1px solid rgba(255,255,255,.12);font-size:12px}
+.gg-detail ul{padding-left:19px;color:#ddd;font-size:10px;line-height:1.9}
+.gg-forms,.gg-examples{display:flex;flex-direction:column;gap:6px}
+.gg-form,.gg-example{display:flex;flex-direction:column;gap:4px;padding:10px;background:#171717;border:1px solid rgba(255,255,255,.08)}
+.gg-form b,.gg-example strong{color:#eee;font-size:12px}
+.gg-form span,.gg-example span{color:#FFF100;font-size:11px}
+.gg-form small,.gg-example small{color:#999;font-size:9px;line-height:1.6}
+.gg-relations{display:flex;flex-direction:column;gap:7px;margin:17px 0;padding:11px;background:#171717;border-left:2px solid #FFF100;color:#aaa;font-size:9px}
+@media(min-width:620px){.gg-levels{grid-template-columns:repeat(3,minmax(0,1fr))}.gg-node-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gg-detail{padding:20px}.gg-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.gg-heading h1{font-size:22px}.gg-overview>div{padding:9px}.gg-overview b{font-size:20px}.gg-level{padding:9px}}
