@@ -93,7 +93,7 @@ assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-0
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-24');
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
-assert.deepEqual(Array.from(D.orderN2), n2Ids, 'N2 課程順序必須維持 N2-01～N2-12');
+assert.deepEqual(Array.from(D.orderN2), n2Ids, 'N2 課程順序必須維持 N2-01～N2-24');
 n2Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N2 課程 ' + id));
 n2Ids.forEach((id) => {
   const lesson = D.lessons[id];
@@ -104,6 +104,27 @@ n2Ids.forEach((id) => {
   assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
   assert.ok(lesson.quiz.every(q => q.q && q.why), id + ' 題目需有題幹與解析');
 });
+const generatedN2Ids = n2Ids.slice(12);
+generatedN2Ids.forEach((id) => {
+  const lesson = D.lessons[id];
+  const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
+  lesson.scene.forEach((line, index) => assert.ok(noKanji(line.kana), id + ' 情境 ' + (index + 1) + ' 假名欄不可混入漢字'));
+  lesson.forms.forEach((form, index) => assert.ok(noKanji(form.kana), id + ' 文法例句 ' + (index + 1) + ' 假名欄不可混入漢字'));
+  lesson.sentences.forEach((sentence, index) => {
+    assert.ok(noKanji(sentence.kana), id + ' 句子 ' + (index + 1) + ' 假名欄不可混入漢字');
+    assert.ok(Array.isArray(sentence.parts) && sentence.parts.length > 0, id + ' 句子拆解不可為空');
+    assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 句子拆解必須逐字完整對應原句');
+    assert.ok(sentence.parts.every((part) => !['前半句', '核心部分', '句尾'].includes(part[0])), id + ' 不可使用無內容的通用句子拆解標籤');
+  });
+  [0, 1].forEach((formIndex) => {
+    const question = lesson.quiz[8 + formIndex];
+    assert.equal(question.t, 'listen', id + ' 聽力題型索引錯誤');
+    assert.equal(question.say, lesson.forms[formIndex].kana, id + ' 聽力文字必須對應本課假名例句');
+    assert.equal(question.opts[question.a], lesson.forms[formIndex].zh, id + ' 聽力正解必須對應本課例句翻譯');
+  });
+});
+assert.ok(generatedN2Ids.some((id) => D.lessons[id].quiz.slice(0, 4).some((question) => question.a !== 0)), 'N2 後 12 堂選擇題不可全部固定第一個選項為正解');
+assert.ok(generatedN2Ids.some((id) => D.lessons[id].quiz.slice(8, 10).some((question) => question.a !== 0)), 'N2 後 12 堂聽力題不可全部固定第一個選項為正解');
 assert.equal(D.lessons.n3_03.sentences[1].parts[0][0], '彼は', 'N3-03 第二句拆解不可遺漏主語「彼は」');
 
 n3Ids.forEach((id) => {
