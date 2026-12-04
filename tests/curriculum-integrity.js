@@ -143,6 +143,9 @@ n3AttachmentChecks.forEach(([lesson, oldForm, message]) => {
   assert.ok(lesson.forms.every((form) => form.how !== oldForm), message);
 });
 assert.ok(D.lessons.n3_13.forms.some((form) => form.how.includes('な形容詞語幹＋なのに対して')), 'N3-13 必須提供な形容詞對比接續');
+assert.ok(D.lessons.n3_17.forms.some((form) => form.how.includes('な形容詞＋な／名詞＋の＋ようだ')), 'N3-17 ようだ必須列出な形容詞與名詞接續');
+assert.ok(D.lessons.n3_17.forms.some((form) => form.how.includes('な形容詞語幹／名詞＋みたいだ')), 'N3-17 みたいだ必須列出な形容詞與名詞接續');
+assert.ok(D.lessons.n3_17.forms.some((form) => form.how.includes('な形容詞語幹／名詞＋らしい')), 'N3-17 傳聞らしい必須列出な形容詞與名詞接續');
 assert.ok(D.lessons.n3_18.forms.some((form) => form.how.includes('い形容詞去い＋そうだ')), 'N3-18 必須提供樣態そうだ的形容詞接續');
 assert.ok(D.lessons.n3_20.forms.some((form) => form.how.includes('な形容詞語幹＋な一方で')), 'N3-20 必須提供な形容詞＋な一方で');
 assert.ok(D.lessons.n3_23.forms.some((form) => form.how.includes('な形容詞語幹＋なわりに')), 'N3-23 必須提供な形容詞＋なわりに');
