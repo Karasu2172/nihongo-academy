@@ -51,7 +51,7 @@ assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
 assert.equal(G.levels.find((level) => level.id === 'n2').status, 'available', 'N2 已有正式課程，應標示為開放');
 assert.equal(G.levels.find((level) => level.id === 'n1').status, 'available', 'N1 已有正式課程，應標示為開放');
-assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n2', 'n1'].includes(level.id)), 'N2～N1 應標示為規劃中，不得冒充已完成教材');
+assert.ok(G.levels.every((level) => level.status === 'available'), 'N5～N1 五級教材均已建立正式課程，應標示為開放');
 G.nodes.forEach((node) => {
   assert.ok(node.lessonId && D.lessons[node.lessonId], node.id + ' 未連結有效課程');
   assert.ok(node.title && node.goals.length && node.summary.length, node.id + ' 缺少文法節點教學資料');
