@@ -397,7 +397,7 @@ function course(){
       <section class="ef-course-overview">
         <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + JLPT PROGRAM</div>
         <div class="ef-course-overview-title">日本語課程總覽</div>
-        <p>目前提供入門、JLPT N5、N4 與 N3 首批課程；N3 後續單元、N2、N1 及進階自然日語仍在建置中。</p>
+        <p>目前提供入門、JLPT N5、N4 與完整 N3 課程；N2、N1 及進階自然日語仍在建置中。</p>
         <div class="ef-course-overview-stats">
           <div>
             <b>${completed}<small> / ${actual}</small></b>
