@@ -79,7 +79,7 @@ const s2=z=>`<div class="card"><h3>句子結構</h3>${z.sentences.map(s=>`<div s
 <div class="card"><h3>${z.tblTitle}</h3><table>${z.classes.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}<br><span class="mut">${c[2]}</span></td></tr>`).join('')}</table><p class="mut">${z.classNote}</p></div>${(z.extra||[]).map(x=>`<div class="card"><h3>${x[0]}</h3><table>${x[1].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<br><span class="mut">${r[2]}</span></td></tr>`).join('')}</table>${x[2]?`<p class="mut">${x[2]}</p>`:''}</div>`).join('')}`;
 const s3=z=>`<div class="card"><h3>跟讀與輸出</h3><p class="mut">1 聽原音 → 2 看日文 → 3 隱藏中文再聽 → 4 出聲跟讀 → 5 自我評估。本 App 無法評分發音，以你的自我評估為準。</p>${z.sentences.map((s,i)=>{const r=S.shadow[z.id+i];return`<div class="card"><div class="row">${sbtn(s.kana)}<div class="jp">${s.jp}</div></div><div class="zh ${L.sz[i]?'':'hid'}">${s.zh}</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="szh" data-i="${i}">${L.sz[i]?'隱藏':'顯示'}中文</button><button class="btn sm" data-act="rate" data-i="${i}" data-v="ok">✅ 我跟讀了</button><button class="btn ghost sm" data-act="rate" data-i="${i}" data-v="redo">🔁 要重練</button></div><div class="mut">${r=='ok'?'已標記：可以':r=='redo'?'已標記：需要重練':'尚未自評'}</div></div>`}).join('')}</div>`;
 const s4=z=>{const r=S.results[z.id],types=String(z.id).startsWith('b')?'混合題型（單選與輸入）':'混合題型（含聽力、輸入、排列）';return`<div class="card"><h3>測驗與總結</h3><p>${z.quiz.length} 題・${types}。先全部作答，再統一批改。</p>${r?`<p class="mut">上次：${r.c}/${r.t}　${r.pass?'✅ 已通過':'未通過'}</p>`:''}<button class="btn full" data-act="startq">開始測驗</button></div><div class="card"><h3>本堂重點</h3>${z.summary.map(s=>`<p>・${s}</p>`).join('')}</div>`};
-const nextMsg=id=>{if(String(id).startsWith('b'))return'入門課程已完成。JLPT N5 可直接開始，兩條學習路線互不設限。';const n=D.order[D.order.indexOf(id)+1];return n?'下一堂「'+D.lessons[n].title.split('：')[1]+'」已解鎖。':'目前已開放的 N5 課程都完成了；後續課程尚未製作，請用複習與挑戰練習。'};
+const nextMsg=id=>{if(String(id).startsWith('b'))return'入門課程已完成。JLPT N5 可直接開始，兩條學習路線互不設限。';const n=D.order[D.order.indexOf(id)+1];return n?'下一堂「'+D.lessons[n].title.split('：')[1]+'」已解鎖。':'已完成目前所有 N5 課程。後續級別將逐步開發；現在可透過複習與挑戰鞏固已學內容。'};
 function lessonQuizEnd(res){const z=D.lessons[L.id],f={};res.forEach(r=>(r.q.form||[]).forEach(k=>{const o=f[k]||(f[k]={c:0,t:0});o.t++;if(r.ok)o.c++}));
 const c=res.filter(r=>r.ok).length,t=res.length,pass=c/t>=.75&&Object.values(f).every(o=>o.c/o.t>=.5);
 S.results[z.id]={c,t,pass,date:today(),f};S.hist.unshift({id:z.id,title:z.title,date:today(),c,t});S.hist=S.hist.slice(0,30);
@@ -374,7 +374,7 @@ function course(){
       </header>
 
       <section class="ef-course-overview">
-        <div class="ef-kicker">LEARNING PROGRAM / N5</div>
+        <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + N5</div>
         <div class="ef-course-overview-title">日本語課程總覽</div>
         <div class="ef-course-overview-stats">
           <div>
@@ -643,7 +643,7 @@ function challenge(){
   </div>`;
 }
 
-const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5（尚未開放）',()=>false],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
+const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
 function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
 function profile(){
 const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};
@@ -718,7 +718,7 @@ return`<div class="ef-profile">
         </div>`;
       }).join('')}
     </div>
-    <p class="ef-profile-note">能力數據依實際作答紀錄計算。漢字與閱讀尚未開放完整題目。</p>
+    <p class="ef-profile-note">能力數據依實際作答紀錄計算；漢字、閱讀與聽力題型會隨課程內容持續擴充。</p>
   </section>
 
   <section class="ef-profile-section">
