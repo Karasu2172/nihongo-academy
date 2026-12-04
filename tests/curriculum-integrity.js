@@ -31,9 +31,9 @@ assert.ok(D && D.lessons && D.curriculum, 'DATA、lessons 或 curriculum 未正�
 const lessonIds = Object.keys(D.lessons);
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
 const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
-const n4Ids = Array.from({ length: 5 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
+const n4Ids = Array.from({ length: 8 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 42, '課程總數應為 42 堂');
+assert.equal(lessonIds.length, 45, '課程總數應為 45 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G22');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
@@ -189,10 +189,10 @@ for (const lesson of Object.values(D.lessons)) {
 
 assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
 assert.equal(questionCounts.n5, 302, 'N5 測驗題數應為 302 題');
-assert.equal(questionCounts.n4, 75, 'N4 測驗題數應為 75 題');
-assert.equal(questionCounts.total, 527, '總測驗題數應為 527 題');
+assert.equal(questionCounts.n4, 120, 'N4 測驗題數應為 120 題');
+assert.equal(questionCounts.total, 572, '總測驗題數應為 572 題');
 
 console.log('Nihongo Academy curriculum integrity: PASS');
-console.log('Lessons: 42 (beginner 15, N5 22, N4 5)');
-console.log('Quiz items: 527 (beginner 150, N5 302, N4 75)');
+console.log('Lessons: 45 (beginner 15, N5 22, N4 8)');
+console.log('Quiz items: 572 (beginner 150, N5 302, N4 120)');
 console.log('All course references, vocabulary links, question structures, answer keys, explanations and category minimums: PASS');
