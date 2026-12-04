@@ -475,7 +475,7 @@ assert.equal(questionCounts.total, 1688, '總測驗題數應為 1688 題');
 // N1 is being authored in a separate draft module and is intentionally not loaded by index.html yet.
 const n1DraftSource = fs.readFileSync(path.join(root, 'js/n1.js'), 'utf8');
 vm.runInContext(n1DraftSource, sandbox, { filename: 'js/n1.js' });
-assert.equal(Array.from(D.orderN1).length, 8, 'N1 草稿目前應有 8 堂已編寫課程');
+assert.equal(Array.from(D.orderN1).length, 12, 'N1 草稿目前應有 12 堂已編寫課程');
 Array.from(D.orderN1).forEach((id) => {
   const lesson = D.lessons[id];
   assert.ok(lesson, id + ' 草稿課程未建立');
