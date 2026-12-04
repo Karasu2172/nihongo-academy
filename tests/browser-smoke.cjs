@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// End-to-end browser smoke test for the beginner, N5 and all thirty-seven N4 lessons.
+// End-to-end browser smoke test for beginner, N5, N4 and the first N3 unit.
 // Run after: npm install --no-save playwright && npx playwright install chromium
 // Start a local HTTP server at http://127.0.0.1:8080 before running this file.
 
@@ -12,7 +12,8 @@ const BASE = 'http://127.0.0.1:8080/';
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
 const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
 const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
-const allIds = [...beginnerIds, ...n5Ids, ...n4Ids];
+const n3Ids = Array.from({ length: 4 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
+const allIds = [...beginnerIds, ...n5Ids, ...n4Ids, ...n3Ids];
 
 async function clickTile(page, token) {
   await page.evaluate((value) => {
@@ -72,17 +73,19 @@ async function main() {
     { level: 'beginner', value: '0 / 15' },
     { level: 'n5', value: '0 / 23' },
     { level: 'n4', value: '0 / 37' },
-    { level: 'overall', value: '0 / 75' }
+    { level: 'n3', value: '0 / 4' },
+    { level: 'overall', value: '0 / 79' }
   ], '首頁應分開顯示入門、N5、N4 與整體課程進度');
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   const courseOverview = await page.locator('#app').innerText();
   assert.ok(courseOverview.includes('BEGINNER + JLPT PROGRAM'), '課程總覽標題應涵蓋入門與 JLPT');
-  assert.ok(courseOverview.includes('N3、N2、N1'), '課程總覽應明確標示尚在規劃的級別');
+  assert.ok(courseOverview.includes('N3 後續單元、N2、N1'), '課程總覽應區分 N3 已開放內容與後續規劃');
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
   assert.equal(await page.locator('button[data-act="start"][data-id="b01"]').count(), 1, '入門課程應可獨立開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g01"]').count(), 1, 'G01 應可開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g02"]').count(), 0, '未通過 G01 前 G02 不應解鎖');
   assert.equal(await page.locator('button[data-act="start"][data-id="n4_01"]').count(), 0, '完成 N5 前 N4 不應解鎖');
+  assert.equal(await page.locator('button[data-act="start"][data-id="n3_01"]').count(), 0, '完成 N4 前 N3 不應解鎖');
 
   // Use isolated browser storage populated only with test data; never read or alter a learner's real device.
   const seed = {
@@ -116,9 +119,10 @@ async function main() {
   assert.equal(mixedSample.length, 20, '跨課程抽題應提供 20 題');
   const sampledLessonIds = mixedSample.map((q) => q._id.split(':')[1]);
   assert.equal(new Set(sampledLessonIds).size, 20, '跨課程測驗不可在同一回合重複抽到同一堂課');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('b')).length, 5, '跨課程測驗應包含 5 題入門課程');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('g')).length, 7, '跨課程測驗應包含 7 題 N5 課程');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n4_')).length, 8, '跨課程測驗應包含 8 題 N4 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('b')).length, 4, '跨課程測驗應包含 4 題入門課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('g')).length, 5, '跨課程測驗應包含 5 題 N5 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n4_')).length, 6, '跨課程測驗應包含 6 題 N4 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n3_')).length, 5, '跨課程測驗應包含 5 題 N3 課程');
   await page.locator('button[data-act="comprehensive"]').click();
   assert.ok((await page.locator('#app').innerText()).includes('1/20'), '跨課程綜合測驗應混合 20 題並可開始');
   page.once('dialog', (dialog) => dialog.accept());
@@ -148,7 +152,7 @@ async function main() {
 
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
-  assert.equal(await page.locator('.ef-course-item').count(), 75, '課程列表應有 75 堂實際課程');
+  assert.equal(await page.locator('.ef-course-item').count(), 79, '課程列表應有 79 堂實際課程');
 
   let totalQuestions = 0;
   for (const id of allIds) {
@@ -183,21 +187,22 @@ async function main() {
     await page.locator('button[data-act="resdone"]').click();
   }
 
-  assert.equal(totalQuestions, 1024, '應實際走完全部 1024 題');
+  assert.equal(totalQuestions, 1072, '應實際走完全部 1072 題');
 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('b')).length, 15, '入門課程應全部完成');
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('g')).length, 23, 'N5 課程應全部完成');
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n4_')).length, 37, 'N4 課程應全部完成');
-  assert.equal(Object.keys(stored.results).length, 75, '75 堂課都應保存測驗紀錄');
-  assert.ok(stored.xp >= 75 * 70, 'XP 獎勵應正常累計');
+  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n3_')).length, 4, '首批 N3 課程應全部完成');
+  assert.equal(Object.keys(stored.results).length, 79, '79 堂課都應保存測驗紀錄');
+  assert.ok(stored.xp >= 79 * 70, 'XP 獎勵應正常累計');
 
   await page.locator('button[data-act="tab"][data-t="profile"]').click();
   assert.ok((await page.locator('#app').innerText()).includes('完成 N5 全部課程'), 'N5 全課程成就應顯示');
   await page.reload({ waitUntil: 'networkidle' });
   const afterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(afterReload.xp, stored.xp, '重新載入後 XP 不應遺失');
-  assert.equal(Object.keys(afterReload.results).length, 75, '重新載入後課程測驗紀錄不應遺失');
+  assert.equal(Object.keys(afterReload.results).length, 79, '重新載入後課程測驗紀錄不應遺失');
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, '390px 行動版畫面不應出現水平溢位');
@@ -228,7 +233,7 @@ async function main() {
     return {
       version,
       versionPresent: names.includes(version),
-      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
+      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/n3.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
@@ -244,7 +249,7 @@ async function main() {
 
   console.log('Browser smoke test: PASS');
   console.log('Viewports: 390 × 844 mobile emulation and 1365 × 900 desktop Chromium (not iPhone Safari)');
-  console.log('Lessons opened and completed: 75');
+  console.log('Lessons opened and completed: 79');
   console.log('Quiz questions answered through UI: ' + totalQuestions);
   console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence, mobile/desktop overflow and PWA offline shell: PASS');
 }
