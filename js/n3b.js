@@ -6,6 +6,7 @@ const tf=(q,a,why)=>({t:'tf',q,a,why,form:['句意理解'],skill:'grammar'});
 const listen=(say,opts,a,why)=>({t:'listen',q:'聽音，選出正確意思',say,opts,a,why,form:['句意理解'],skill:'listen'});
 const inp=(q,ok,why)=>({t:'input',q,ok:[].concat(ok),why,form:['活用應用'],skill:'output'});
 const match=(q,pairs,why)=>({t:'match',q,pairs,why,form:['活用應用'],skill:'vocab',tag:'vocab'});
+const placeCorrect=(options,correctIndex,seed)=>{const out=options.slice();const correct=out.splice(correctIndex,1)[0];const position=seed%options.length;out.splice(position,0,correct);return{opts:out,a:position};};
 const vocabByLesson={
 n3_05:[['留学','りゅうがく','留學','名詞・する動詞','日本へ留学します。','去日本留學。'],['貯める','ためる','存、儲蓄','動詞・二類','旅行のためにお金を貯めます。','為了旅行存錢。'],['漢字','かんじ','漢字','名詞','漢字を毎日練習します。','每天練習漢字。'],['健康','けんこう','健康','名詞・な形容詞','健康のために歩きます。','為了健康而走路。'],['目標','もくひょう','目標','名詞','目標を決めて勉強します。','訂定目標後學習。']],
 n3_06:[['条件','じょうけん','條件','名詞','条件を確認します。','確認條件。'],['時間','じかん','時間','名詞','時間があれば手伝います。','如果有時間就幫忙。'],['帰る','かえる','回家','動詞・一類','家に帰ってから電話します。','回家後打電話。'],['押す','おす','按、推','動詞・一類','このボタンを押してください。','請按這個按鈕。'],['開く','あく','打開','動詞・一類','ドアが自動で開きます。','門會自動打開。']],
@@ -100,17 +101,22 @@ specs.forEach((s,idx)=>{
  const vocabEntries=vocabByLesson[id]||[];const vocabIds=vocabEntries.map((v,i)=>{const vid='v_'+id+'_'+i;if(!D.vocab.some(x=>x.id===vid))D.vocab.push({id:vid,jp:v[0],kana:v[1],ro:'',zh:v[2],cat:v[3],ex:v[4],exzh:v[5]});return vid;});
  const sentences=forms.map(f=>{const clauses=f[1].split('、');const parts=clauses.length>1?[[clauses[0]+'、','背景／條件','r-time'],[clauses.slice(1).join('、'),f[0]+'：'+f[4],'r-verb']]:[[f[1],f[0]+'：'+f[4],'r-verb']];return{jp:f[1]+'。',kana:f[2]+'。',ro:'',zh:f[3]+'。',parts};});
  const quiz=[];
- forms.forEach((f,i)=>{const other=forms.filter((_,j)=>j!==i).map(x=>x[5]);quiz.push(mc('「'+f[1]+'」在本課例句中的主要功能是？',[f[5],other[0],other[1],'表示單純的命令或禁止'],0,'本句型主要表示：'+f[5]+'。請同時確認接續形式與前後文。'));});
- quiz.push(tf('「'+forms[0][1]+'」可用來表達「'+forms[0][5]+'」。',true,'此例句符合本課整理的核心功能：'+forms[0][5]+'。'));
- quiz.push(tf('「'+forms[1][1]+'」表示與「'+forms[1][5]+'」完全相反的意思。',false,'此句型的主要功能是：'+forms[1][5]+'；不能把它解讀成相反意思。'));
+ forms.forEach((f,i)=>{const other=forms.filter((_,j)=>j!==i).map(x=>x[5]);const placed=placeCorrect([f[5],other[0],other[1],'表示單純的命令或禁止'],0,idx+i);quiz.push(mc('「'+f[1]+'」在本課例句中的主要功能是？',placed.opts,placed.a,'本句型主要表示：'+f[5]+'。請同時確認接續形式與前後文。'));});
+ const firstClaim=idx%2===0;
+ quiz.push(tf('「'+forms[0][1]+'」'+(firstClaim?'可用來表達':'不能用來表達')+'「'+forms[0][5]+'」。',firstClaim,firstClaim?'此例句符合本課整理的核心功能：'+forms[0][5]+'。':'此例句正是本課句型的使用情境，並非不能表達該意思。'));
+ const secondClaim=idx%3===1;
+ quiz.push(tf('「'+forms[1][1]+'」'+(secondClaim?'可用來表達':'表示與')+'「'+forms[1][5]+'」'+(secondClaim?'。':'完全相反的意思。'),secondClaim,secondClaim?'此例句符合本課整理的核心功能：'+forms[1][5]+'。':'此句型的主要功能是：'+forms[1][5]+'；不能把它解讀成相反意思。'));
  quiz.push(tf('「'+forms[0][1]+'」與「'+forms[1][1]+'」在任何語境都可以完全互換。',false,pitfallNote));
  quiz.push(tf('判斷「'+grammar+'」時，只要中文翻譯相近，相關句型就能直接互換。',false,pitfallNote));
- quiz.push(listen(forms[0][2],[forms[0][3],forms[1][3],forms[2][3],forms[3][3]],0,'聽力句的意思是：'+forms[0][3]+'。'));
- quiz.push(listen(forms[1][2],[forms[1][3],forms[0][3],forms[3][3],forms[2][3]],0,'聽力句的意思是：'+forms[1][3]+'。'));
+ const listenOne=placeCorrect([forms[0][3],forms[1][3],forms[2][3],forms[3][3]],0,idx+1);
+ quiz.push(listen(forms[0][2],listenOne.opts,listenOne.a,'聽力句的意思是：'+forms[0][3]+'。'));
+ const listenTwo=placeCorrect([forms[1][3],forms[0][3],forms[3][3],forms[2][3]],0,idx+2);
+ quiz.push(listen(forms[1][2],listenTwo.opts,listenTwo.a,'聽力句的意思是：'+forms[1][3]+'。'));
  quiz.push(inp('請輸入能表達「'+forms[0][3]+'」的本課句型。',[forms[0][1]],'參考本課例句：'+forms[0][1]+'。'));
  quiz.push(inp('請輸入能表達「'+forms[1][3]+'」的本課句型。',[forms[1][1]],'參考本課例句：'+forms[1][1]+'。'));
  quiz.push(match('配對本課文法功能',forms.map(f=>[f[0],f[5]]),'將形式與主要語意配對；實際使用仍需參考完整語境。'));
- quiz.push(mc('下列哪個說明最符合本課重點？',[summary[0],'本課句型完全沒有接續限制。','所有相近句型在任何語境都可以互換。','只要記住中文翻譯，不必閱讀前後文。'],0,'本課總結：'+summary[0]));
+ const summaryOptions=placeCorrect([summary[0],'本課句型完全沒有接續限制。','所有相近句型在任何語境都可以互換。','只要記住中文翻譯，不必閱讀前後文。'],0,idx+3);
+ quiz.push(mc('下列哪個說明最符合本課重點？',summaryOptions.opts,summaryOptions.a,'本課總結：'+summary[0]));
  quiz.forEach((q,i)=>q.form=[i<4?'文法規則':i<8?'句意理解':'活用應用']);
  D.lessons[id]={id,title:'N3 文法 '+String(idx+5).padStart(2,'0')+'：'+grammar,goals,prereq:['完成 N4；複習普通形、動詞活用與助詞。'],vocab:vocabIds,sceneTitle:'🧭 情境：'+topic,scene:sentences.map(x=>({jp:x.jp,kana:x.kana,zh:x.zh})),formTitle:topic,formNote:'本課整理句型接續、語意焦點與使用情境。相近句型可能在部分語境重疊，應依句子要表達的關係與後句語氣判斷。',forms:forms.map((f,i)=>({k:f[0],jp:f[1],kana:f[2],ro:'',zh:f[3],how:f[4],c:'c'+(i+1)})),sentences,wrongTitle:'易混淆觀念',wrong:[['把「'+forms[0][0]+'」與「'+forms[1][0]+'」視為任何情況下都能互換','依接續形式、語意焦點與上下文選擇句型',pitfallNote],['只根據中文翻譯判斷「'+forms[0][0]+'」，不確認日文接續','先確認詞性、接續與句子關係',pitfallNote],['把「'+forms[2][0]+'」的一種常見用法當成唯一用法','同時留意本課其他接續與語用差異',pitfallNote]],tblTitle:topic+'整理',classes:forms.map(f=>[f[0],f[1],f[5]]),classNote:pitfallNote,timeNote:'判斷時先確認接續，再閱讀前後句，留意說話者的立場、語氣、時間與因果關係。',extra:[],summary,quiz};
  lessonIds.push(id);
