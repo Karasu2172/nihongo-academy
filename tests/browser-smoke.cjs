@@ -165,6 +165,13 @@ async function main() {
   assert.equal(await page.locator('.ef-course-item:not(.is-planned)').count(), 147, '課程列表應有 147 堂實際課程');
   assert.equal(await page.locator('.ef-course-item.is-planned').count(), 0, '已完成的 N5～N1 課程不應殘留規劃項目');
 
+  const smokeQuestionTypes = await page.evaluate((ids) =>
+    Array.from(new Set(ids.flatMap((id) => window.DATA.lessons[id].quiz.map((question) => question.t)))).sort(),
+    smokeIds
+  );
+  assert.deepEqual(smokeQuestionTypes, ['input', 'listen', 'match', 'mc', 'multi', 'order', 'tf'],
+    '代表課程必須涵蓋所有七種測驗題型');
+
   let totalQuestions = 0;
   const expectedQuestions = await page.evaluate((ids) => ids.reduce((sum, id) => sum + window.DATA.lessons[id].quiz.length, 0), smokeIds);
   for (const id of smokeIds) {
