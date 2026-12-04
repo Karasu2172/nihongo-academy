@@ -124,6 +124,9 @@ assert.ok(!D.lessons.n3_04.wrong.some((item) => item[0].includes('学生とい�
 assert.ok(D.lessons.n3_04.quiz.some((q) => q.q === '排列句子：難怪他很忙。' && q.why.includes('い形容詞') && q.why.includes('不加な')), 'N3-04 忙しい＋わけです解析應清楚區分い形容詞與な形容詞');
 
 assert.ok(D.lessons.n3_15.forms.some((form) => form.jp === '学生のみならず、社会人もこの制度を利用できます'), 'N3-15 のみならず例句應明確呈現學生與社會人士都是使用者');
+assert.ok(D.lessons.n3_10.forms.some((form) => form.jp === '日本語の勉強を始めたばかりです'), 'N3-10 たばかり例句應使用自然的「日本語の勉強」表達');
+assert.ok(D.lessons.n3_12.forms.some((form) => form.jp === '三日ごとに予定を確認します'), 'N3-12 ごとに例句應使用一般生活情境，不暗示藥物服用頻率');
+assert.ok(D.lessons.n3_19.forms.some((form) => form.jp === 'この方法は便利に違いない'), 'N3-19 に違いない例句應採自然主題句');
 const n3IntegratedReading = D.lessons.n3_24.reading;
 assert.ok(n3IntegratedReading && n3IntegratedReading.jp && n3IntegratedReading.kana && n3IntegratedReading.zh, 'N3-24 必須提供完整日文、假名與中文短文');
 assert.ok(!Array.from(n3IntegratedReading.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), 'N3-24 閱讀短文假名欄不可混入漢字');
