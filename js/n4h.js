@@ -1,4 +1,4 @@
-// N4 第八階段：限定、逆接、原因與意圖
+// N4 第八至九階段：限定、逆接、原因、意圖、受身與使役
 (()=>{'use strict';
 const D=window.DATA;
 const V=(id,jp,kana,zh,cat,ex,exzh)=>({id,jp,kana,ro:'',zh,cat,ex,exzh});
