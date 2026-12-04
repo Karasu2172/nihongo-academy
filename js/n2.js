@@ -340,7 +340,7 @@ quiz:[
 }
 ];
 const splitN2Sentence=(sentence,forms)=>{
- const candidates=forms.map(f=>String(f[4]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+ const candidates=forms.map(f=>String(f[3]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
  for(const token of candidates){
   const at=sentence.indexOf(token);
   if(at<0)continue;
@@ -353,24 +353,24 @@ const splitN2Sentence=(sentence,forms)=>{
  return [[sentence,'完整例句','r-verb']];
 };
 const makeN2Listen=(id,forms,index)=>{
- const options=forms.map(f=>f[3]).filter((value,i,all)=>value&&all.indexOf(value)===i);
- const correct=forms[index][3];
+ const options=forms.map(f=>f[2]).filter((value,i,all)=>value&&all.indexOf(value)===i);
+ const correct=forms[index][2];
  const shift=(Number(id.slice(-2))+index)%options.length;
  const rotated=options.slice(shift).concat(options.slice(0,shift));
- return ['listen',forms[index][2],rotated,rotated.indexOf(correct),'聽取本課句型例句，確認假名讀音與中文語意。'];
+ return ['listen',forms[index][1],rotated,rotated.indexOf(correct),'聽取本課句型例句，確認假名讀音與中文語意。'];
 };
 const makeN2Quiz=(forms,classes,summary)=>{
- const translations=forms.map(f=>f[3]);
+ const translations=forms.map(f=>f[2]);
  const grammarFunctions=classes.map(c=>c[2]);
- const tokenAt=index=>String(forms[index][4]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim();
+ const tokenAt=index=>String(forms[index][3]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim();
  const fill=index=>{
   const token=tokenAt(index);
   const example=forms[index][1];
   return ['input','補上句型：'+(token&&example.includes(token)?example.replace(token,'＿＿'):example),[token],'依本課例句與接續形式填入核心句型。'];
  };
  return [
-  ['mc','選出例句的正確意思：「'+forms[0][1]+'」',translations,0,'此題檢查第一組核心句型的語意。'],
-  ['mc','選出例句的正確意思：「'+forms[1][1]+'」',translations,1,'此題檢查第二組核心句型的語意。'],
+  ['mc','選出例句的正確意思：「'+forms[0][0]+'」',translations,0,'此題檢查第一組核心句型的語意。'],
+  ['mc','選出例句的正確意思：「'+forms[1][0]+'」',translations,1,'此題檢查第二組核心句型的語意。'],
   ['mc','「'+classes[0][0]+'」最接近哪個功能？',grammarFunctions,0,'依本課第一個句型的功能說明判斷。'],
   ['mc','「'+classes[1][0]+'」最接近哪個功能？',grammarFunctions,1,'依本課第二個句型的功能說明判斷。'],
   ['tf','「'+forms[0][1]+'」可用來表達「'+forms[0][3]+'」。',true,'例句與中文意思相互對應。'],
@@ -392,7 +392,11 @@ const buildN2Spec=(id,title,topic,goal,vocab,forms,scene,sentences,wrong,classes
  return {
   id,title,topic,goal,
   vocab:vocab.map((v,i)=>['v_'+id+'_0'+(i+1),...v]),
-  forms:forms.map((f,i)=>[...f,'c'+(i+1)]),
+  forms:forms.map((f,i)=>{
+   const how=String(f[3]||'');
+   const label=how.split('＋').pop().split('（')[0].split('(')[0].trim()||'核心句型';
+   return [label,f[0],f[1],f[2],how,'c'+(i+1)];
+  }),
   scene:scene.map(x=>[x[0],x[1],x[2]]),
   sentences:sentences.map(x=>[x[0],x[1],x[2],splitN2Sentence(x[0],forms)]),
   wrong,classes,summary,quiz:normalizedQuiz
