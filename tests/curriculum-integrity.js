@@ -29,6 +29,7 @@ vm.createContext(sandbox);
   'js/n3.js',
   'js/n3b.js',
   'js/n2.js',
+  'js/n1.js',
   'js/basics.js',
   'js/practice.js',
   'js/grammar.js'
@@ -44,10 +45,12 @@ assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程')
 assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
 assert.equal(G.counts.n3, 24, '知識圖譜必須完整連結 24 個 N3 課程');
 assert.equal(G.counts.n2, 24, '知識圖譜必須連結已建立的 24 個 N2 課程');
-assert.equal(G.nodes.length, 108, '目前知識圖譜應有 108 個已建立節點');
+assert.equal(G.counts.n1, 24, '知識圖譜必須完整連結 24 個 N1 課程');
+assert.equal(G.nodes.length, 132, '目前知識圖譜應有 132 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
 assert.equal(G.levels.find((level) => level.id === 'n2').status, 'available', 'N2 已有正式課程，應標示為開放');
+assert.equal(G.levels.find((level) => level.id === 'n1').status, 'available', 'N1 已有正式課程，應標示為開放');
 assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n2', 'n1'].includes(level.id)), 'N2～N1 應標示為規劃中，不得冒充已完成教材');
 G.nodes.forEach((node) => {
   assert.ok(node.lessonId && D.lessons[node.lessonId], node.id + ' 未連結有效課程');
@@ -83,8 +86,9 @@ const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(
 const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
 const n2Ids = Array.from({ length: 24 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
+const n1Ids = Array.from({ length: 24 }, (_, i) => 'n1_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 123, '課程總數應為 123 堂');
+assert.equal(lessonIds.length, 147, '課程總數應為 147 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
@@ -95,6 +99,8 @@ assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-0
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN2), n2Ids, 'N2 課程順序必須維持 N2-01～N2-24');
 n2Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N2 課程 ' + id));
+assert.deepEqual(Array.from(D.orderN1), n1Ids, 'N1 課程順序必須維持 N1-01～N1-24');
+n1Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N1 課程 ' + id));
 n2Ids.forEach((id) => {
   const lesson = D.lessons[id];
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
@@ -324,7 +330,7 @@ assert.deepEqual(
 const vocabIds = new Set(D.vocab.map((item) => item.id));
 assert.equal(vocabIds.size, D.vocab.length, '共用單字 ID 不可重複');
 const supportedTypes = new Set(['mc', 'listen', 'tf', 'multi', 'input', 'order', 'match']);
-const questionCounts = { beginner: 0, n5: 0, n4: 0, n3: 0, n2: 0, total: 0 };
+const questionCounts = { beginner: 0, n5: 0, n4: 0, n3: 0, n2: 0, n1: 0, total: 0 };
 const questionFingerprints = new Map();
 
 function normalize(value) {
@@ -463,6 +469,7 @@ for (const lesson of Object.values(D.lessons)) {
   if (lesson.id.startsWith('n4_')) questionCounts.n4 += lesson.quiz.length;
   if (lesson.id.startsWith('n3_')) questionCounts.n3 += lesson.quiz.length;
   if (lesson.id.startsWith('n2_')) questionCounts.n2 += lesson.quiz.length;
+  if (lesson.id.startsWith('n1_')) questionCounts.n1 += lesson.quiz.length;
 }
 
 assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
@@ -470,35 +477,11 @@ assert.equal(questionCounts.n5, 319, 'N5 測驗題數應為 319 題');
 assert.equal(questionCounts.n4, 555, 'N4 測驗題數應為 555 題');
 assert.equal(questionCounts.n3, 328, 'N3 測驗題數應為 328 題');
 assert.equal(questionCounts.n2, 336, 'N2 測驗題數應為 336 題');
-assert.equal(questionCounts.total, 1688, '總測驗題數應為 1688 題');
+assert.equal(questionCounts.n1, 336, 'N1 測驗題數應為 336 題');
+assert.equal(questionCounts.total, 2024, '總測驗題數應為 2024 題');
 
-// N1 is being authored in a separate draft module and is intentionally not loaded by index.html yet.
-const n1DraftSource = fs.readFileSync(path.join(root, 'js/n1.js'), 'utf8');
-vm.runInContext(n1DraftSource, sandbox, { filename: 'js/n1.js' });
-assert.equal(Array.from(D.orderN1).length, 24, 'N1 草稿目前應有 24 堂已編寫課程');
-Array.from(D.orderN1).forEach((id) => {
-  const lesson = D.lessons[id];
-  assert.ok(lesson, id + ' 草稿課程未建立');
-  assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題測驗');
-  assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
-  assert.equal(lesson.forms.length, 4, id + ' 應有四組核心句型');
-  assert.equal(lesson.scene.length, 4, id + ' 應有四句情境對話');
-  assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
-  assert.ok(lesson.wrong.length >= 3, id + ' 常見錯誤示範不足');
-  assert.ok(lesson.classes.length >= 3, id + ' 規則整理不足');
-  assert.ok(lesson.summary.length >= 3, id + ' 課程總結不足');
-  lesson.sentences.forEach((sentence, index) => {
-    assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 例句拆解 ' + (index + 1) + ' 必須完整對應原句');
-  });
-  [10, 11].forEach((index) => {
-    const question = lesson.quiz[index];
-    assert.equal(question.t, 'input', id + ' 句型填空題型錯誤');
-    assert.ok(question.q.includes('＿＿'), id + ' 句型填空題缺少空格');
-    assert.ok(question.ok.length && question.ok[0], id + ' 句型填空題缺少答案');
-  });
-});
 console.log('Nihongo Academy curriculum integrity: PASS');
-console.log('Lessons: 123 (beginner 15, N5 23, N4 37, N3 24, N2 24)');
-console.log('Quiz items: 1688 (beginner 150, N5 319, N4 555, N3 328, N2 336)');
+console.log('Lessons: 147 (beginner 15, N5 23, N4 37, N3 24, N2 24, N1 24)');
+console.log('Quiz items: 2024 (beginner 150, N5 319, N4 555, N3 328, N2 336, N1 336)');
 console.log('Scenarios: 18 (dialogue lines and comprehension questions validated)');
 console.log('All course references, vocabulary links, question structures, answer keys, explanations, scenario data and category minimums: PASS');
