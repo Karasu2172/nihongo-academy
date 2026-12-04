@@ -31,7 +31,7 @@ vm.createContext(sandbox);
 const D = sandbox.DATA;
 assert.ok(D && D.lessons && D.curriculum, 'DATA、lessons 或 curriculum 未正確載入');
 
-assert.ok(Array.isArray(D.scenarios) && D.scenarios.length === 15, '情境練習應提供 15 種場景');
+assert.ok(Array.isArray(D.scenarios) && D.scenarios.length === 18, '情境練習應提供 18 種場景');
 const scenarioIds = new Set();
 D.scenarios.forEach((scenario) => {
   assert.ok(scenario.id && !scenarioIds.has(scenario.id), '情境 ID 缺漏或重複');
