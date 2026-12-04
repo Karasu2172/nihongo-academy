@@ -89,6 +89,23 @@ assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-0
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-24');
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
+n3Ids.forEach((id) => {
+  const lesson = D.lessons[id];
+  const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
+  lesson.scene.forEach((line, index) => assert.ok(noKanji(line.kana), id + ' 情境 ' + (index + 1) + ' 假名欄不可混入漢字'));
+  lesson.forms.forEach((form, index) => assert.ok(noKanji(form.kana), id + ' 文法例句 ' + (index + 1) + ' 假名欄不可混入漢字'));
+  lesson.sentences.forEach((sentence, index) => {
+    assert.ok(noKanji(sentence.kana), id + ' 例句 ' + (index + 1) + ' 假名欄不可混入漢字');
+    const joined = sentence.parts.map((part) => part[0]).join('').replace(/[、。，．！？!?]/gu, '');
+    const original = sentence.jp.replace(/[、。，．！？!?]/gu, '');
+    assert.equal(joined, original, id + ' 例句 ' + (index + 1) + ' 拆解片段必須依序完整對應原句');
+  });
+  lesson.vocab.forEach((vocabId) => {
+    const word = D.vocab.find((item) => item.id === vocabId);
+    assert.ok(word && noKanji(word.kana), id + ' 單字假名欄不可混入漢字：' + vocabId);
+  });
+});
+
 
 const reviewedN3Vocab = new Set();
 n3Ids.slice(4).forEach((id) => {
