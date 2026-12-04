@@ -90,6 +90,7 @@ async function main() {
 
   let totalQuestions = 0;
   for (const id of allIds) {
+    await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
     await page.locator('button[data-act="start"][data-id="' + id + '"]').click();
     assert.equal(await page.locator('.steps .step').count(), 5, id + ' 應有五個教學階段');
 
