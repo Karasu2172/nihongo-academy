@@ -79,13 +79,14 @@ async function main() {
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   const courseOverview = await page.locator('#app').innerText();
   assert.ok(courseOverview.includes('BEGINNER + JLPT PROGRAM'), '課程總覽標題應涵蓋入門與 JLPT');
-  assert.ok(courseOverview.includes('N3 後續單元、N2、N1'), '課程總覽應區分 N3 已開放內容與後續規劃');
+  assert.ok(courseOverview.includes('完整 N3 課程；N2、N1'), '課程總覽應標示完整 N3 已開放、N2-N1 規劃中');
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
   assert.equal(await page.locator('button[data-act="start"][data-id="b01"]').count(), 1, '入門課程應可獨立開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g01"]').count(), 1, 'G01 應可開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g02"]').count(), 0, '未通過 G01 前 G02 不應解鎖');
   assert.equal(await page.locator('button[data-act="start"][data-id="n4_01"]').count(), 0, '完成 N5 前 N4 不應解鎖');
   assert.equal(await page.locator('button[data-act="start"][data-id="n3_01"]').count(), 0, '完成 N4 前 N3 不應解鎖');
+  assert.equal(await page.locator('button[data-act="start"][data-id="n3_24"]').count(), 0, '完成前 23 堂 N3 前最後一堂不應解鎖');
 
   // Use isolated browser storage populated only with test data; never read or alter a learner's real device.
   const seed = {
