@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: curriculum-integrity-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   curriculum-integrity:
     runs-on: ubuntu-24.04
