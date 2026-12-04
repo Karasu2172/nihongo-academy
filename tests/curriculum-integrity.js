@@ -125,6 +125,21 @@ generatedN2Ids.forEach((id) => {
 });
 assert.ok(generatedN2Ids.some((id) => D.lessons[id].quiz.slice(0, 4).some((question) => question.a !== 0)), 'N2 後 12 堂選擇題不可全部固定第一個選項為正解');
 assert.ok(generatedN2Ids.some((id) => D.lessons[id].quiz.slice(8, 10).some((question) => question.a !== 0)), 'N2 後 12 堂聽力題不可全部固定第一個選項為正解');
+const n2AdvancedInputChecks = [
+  ['n2_21', ['にかけては', 'に関しては']],
+  ['n2_22', ['のみならず', 'ばかりか']],
+  ['n2_23', ['に限らず', 'にとどまらず']],
+  ['n2_24', ['からして', 'からすると']]
+];
+n2AdvancedInputChecks.forEach(([id, expected]) => {
+  const lesson = D.lessons[id];
+  expected.forEach((pattern, index) => {
+    const question = lesson.quiz[10 + index];
+    assert.equal(question.t, 'input', id + ' 第 ' + (index + 1) + ' 題必須為句型填空');
+    assert.ok(question.q.includes('＿＿'), id + ' 填空題必須保留明確空格');
+    assert.ok(question.ok.includes(pattern), id + ' 填空答案必須對應本課句型 ' + pattern);
+  });
+});
 assert.equal(D.lessons.n3_03.sentences[1].parts[0][0], '彼は', 'N3-03 第二句拆解不可遺漏主語「彼は」');
 
 n3Ids.forEach((id) => {
