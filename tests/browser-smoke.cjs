@@ -136,16 +136,48 @@ async function main() {
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, '390px 行動版畫面不應出現水平溢位');
+
+  await page.setViewportSize({ width: 1365, height: 900 });
+  const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+  assert.equal(desktopOverflow, false, '桌面版畫面不應出現水平溢位');
   assert.deepEqual(errors, [], '瀏覽器執行期間不應有未捕捉的 JavaScript 錯誤');
 
   await context.close();
+
+  // Verify the real Service Worker cache and offline shell in a separate isolated context.
+  const pwaContext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    serviceWorkers: 'allow'
+  });
+  const pwaPage = await pwaContext.newPage();
+  pwaPage.on('pageerror', (error) => errors.push(error.message));
+  await pwaPage.goto(BASE, { waitUntil: 'networkidle' });
+  await pwaPage.evaluate(() => navigator.serviceWorker.ready);
+  const cacheReport = await pwaPage.evaluate(async () => {
+    const names = await caches.keys();
+    const cache = await caches.open('nihongo-v17');
+    const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
+    return {
+      versionPresent: names.includes('nihongo-v17'),
+      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/basics.js', 'js/app.js'],
+      cachedAssets: keys
+    };
+  });
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v17 快取');
+  for (const asset of cacheReport.requiredAssets) {
+    assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
+  }
+  await pwaContext.setOffline(true);
+  await pwaPage.reload({ waitUntil: 'domcontentloaded' });
+  assert.ok((await pwaPage.locator('#app').innerText()).includes('日本語學院'), '離線重新載入後應顯示 App');
+  await pwaContext.close();
   await browser.close();
 
   console.log('Browser smoke test: PASS');
-  console.log('Viewport: 390 × 844 (Chromium mobile emulation; not iPhone Safari)');
+  console.log('Viewports: 390 × 844 mobile emulation and 1365 × 900 desktop Chromium (not iPhone Safari)');
   console.log('Lessons opened and completed: 37');
   console.log('Quiz questions answered through UI: ' + totalQuestions);
-  console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence and mobile overflow: PASS');
+  console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence, mobile/desktop overflow and PWA offline shell: PASS');
 }
 
 main().catch((error) => {
