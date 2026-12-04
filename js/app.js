@@ -64,7 +64,7 @@ return h+`<button class="btn full" data-act="resdone">完成</button>`}
 function startLesson(id,resume){const l=S.last&&resume?S.last:null;L={id,stage:l?l.stage:0,max:l?l.max:0,elapsed:l?l.elapsed:0,zh:false,flip:l?l.flip:[],sz:{}};V={type:'lesson'};render()}
 const tm=()=>{const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');return f(L.elapsed)+' / 30:00'};
 const vl=z=>z.vocab.map(id=>D.vocab.find(v=>v.id===id));
-const unlocked=id=>{const order=String(id).startsWith('n4_')?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&String(id).startsWith('n4_'))return D.order.every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
+const unlocked=id=>{const isN3=String(id).startsWith('n3_'),isN4=String(id).startsWith('n4_');const order=isN3?(D.orderN3||[]):isN4?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&isN4)return D.order.every(x=>!!S.done[x]);if(i===0&&isN3)return (D.orderN4||[]).every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
 const learned=()=>D.vocab.filter(v=>S.srs[v.id]);
 const sbtn=t=>`<button class="spk" data-say="${t}">🔊</button>`;
 function lessonV(){const z=D.lessons[L.id],st=L.stage,N=['情境輸入','單字與聽音','文法教學','跟讀與輸出','測驗與總結'],M=[8,6,6,6,4];
@@ -117,17 +117,19 @@ function home(){
   }else{
     const next=D.order.find(id=>!S.done[id]);
     const nextN4=(D.orderN4||[]).find(id=>!S.done[id]);
+    const nextN3=(D.orderN3||[]).find(id=>!S.done[id]);
     const beginnerNext=D.curriculum.flatMap(s=>s.units.flatMap(u=>u.lessons))
       .find(item=>item&&item.id&&item.id.startsWith('b')&&!S.done[item.id]);
-    const nextId=next||nextN4||(beginnerNext&&beginnerNext.id);
+    const nextId=next||nextN4||nextN3||(beginnerNext&&beginnerNext.id);
     if(nextId&&D.lessons[nextId]){
       const isN5=nextId.startsWith('g');
       const isN4=nextId.startsWith('n4_');
+      const isN3=nextId.startsWith('n3_');
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
           <div class="ef-mission-title">${esc(D.lessons[nextId].title)}</div>
-          <div class="ef-mission-meta">${isN5?'N5 課程':isN4?'N4 課程':'入門課程'} · 建議學習 30 分鐘</div>
+          <div class="ef-mission-meta">${isN5?'N5 課程':isN4?'N4 課程':isN3?'N3 課程':'入門課程'} · 建議學習 30 分鐘</div>
           <button class="btn full" data-act="start" data-id="${nextId}">
             開始課程 <span>→</span>
           </button>
@@ -149,12 +151,14 @@ function home(){
   const beginnerOrder=Object.keys(D.lessons).filter(id=>id.startsWith('b')).sort();
   const n5Order=(D.order||[]).filter(id=>id.startsWith('g'));
   const n4Order=(D.orderN4||[]).filter(id=>id.startsWith('n4_'));
+  const n3Order=(D.orderN3||[]).filter(id=>id.startsWith('n3_'));
   const progressGroups=[
     {id:'beginner',label:'入門課程',ids:beginnerOrder},
     {id:'n5',label:'JLPT N5',ids:n5Order},
-    {id:'n4',label:'JLPT N4',ids:n4Order}
+    {id:'n4',label:'JLPT N4',ids:n4Order},
+    {id:'n3',label:'JLPT N3',ids:n3Order}
   ];
-  const overallIds=[...beginnerOrder,...n5Order,...n4Order];
+  const overallIds=[...beginnerOrder,...n5Order,...n4Order,...n3Order];
   const progressPanel=(id,label,ids)=>{
     const done=ids.filter(key=>!!S.done[key]).length;
     const total=ids.length;
@@ -393,7 +397,7 @@ function course(){
       <section class="ef-course-overview">
         <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + JLPT PROGRAM</div>
         <div class="ef-course-overview-title">日本語課程總覽</div>
-        <p>目前提供入門、JLPT N5 與 N4 部分課程；N3、N2、N1 及進階自然日語仍在規劃中。</p>
+        <p>目前提供入門、JLPT N5、N4 與 N3 首批課程；N3 後續單元、N2、N1 及進階自然日語仍在建置中。</p>
         <div class="ef-course-overview-stats">
           <div>
             <b>${completed}<small> / ${actual}</small></b>
@@ -557,7 +561,8 @@ function buildComprehensiveQuiz(){
   const groups=[
     {prefix:'b',count:5},
     {prefix:'g',count:7},
-    {prefix:'n4_',count:8}
+    {prefix:'n4_',count:6},
+    {prefix:'n3_',count:5}
   ];
   // Sample lessons first, then one question per lesson. This prevents a
   // single lesson from occupying several slots in a cross-course session.
@@ -585,7 +590,7 @@ function challenge(){
     '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">03</span><span class="ef-challenge-type">AUDIO / LISTENING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>聽力挑戰</h3><p>不必先完成課程；從單字到完整句子，聽音辨義。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(best==null?'—':best+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="listen10">開始訓練 <b>→</b></button></div></article>'+
     '</section>'+
     '<section class="ef-challenge-scene"><div class="ef-kicker">FIELD SIMULATION / 04</div><div class="ef-challenge-scene-heading"><div><h2>實戰日語</h2><p>從日常生活到遊戲溝通，透過對話與理解測驗練習。</p></div><span class="ef-challenge-scene-mark">SC.</span></div><div class="ef-challenge-scene-panel"><span>SCENARIO DATABASE</span><strong>'+scenes.length+' 種情境　/　已通過 '+cleared+' 種</strong><button class="btn full" data-act="scene">開啟情境資料庫 <b>→</b></button></div><p class="ef-challenge-note">每種情境包含日語對話、逐句語音、假名與中文提示，以及理解測驗。</p></section>'+
-    '<section class="ef-challenge-boss"><div class="ef-challenge-boss-top"><div class="ef-kicker">CROSS-COURSE OPERATIONS</div><span>AVAILABLE</span></div><div class="ef-challenge-boss-title"><div><h2>跨課程綜合應用</h2><p>混合入門、N5 與 N4 題目，檢查能否在不同情境中靈活運用。</p></div><strong>20</strong></div><div class="ef-challenge-boss-list"><span>05 / 入門基礎</span><span>07 / JLPT N5</span><span>08 / JLPT N4</span><span>20 / MIXED QUESTIONS</span></div><div class="ef-challenge-boss-foot"><button class="btn full" data-act="comprehensive">開始綜合測驗 →</button></div></section>'+
+    '<section class="ef-challenge-boss"><div class="ef-challenge-boss-top"><div class="ef-kicker">CROSS-COURSE OPERATIONS</div><span>AVAILABLE</span></div><div class="ef-challenge-boss-title"><div><h2>跨課程綜合應用</h2><p>混合入門、N5、N4 與 N3 題目，檢查能否在不同情境中靈活運用。</p></div><strong>20</strong></div><div class="ef-challenge-boss-list"><span>04 / 入門基礎</span><span>05 / JLPT N5</span><span>06 / JLPT N4</span><span>05 / JLPT N3</span><span>20 / MIXED QUESTIONS</span></div><div class="ef-challenge-boss-foot"><button class="btn full" data-act="comprehensive">開始綜合測驗 →</button></div></section>'+
     '</div>';
 }
 const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen10!=null||S.best.listen!=null]];
@@ -821,7 +826,7 @@ pick(d){const q=Q.qs[Q.i],k=d.k;if(q.t=='tf')Q.cur=k=='true';else if(q.t=='multi
 tile(d){Q.cur.push(d.t);render(1)},untile(d){Q.cur.splice(+d.i,1);render(1)},
 qnext(){Q.ans[Q.i]=Q.cur;if(Q.i==Q.qs.length-1)finishQuiz();else{Q.i++;enterQ();render()}},
 qquit(){if(confirm('離開測驗？本次作答不會保存。')){const lc=Q.lessonCtx;Q=null;if(lc&&L){V={type:'lesson'};render()}else back()}},resdone(){const f=V.done;f?f():back()},
-review(){const qs=reviewQs(sh(dueIds()).slice(0,15));if(!qs.length){toast('沒有可複習的題目');return}startQuiz(qs,'複習',res=>{res.forEach(r=>srsRes(r.q._id,r.ok));S.rev[today()]=(S.rev[today()]||0)+res.length;award('rev:'+today(),10,'今日複習');return''},back)},comprehensive(){const qs=buildComprehensiveQuiz();if(qs.length!==20){toast('課程題庫尚未完整，暫時無法開始綜合測驗');return}startQuiz(qs,'跨課程綜合應用',res=>{res.forEach(r=>srsRes(r.q._id,r.ok));const correct=res.filter(r=>r.ok).length,score=Math.round(correct/res.length*100);S.best.comprehensive=Math.max(S.best.comprehensive||0,score);award('comprehensive:'+today(),25,'跨課程綜合測驗');save();return '<div class="ef-challenge-scene-panel"><span>COMPREHENSIVE RESULT</span><strong>'+score+'%　／　'+correct+' of '+res.length+'</strong><p>涵蓋入門、N5 與 N4；本次錯題已加入間隔複習。</p></div>'},back)},
+review(){const qs=reviewQs(sh(dueIds()).slice(0,15));if(!qs.length){toast('沒有可複習的題目');return}startQuiz(qs,'複習',res=>{res.forEach(r=>srsRes(r.q._id,r.ok));S.rev[today()]=(S.rev[today()]||0)+res.length;award('rev:'+today(),10,'今日複習');return''},back)},comprehensive(){const qs=buildComprehensiveQuiz();if(qs.length!==20){toast('課程題庫尚未完整，暫時無法開始綜合測驗');return}startQuiz(qs,'跨課程綜合應用',res=>{res.forEach(r=>srsRes(r.q._id,r.ok));const correct=res.filter(r=>r.ok).length,score=Math.round(correct/res.length*100);S.best.comprehensive=Math.max(S.best.comprehensive||0,score);award('comprehensive:'+today(),25,'跨課程綜合測驗');save();return '<div class="ef-challenge-scene-panel"><span>COMPREHENSIVE RESULT</span><strong>'+score+'%　／　'+correct+' of '+res.length+'</strong><p>涵蓋入門、N5、N4 與 N3；本次錯題已加入間隔複習。</p></div>'},back)},
 listen10(){const qs=buildListeningQuiz();if(qs.length!==10){toast('聽力資料尚未準備完整，請稍後再試');return}startQuiz(qs,'聽力挑戰',res=>{const p=ensurePractice().listening,c=res.filter(r=>r.ok).length,score=Math.round(c/res.length*100);p.attempts++;p.lastScore=score;p.lastAt=today();p.best=p.best==null?score:Math.max(p.best,score);S.best.listen10=p.best;award('listen10:'+today(),10,'完成聽力挑戰');save();return '<div class="ef-challenge-scene-panel"><span>LISTENING RESULT</span><strong>'+score+'%　／　'+c+' of '+res.length+'</strong><p>已完成 '+p.attempts+' 次聽力訓練；個人最佳 '+p.best+'%。</p></div>'},back)},
 kana10(d){kana10(d.s)},kana(){V={type:'kana',k:'h',tab:V.tab};render()},kt(d){V.k=d.k;render(1)},back,scene(){V={type:'sceneList',tab:'challenge'};render()},sceneList(){V={type:'sceneList',tab:'challenge'};render()},sceneOpen(d){if(!(D.scenarios||[]).some(s=>s.id===d.id))return;V={type:'scene',tab:'challenge',sceneId:d.id,zh:false,showKana:true};render()},skana(){V.showKana=V.showKana===false;render(1)},sceneSpeakAll(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(s)say(s.lines.map(l=>l.kana).join('。'))},sceneQuiz(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(!s)return;startQuiz(s.quiz,'情境理解：'+s.title,res=>{const p=ensurePractice(),r=p.scenes[s.id]||(p.scenes[s.id]={attempts:0,best:0,completed:false});const correct=res.filter(x=>x.ok).length,score=Math.round(correct/res.length*100),passed=score>=50;r.attempts++;r.best=Math.max(r.best,score);r.lastScore=score;r.lastAt=today();r.completed=r.completed||passed;if(passed)award('scene:'+s.id,20,'通過情境訓練');save();return '<div class="ef-challenge-scene-panel"><span>SCENARIO RESULT / '+(passed?'CLEARED':'TRY AGAIN')+'</span><strong>'+score+'%　／　'+correct+' of '+res.length+'</strong><p>'+(passed?'已通過此情境，可以繼續挑戰其他場景。':'至少答對一半即可通過，再試一次吧。')+'</p></div>'},()=>{V={type:'scene',tab:'challenge',sceneId:s.id,zh:false,showKana:true};render()})},export(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nihongo-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('已匯出備份')},
 import(){$('#imp').click()},copybk(){const t=JSON.stringify(S);const ta=$('#bk');ta.value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製備份文字'),()=>{ta.select();toast('已放入文字框，請手動全選複製')})},textimp(){importText($('#bk').value)},reset(){if(confirm('確定清除全部學習資料？此動作無法復原。')){S=blank();save();render()}}};
