@@ -104,7 +104,7 @@ specs.forEach((s,idx)=>{
  quiz.push(tf('「'+forms[0][1]+'」可用來表達「'+forms[0][5]+'」。',true,'此例句符合本課整理的核心功能：'+forms[0][5]+'。'));
  quiz.push(tf('「'+forms[1][1]+'」表示與「'+forms[1][5]+'」完全相反的意思。',false,'此句型的主要功能是：'+forms[1][5]+'；不能把它解讀成相反意思。'));
  quiz.push(tf('「'+forms[0][1]+'」與「'+forms[1][1]+'」在任何語境都可以完全互換。',false,pitfallNote));
- quiz.push(tf('只要中文翻譯相近，這些句型就能直接互換。',false,pitfallNote));
+ quiz.push(tf('判斷「'+grammar+'」時，只要中文翻譯相近，相關句型就能直接互換。',false,pitfallNote));
  quiz.push(listen(forms[0][2],[forms[0][3],forms[1][3],forms[2][3],forms[3][3]],0,'聽力句的意思是：'+forms[0][3]+'。'));
  quiz.push(listen(forms[1][2],[forms[1][3],forms[0][3],forms[3][3],forms[2][3]],0,'聽力句的意思是：'+forms[1][3]+'。'));
  quiz.push(inp('請輸入能表達「'+forms[0][3]+'」的本課句型。',[forms[0][1]],'參考本課例句：'+forms[0][1]+'。'));
