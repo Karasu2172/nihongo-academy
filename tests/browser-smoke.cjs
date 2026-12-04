@@ -173,6 +173,11 @@ async function main() {
     const formCount = await page.evaluate((lessonId) => window.DATA.lessons[lessonId].forms.length, id);
     assert.equal(await page.locator('.fc').count(), formCount, id + ' 文法卡片數量不符');
     if (id.startsWith('n3_') && Number(id.slice(4)) >= 5) assert.ok((await page.locator('#app').innerText()).includes('易混淆觀念'), id + ' 應顯示易混淆觀念區塊');
+    if (id === 'n3_24') {
+      const readingView = await page.locator('#app').innerText();
+      assert.ok(readingView.includes('短文：言葉を学ぶことと地域の交流'), 'N3-24 文法階段應顯示整合閱讀短文');
+      assert.ok(readingView.includes('外国から来た人が増えています'), 'N3-24 閱讀短文應顯示日文原文');
+    }
 
     // Stage 3: shadowing and output.
     await page.locator('button[data-act="next"]').click();
