@@ -133,6 +133,20 @@ assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.slice(8, 10).some((que
 assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz[13].a !== 0), 'N3 後 20 堂總結題不可全部固定第一個選項為正解');
 assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.filter((question) => question.t === 'tf' && question.a === true).length >= 2), 'N3 是非題答案分布不可一律只有一題為正確');
 
+const n3AttachmentChecks = [
+  [D.lessons.n3_13, '普通形＋のに対して', 'N3-13 對比句型必須區分動詞／い形容詞與な形容詞接續'],
+  [D.lessons.n3_18, '語幹＋そうだ', 'N3-18 樣態そうだ必須明確列出い形容詞去い的接續'],
+  [D.lessons.n3_20, '普通形＋一方で', 'N3-20 一方で必須明確列出な形容詞＋な的接續'],
+  [D.lessons.n3_23, '普通形＋わりに', 'N3-23 わりに必須明確列出な形容詞＋な的接續']
+];
+n3AttachmentChecks.forEach(([lesson, oldForm, message]) => {
+  assert.ok(lesson.forms.every((form) => form.how !== oldForm), message);
+});
+assert.ok(D.lessons.n3_13.forms.some((form) => form.how.includes('な形容詞語幹＋なのに対して')), 'N3-13 必須提供な形容詞對比接續');
+assert.ok(D.lessons.n3_18.forms.some((form) => form.how.includes('い形容詞去い＋そうだ')), 'N3-18 必須提供樣態そうだ的形容詞接續');
+assert.ok(D.lessons.n3_20.forms.some((form) => form.how.includes('な形容詞語幹＋な一方で')), 'N3-20 必須提供な形容詞＋な一方で');
+assert.ok(D.lessons.n3_23.forms.some((form) => form.how.includes('な形容詞語幹＋なわりに')), 'N3-23 必須提供な形容詞＋なわりに');
+
 const n3IntegratedReading = D.lessons.n3_24.reading;
 assert.ok(n3IntegratedReading && n3IntegratedReading.jp && n3IntegratedReading.kana && n3IntegratedReading.zh, 'N3-24 必須提供完整日文、假名與中文短文');
 assert.ok(!Array.from(n3IntegratedReading.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), 'N3-24 閱讀短文假名欄不可混入漢字');
