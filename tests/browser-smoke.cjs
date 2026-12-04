@@ -183,7 +183,7 @@ async function main() {
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('g')).length, 22, 'N5 課程應全部完成');
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n4_')).length, 35, 'N4 課程應全部完成');
   assert.equal(Object.keys(stored.results).length, 72, '72 堂課都應保存測驗紀錄');
-  assert.ok(stored.xp >= 67 * 70, 'XP 獎勵應正常累計');
+  assert.ok(stored.xp >= 72 * 70, 'XP 獎勵應正常累計');
 
   await page.locator('button[data-act="tab"][data-t="profile"]').click();
   assert.ok((await page.locator('#app').innerText()).includes('完成 N5 全部課程'), 'N5 全課程成就應顯示');
