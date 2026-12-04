@@ -64,7 +64,7 @@ return h+`<button class="btn full" data-act="resdone">完成</button>`}
 function startLesson(id,resume){const l=S.last&&resume?S.last:null;L={id,stage:l?l.stage:0,max:l?l.max:0,elapsed:l?l.elapsed:0,zh:false,flip:l?l.flip:[],sz:{}};V={type:'lesson'};render()}
 const tm=()=>{const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');return f(L.elapsed)+' / 30:00'};
 const vl=z=>z.vocab.map(id=>D.vocab.find(v=>v.id===id));
-const unlocked=id=>{const key=String(id),isN2=key.startsWith('n2_'),isN3=key.startsWith('n3_'),isN4=key.startsWith('n4_');const order=isN2?(D.orderN2||[]):isN3?(D.orderN3||[]):isN4?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&isN4)return D.order.every(x=>!!S.done[x]);if(i===0&&isN3)return (D.orderN4||[]).every(x=>!!S.done[x]);if(i===0&&isN2)return (D.orderN3||[]).every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
+const unlocked=id=>{const key=String(id),isN1=key.startsWith('n1_'),isN2=key.startsWith('n2_'),isN3=key.startsWith('n3_'),isN4=key.startsWith('n4_');const order=isN1?(D.orderN1||[]):isN2?(D.orderN2||[]):isN3?(D.orderN3||[]):isN4?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&isN4)return D.order.every(x=>!!S.done[x]);if(i===0&&isN3)return (D.orderN4||[]).every(x=>!!S.done[x]);if(i===0&&isN2)return (D.orderN3||[]).every(x=>!!S.done[x]);if(i===0&&isN1)return (D.orderN2||[]).every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
 const learned=()=>D.vocab.filter(v=>S.srs[v.id]);
 const sbtn=t=>`<button class="spk" data-say="${t}">🔊</button>`;
 function lessonV(){const z=D.lessons[L.id],st=L.stage,N=['情境輸入','單字與聽音','文法教學','跟讀與輸出','測驗與總結'],M=[8,6,6,6,4];
@@ -79,7 +79,7 @@ const s2=z=>`<div class="card"><h3>句子結構</h3>${z.sentences.map(s=>`<div s
 <div class="card"><h3>${z.tblTitle}</h3><table>${z.classes.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}<br><span class="mut">${c[2]}</span></td></tr>`).join('')}</table><p class="mut">${z.classNote}</p></div>${(z.extra||[]).map(x=>`<div class="card"><h3>${x[0]}</h3><table>${x[1].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<br><span class="mut">${r[2]}</span></td></tr>`).join('')}</table>${x[2]?`<p class="mut">${x[2]}</p>`:''}</div>`).join('')}`;
 const s3=z=>`<div class="card"><h3>跟讀與輸出</h3><p class="mut">1 聽原音 → 2 看日文 → 3 隱藏中文再聽 → 4 出聲跟讀 → 5 自我評估。本 App 無法評分發音，以你的自我評估為準。</p>${z.sentences.map((s,i)=>{const r=S.shadow[z.id+i];return`<div class="card"><div class="row">${sbtn(s.kana)}<div class="jp">${s.jp}</div></div><div class="zh ${L.sz[i]?'':'hid'}">${s.zh}</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="szh" data-i="${i}">${L.sz[i]?'隱藏':'顯示'}中文</button><button class="btn sm" data-act="rate" data-i="${i}" data-v="ok">✅ 我跟讀了</button><button class="btn ghost sm" data-act="rate" data-i="${i}" data-v="redo">🔁 要重練</button></div><div class="mut">${r=='ok'?'已標記：可以':r=='redo'?'已標記：需要重練':'尚未自評'}</div></div>`}).join('')}</div>`;
 const s4=z=>{const r=S.results[z.id],types=String(z.id).startsWith('b')?'混合題型（單選與輸入）':'混合題型（含聽力、輸入、排列）';return`<div class="card"><h3>測驗與總結</h3><p>${z.quiz.length} 題・${types}。先全部作答，再統一批改。</p>${r?`<p class="mut">上次：${r.c}/${r.t}　${r.pass?'✅ 已通過':'未通過'}</p>`:''}<button class="btn full" data-act="startq">開始測驗</button></div><div class="card"><h3>本堂重點</h3>${z.summary.map(s=>`<p>・${s}</p>`).join('')}</div>`};
-const nextMsg=id=>{const key=String(id);if(key.startsWith('b'))return'本堂入門課程已完成。入門與 JLPT N5 是獨立學習路線，可依自己的進度選擇。';const level=key.startsWith('n2_')?'N2':key.startsWith('n3_')?'N3':key.startsWith('n4_')?'N4':'N5';const order=level==='N2'?(D.orderN2||[]):level==='N3'?(D.orderN3||[]):level==='N4'?(D.orderN4||[]):D.order;const next=order[order.indexOf(key)+1];return next?'下一堂「'+D.lessons[next].title.split('：')[1]+'」已解鎖。':'已完成目前所有 '+level+' 課程。可透過複習與挑戰鞏固已學內容。'};
+const nextMsg=id=>{const key=String(id);if(key.startsWith('b'))return'本堂入門課程已完成。入門與 JLPT N5 是獨立學習路線，可依自己的進度選擇。';const level=key.startsWith('n1_')?'N1':key.startsWith('n2_')?'N2':key.startsWith('n3_')?'N3':key.startsWith('n4_')?'N4':'N5';const order=level==='N1'?(D.orderN1||[]):level==='N2'?(D.orderN2||[]):level==='N3'?(D.orderN3||[]):level==='N4'?(D.orderN4||[]):D.order;const next=order[order.indexOf(key)+1];return next?'下一堂「'+D.lessons[next].title.split('：')[1]+'」已解鎖。':'已完成目前所有 '+level+' 課程。可透過複習與挑戰鞏固已學內容。'};
 function lessonQuizEnd(res){const z=D.lessons[L.id],f={};res.forEach(r=>(r.q.form||[]).forEach(k=>{const o=f[k]||(f[k]={c:0,t:0});o.t++;if(r.ok)o.c++}));
 const c=res.filter(r=>r.ok).length,t=res.length,pass=c/t>=.75&&Object.values(f).every(o=>o.c/o.t>=.5);
 S.results[z.id]={c,t,pass,date:today(),f};S.hist.unshift({id:z.id,title:z.title,date:today(),c,t});S.hist=S.hist.slice(0,30);
@@ -119,19 +119,21 @@ function home(){
     const nextN4=(D.orderN4||[]).find(id=>!S.done[id]);
     const nextN3=(D.orderN3||[]).find(id=>!S.done[id]);
     const nextN2=(D.orderN2||[]).find(id=>!S.done[id]);
+    const nextN1=(D.orderN1||[]).find(id=>!S.done[id]);
     const beginnerNext=D.curriculum.flatMap(s=>s.units.flatMap(u=>u.lessons))
       .find(item=>item&&item.id&&item.id.startsWith('b')&&!S.done[item.id]);
-    const nextId=next||nextN4||nextN3||nextN2||(beginnerNext&&beginnerNext.id);
+    const nextId=next||nextN4||nextN3||nextN2||nextN1||(beginnerNext&&beginnerNext.id);
     if(nextId&&D.lessons[nextId]){
       const isN5=nextId.startsWith('g');
       const isN4=nextId.startsWith('n4_');
       const isN3=nextId.startsWith('n3_');
       const isN2=nextId.startsWith('n2_');
+      const isN1=nextId.startsWith('n1_');
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
           <div class="ef-mission-title">${esc(D.lessons[nextId].title)}</div>
-          <div class="ef-mission-meta">${isN5?'N5 課程':isN4?'N4 課程':isN3?'N3 課程':isN2?'N2 課程':'入門課程'} · 建議學習 30 分鐘</div>
+          <div class="ef-mission-meta">${isN5?'N5 課程':isN4?'N4 課程':isN3?'N3 課程':isN2?'N2 課程':isN1?'N1 課程':'入門課程'} · 建議學習 30 分鐘</div>
           <button class="btn full" data-act="start" data-id="${nextId}">
             開始課程 <span>→</span>
           </button>
@@ -155,14 +157,16 @@ function home(){
   const n4Order=(D.orderN4||[]).filter(id=>id.startsWith('n4_'));
   const n3Order=(D.orderN3||[]).filter(id=>id.startsWith('n3_'));
   const n2Order=(D.orderN2||[]).filter(id=>id.startsWith('n2_'));
+  const n1Order=(D.orderN1||[]).filter(id=>id.startsWith('n1_'));
   const progressGroups=[
     {id:'beginner',label:'入門課程',ids:beginnerOrder},
     {id:'n5',label:'JLPT N5',ids:n5Order},
     {id:'n4',label:'JLPT N4',ids:n4Order},
     {id:'n3',label:'JLPT N3',ids:n3Order},
-    {id:'n2',label:'JLPT N2',ids:n2Order}
+    {id:'n2',label:'JLPT N2',ids:n2Order},
+    {id:'n1',label:'JLPT N1',ids:n1Order}
   ];
-  const overallIds=[...beginnerOrder,...n5Order,...n4Order,...n3Order,...n2Order];
+  const overallIds=[...beginnerOrder,...n5Order,...n4Order,...n3Order,...n2Order,...n1Order];
   const progressPanel=(id,label,ids)=>{
     const done=ids.filter(key=>!!S.done[key]).length;
     const total=ids.length;
@@ -401,7 +405,7 @@ function course(){
       <section class="ef-course-overview">
         <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + JLPT PROGRAM</div>
         <div class="ef-course-overview-title">日本語課程總覽</div>
-        <p>目前提供入門、JLPT N5、N4、N3 與完整 N2 課程；N1 及進階自然日語教材仍在建置中。</p>
+        <p>目前提供入門、JLPT N5、N4、N3、N2 與完整 N1 課程；進階自然日語教材持續擴充中。</p>
         <div class="ef-course-overview-stats">
           <div>
             <b>${completed}<small> / ${actual}</small></b>
@@ -790,7 +794,7 @@ function grammar(){
   }
   return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div><strong>05<span> LEVELS</span></strong></div><div class="gg-line"></div></header>'+
     '<section class="gg-overview"><div><span>ACTIVE NODES</span><b>'+all.length+'</b></div><div><span>LEVELS PLANNED</span><b>5 / 5</b></div><div><span>COURSE LINKS</span><b>'+all.length+'</b></div></section>'+
-    '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3 已開放完整 24 堂課程；N2 已開放完整 24 堂課程；N1 正在建置中，完成教材與品質審核後再開放。</p></section>'+
+    '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3、N2 與 N1 均已開放完整 24 堂課程；各級教材可依解鎖順序逐步學習。</p></section>'+
     '<section class="gg-search"><label for="gg-search-input">搜尋文法、句型或學習目標</label><input id="gg-search-input" type="search" value="'+esc(GRAMMAR_QUERY)+'" placeholder="例如：可能形、條件、推測"></section>'+body+
     '</div>';
 }
