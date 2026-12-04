@@ -98,9 +98,22 @@ for (const lesson of Object.values(D.lessons)) {
     assert.ok(form.k && form.jp && form.kana && form.zh && form.how, lesson.id + ' 文法表格 ' + (i + 1) + ' 欄位不完整');
   });
 
+  assert.ok(lesson.sceneTitle && lesson.formTitle && lesson.formNote && lesson.tblTitle && lesson.classNote && lesson.timeNote, lesson.id + ' 教學區塊標題或說明不完整');
+
   assert.ok(Array.isArray(lesson.sentences) && lesson.sentences.length >= 3, lesson.id + ' 教學例句不足');
   lesson.sentences.forEach((sentence, i) => {
     assert.ok(sentence.jp && sentence.kana && sentence.zh, lesson.id + ' 例句 ' + (i + 1) + ' 缺少日文、假名或翻譯');
+    assert.ok(Array.isArray(sentence.parts) && sentence.parts.length > 0, lesson.id + ' 例句 ' + (i + 1) + ' 缺少句子拆解');
+    sentence.parts.forEach((part) => {
+      assert.ok(Array.isArray(part) && part.length === 3 && part.every(Boolean), lesson.id + ' 例句拆解欄位不完整');
+    });
+  });
+
+  (lesson.extra || []).forEach((extra, i) => {
+    assert.ok(Array.isArray(extra) && extra.length >= 2 && extra[0] && Array.isArray(extra[1]), lesson.id + ' 延伸教學 ' + (i + 1) + ' 格式錯誤');
+    extra[1].forEach((row) => {
+      assert.ok(Array.isArray(row) && row.length >= 3 && row.every(Boolean), lesson.id + ' 延伸教學 ' + (i + 1) + ' 的例子不完整');
+    });
   });
 
   assert.ok(Array.isArray(lesson.wrong) && lesson.wrong.length >= 3, lesson.id + ' 常見錯誤示範不足');
