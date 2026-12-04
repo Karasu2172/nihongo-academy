@@ -219,8 +219,8 @@ for (const lesson of Object.values(D.lessons)) {
 
 assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
 assert.equal(questionCounts.n5, 302, 'N5 測驗題數應為 302 題');
-assert.equal(questionCounts.n4, 525, 'N4 測驗題數應為 450 題');
-assert.equal(questionCounts.total, 977, '總測驗題數應為 902 題');
+assert.equal(questionCounts.n4, 525, 'N4 測驗題數應為 525 題');
+assert.equal(questionCounts.total, 977, '總測驗題數應為 977 題');
 
 console.log('Nihongo Academy curriculum integrity: PASS');
 console.log('Lessons: 72 (beginner 15, N5 22, N4 35)');
