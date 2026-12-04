@@ -557,7 +557,7 @@ function challenge(){
     '<section class="ef-challenge-boss"><div class="ef-challenge-boss-top"><div class="ef-kicker">WEEKLY SPECIAL OPERATION</div><span>COMING SOON</span></div><div class="ef-challenge-boss-title"><div><h2>每週 Boss</h2><p>綜合日語能力特別測試</p></div><strong>?</strong></div><div class="ef-challenge-boss-list"><span>01 / 閱讀理解</span><span>02 / 日常聽力</span><span>03 / 自我介紹</span><span>04 / 遊戲對話</span></div><div class="ef-challenge-boss-foot">UNDER DEVELOPMENT / 尚未開放</div></section>'+
     '</div>';
 }
-const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
+const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen10!=null||S.best.listen!=null]];
 function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
 function profile(){
 const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};
