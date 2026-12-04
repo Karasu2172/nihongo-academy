@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const BASE = 'http://127.0.0.1:8080/';
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
 const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
-const n4Ids = Array.from({ length: 5 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
+const n4Ids = Array.from({ length: 8 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 const allIds = [...beginnerIds, ...n5Ids, ...n4Ids];
 
 async function clickTile(page, token) {
@@ -91,7 +91,7 @@ async function main() {
 
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
-  assert.equal(await page.locator('.ef-course-item').count(), 42, '課程列表應有 42 堂實際課程');
+  assert.equal(await page.locator('.ef-course-item').count(), 45, '課程列表應有 45 堂實際課程');
 
   let totalQuestions = 0;
   for (const id of allIds) {
@@ -129,16 +129,16 @@ async function main() {
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('b')).length, 15, '入門課程應全部完成');
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('g')).length, 22, 'N5 課程應全部完成');
-  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n4_')).length, 5, 'N4 課程應全部完成');
-  assert.equal(Object.keys(stored.results).length, 42, '42 堂課都應保存測驗紀錄');
-  assert.ok(stored.xp >= 42 * 70, 'XP 獎勵應正常累計');
+  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n4_')).length, 8, 'N4 課程應全部完成');
+  assert.equal(Object.keys(stored.results).length, 45, '45 堂課都應保存測驗紀錄');
+  assert.ok(stored.xp >= 45 * 70, 'XP 獎勵應正常累計');
 
   await page.locator('button[data-act="tab"][data-t="profile"]').click();
   assert.ok((await page.locator('#app').innerText()).includes('完成 N5 全部課程'), 'N5 全課程成就應顯示');
   await page.reload({ waitUntil: 'networkidle' });
   const afterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(afterReload.xp, stored.xp, '重新載入後 XP 不應遺失');
-  assert.equal(Object.keys(afterReload.results).length, 42, '重新載入後課程測驗紀錄不應遺失');
+  assert.equal(Object.keys(afterReload.results).length, 45, '重新載入後課程測驗紀錄不應遺失');
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, '390px 行動版畫面不應出現水平溢位');
@@ -161,15 +161,15 @@ async function main() {
   await pwaPage.evaluate(() => navigator.serviceWorker.ready);
   const cacheReport = await pwaPage.evaluate(async () => {
     const names = await caches.keys();
-    const cache = await caches.open('nihongo-v21');
+    const cache = await caches.open('nihongo-v22');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v21'),
-      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/basics.js', 'js/app.js'],
+      versionPresent: names.includes('nihongo-v22'),
+      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/basics.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v21 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v22 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
@@ -181,7 +181,7 @@ async function main() {
 
   console.log('Browser smoke test: PASS');
   console.log('Viewports: 390 × 844 mobile emulation and 1365 × 900 desktop Chromium (not iPhone Safari)');
-  console.log('Lessons opened and completed: 42');
+  console.log('Lessons opened and completed: 45');
   console.log('Quiz questions answered through UI: ' + totalQuestions);
   console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence, mobile/desktop overflow and PWA offline shell: PASS');
 }
