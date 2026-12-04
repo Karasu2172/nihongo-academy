@@ -63,7 +63,7 @@ const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).pad
 const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
 const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 75, '課程總數應為 72 堂');
+assert.equal(lessonIds.length, 75, '課程總數應為 75 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
