@@ -297,8 +297,123 @@ function home(){
 
   </div>`;
 }
-function course(){let nr=0,nd=0,np=0;const sec=D.curriculum.map(s=>`<details><summary>${s.name}</summary>${s.units.map(u=>`<p class="mut" style="margin-top:10px"><b>${u.name}</b></p>${u.lessons.length?u.lessons.map(l=>typeof l=='string'?(np++,`<p class="mut">・${l}　<span class="tag">規劃中</span></p>`):(nr++,S.done[l.id]&&nd++,`<div class="row sp"><span>${S.done[l.id]?'✅':'📘'} ${l.title}</span>${unlocked(l.id)?`<button class="btn sm" data-act="start" data-id="${l.id}">${S.done[l.id]?'重學':'開始'}</button>`:'<span class="tag">🔒 先通過上一堂</span>'}</div>`)).join(''):(np++,'<p class="mut">・規劃中，內容尚未製作</p>')}`).join('')}</details>`).join('');
-return`<h1>課程</h1><div class="card"><p>可學課程 ${nr} 堂（完成 ${nd}）；其餘 ${np} 項為規劃中，尚未製作內容。</p><button class="btn full" data-act="kana">假名表（點擊發音）</button></div><div class="card">${sec}</div>`}
+
+function course(){
+  let actual=0,completed=0,planned=0;
+
+  const groups=D.curriculum.map((section,si)=>{
+    let sectionActual=0,sectionDone=0;
+
+    const units=section.units.map((unit,ui)=>{
+      const items=unit.lessons.map(item=>{
+        if(typeof item==='string'){
+          planned++;
+          return `
+            <div class="ef-course-item is-planned">
+              <span class="ef-course-item-mark">—</span>
+              <span class="ef-course-item-name">${esc(item)}</span>
+              <span class="ef-course-item-status">規劃中</span>
+            </div>`;
+        }
+
+        actual++;
+        sectionActual++;
+        const done=!!S.done[item.id];
+        const open=unlocked(item.id);
+
+        if(done){
+          completed++;
+          sectionDone++;
+        }
+
+        return `
+          <div class="ef-course-item ${done?'is-done':''} ${!open?'is-locked':''}">
+            <span class="ef-course-item-mark">${done?'✓':open?'○':'🔒'}</span>
+            <span class="ef-course-item-name">${esc(item.title)}</span>
+            ${
+              open
+              ? `<button class="btn sm" data-act="start" data-id="${item.id}">${done?'重新學習':'開始課程'} →</button>`
+              : `<span class="ef-course-item-status">尚未解鎖</span>`
+            }
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="ef-course-unit">
+          <div class="ef-course-unit-title">${esc(unit.name)}</div>
+          ${items || '<div class="ef-course-empty">課程內容尚未建立</div>'}
+        </div>`;
+    }).join('');
+
+    const pct=sectionActual
+      ? Math.round(sectionDone/sectionActual*100)
+      : 0;
+
+    return `
+      <details class="ef-course-group" ${si===0?'open':''}>
+        <summary>
+          <span class="ef-course-group-no">${String(si+1).padStart(2,'0')}</span>
+          <span class="ef-course-group-info">
+            <b>${esc(section.name)}</b>
+            <small>${sectionActual?`${sectionDone} / ${sectionActual} 堂完成`:'課程內容規劃中'}</small>
+          </span>
+          <span class="ef-course-group-percent">${pct}%</span>
+        </summary>
+        <div class="ef-course-group-content">${units}</div>
+      </details>`;
+  }).join('');
+
+  const pct=actual?Math.round(completed/actual*100):0;
+
+  return `
+    <div class="ef-course">
+      <header class="ef-page-header">
+        <div class="ef-kicker">ACADEMY DATABASE / CURRICULUM</div>
+        <h1>課程資料庫</h1>
+        <p>從文字、發音到 JLPT，逐步建立完整日語能力。</p>
+      </header>
+
+      <section class="ef-course-overview">
+        <div class="ef-kicker">LEARNING PROGRAM / N5</div>
+        <div class="ef-course-overview-title">日本語課程總覽</div>
+        <div class="ef-course-overview-stats">
+          <div>
+            <b>${completed}<small> / ${actual}</small></b>
+            <span>已完成課程</span>
+          </div>
+          <div>
+            <b>${planned}</b>
+            <span>規劃中項目</span>
+          </div>
+          <div>
+            <b>${pct}%</b>
+            <span>整體完成率</span>
+          </div>
+        </div>
+        <div class="ef-progress-track">
+          <i style="width:${pct}%"></i>
+        </div>
+      </section>
+
+      <div class="ef-course-section-heading">
+        <div>
+          <div class="ef-kicker">COURSE ARCHIVE</div>
+          <h3>學習路線</h3>
+        </div>
+        <span class="ef-section-index">01 / PROGRAM</span>
+      </div>
+
+      <div class="ef-course-groups">${groups}</div>
+
+      <section class="ef-course-tools">
+        <div class="ef-kicker">TRAINING TOOLS</div>
+        <h3>基礎訓練工具</h3>
+        <p>隨時複習平假名與片假名。</p>
+        <button class="btn full" data-act="kana">開啟假名資料庫 →</button>
+      </section>
+    </div>`;
+}
+
 function review(){const ids=Object.keys(S.srs),due=dueIds(),over=ids.filter(k=>S.srs[k].due<today()),weak=ids.filter(k=>S.srs[k].w>0&&S.srs[k].box<=2),ma=ids.filter(k=>S.srs[k].box>=4),done=S.rev[today()]||0;
 return`<h1>複習</h1><div class="grid2"><div class="card stat"><b>${due.length}</b>今日到期</div><div class="card stat"><b>${over.length}</b>逾期</div><div class="card stat"><b>${weak.length}</b>待加強</div><div class="card stat"><b>${ma.length}</b>已掌握</div></div><div class="card"><p>今日已複習 ${done} 題；完成率 ${done+due.length?Math.round(done/(done+due.length)*100):0}%</p><div class="row"><div class="bar"><i style="width:${done+due.length?done/(done+due.length)*100:0}%"></i></div></div></div>${due.length?`<button class="btn full" data-act="review">開始複習（最多 15 題）</button>`:'<div class="card"><p>目前沒有到期項目。完成課程後單字與錯題會自動排程。</p></div>'}<p class="mut">間隔：當天→1→3→7→14→30 天；答錯退回並於當天再出現。</p>`}
 function challenge(){const sc=D.scene;return`<h1>挑戰</h1>
