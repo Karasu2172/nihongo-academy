@@ -168,8 +168,8 @@ for (const lesson of Object.values(D.lessons)) {
         assert.ok(Array.isArray(pair) && pair.length === 2, label + ' 配對項目格式錯誤');
         pair.forEach((value) => assert.ok(typeof value === 'string' && value.trim(), label + ' 配對項目為空'));
       });
-      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[0])).size, q.pairs.length, label + ' 配對題左側項目不可重複');
-      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[1])).size, q.pairs.length, label + ' 配對題右側選項不可重複');
+      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[0]))).size, q.pairs.length, label + ' 配對題左側項目不可重複');
+      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[1]))).size, q.pairs.length, label + ' 配對題右側選項不可重複');
     }
   });
 
