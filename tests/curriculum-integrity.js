@@ -219,6 +219,17 @@ n2AdvancedInputChecks.forEach(([id, expected]) => {
     assert.ok(question.ok.includes(pattern), id + ' 填空答案必須對應本課句型 ' + pattern);
   });
 });
+generatedN2Ids.slice(8).forEach((id) => {
+  const lesson = D.lessons[id];
+  [0, 1].forEach((index) => {
+    assert.equal(lesson.quiz[index].opts[lesson.quiz[index].a], lesson.forms[index].zh,
+      id + ' 第 ' + (index + 1) + ' 題正解必須對應相同句型的中文例句');
+    assert.equal(lesson.quiz[index + 2].opts[lesson.quiz[index + 2].a], lesson.classes[index][2],
+      id + ' 第 ' + (index + 3) + ' 題正解必須對應相同句型的功能說明');
+  });
+  assert.equal(lesson.quiz[13].opts[lesson.quiz[13].a], lesson.summary[0],
+    id + ' 最後一題正解必須對應本課第一項總結');
+});
 assert.equal(D.lessons.n3_03.sentences[1].parts[0][0], '彼は', 'N3-03 第二句拆解不可遺漏主語「彼は」');
 
 n3Ids.forEach((id) => {
