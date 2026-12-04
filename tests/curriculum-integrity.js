@@ -68,7 +68,14 @@ assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23'
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-01～N4-37');
+
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
+
+const moraQuestion = D.lessons.b09.quiz.find((q) => q.q === '「きって」共有幾拍？');
+assert.ok(moraQuestion, '入門 B03 缺少促音拍數題');
+assert.equal(moraQuestion.opts[moraQuestion.a], '三拍', 'きって必須計為三拍（き・っ・て）');
+assert.ok(D.lessons.n4_36.forms.some((form) => form.jp.includes('買う→買われる')), 'N4-36 必須教到う結尾動詞的受身形');
+assert.ok(D.lessons.n4_37.forms.some((form) => form.jp.includes('買う→買わせる')), 'N4-37 必須教到う結尾動詞的使役形');
 
 const curriculumIds = [];
 D.curriculum.forEach((section) => {
