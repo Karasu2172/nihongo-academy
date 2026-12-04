@@ -93,6 +93,7 @@ const vocabIds = new Set(D.vocab.map((item) => item.id));
 assert.equal(vocabIds.size, D.vocab.length, '共用單字 ID 不可重複');
 const supportedTypes = new Set(['mc', 'listen', 'tf', 'multi', 'input', 'order', 'match']);
 const questionCounts = { beginner: 0, n5: 0, n4: 0, total: 0 };
+const questionFingerprints = new Map();
 
 function normalize(value) {
   return String(value ?? '')
@@ -167,6 +168,19 @@ for (const lesson of Object.values(D.lessons)) {
   const categories = new Map();
   lesson.quiz.forEach((q, index) => {
     const label = lesson.id + ' 第 ' + (index + 1) + ' 題';
+    const fingerprint = JSON.stringify({
+      type: q.t,
+      question: normalize(q.q),
+      say: normalize(q.say || ''),
+      options: (q.opts || []).map(normalize),
+      accepted: (q.ok || []).map(normalize),
+      tiles: (q.tiles || []).map(normalize),
+      answer: q.a,
+      pairs: (q.pairs || []).map((pair) => pair.map(normalize))
+    });
+    assert.ok(!questionFingerprints.has(fingerprint),
+      label + ' 與 ' + questionFingerprints.get(fingerprint) + ' 的完整題目資料重複');
+    questionFingerprints.set(fingerprint, label);
     assert.ok(supportedTypes.has(q.t), label + ' 使用不支援的題型：' + q.t);
     assert.ok(q.q && q.why, label + ' 缺少題幹或解析');
     assert.ok(Array.isArray(q.form) && q.form.length, label + ' 缺少考核分類');
