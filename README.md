@@ -1,0 +1,32 @@
+# 日本語學院・Nihongo Academy（PWA）
+
+純 HTML/CSS/JS，免費、無伺服器；學習資料只存在你的裝置（localStorage）。
+
+## 本機測試
+`python3 -m http.server 8080` 後開 http://localhost:8080 （雙擊 index.html 無法使用 Service Worker）。
+
+## GitHub Pages 部署
+1. 建立 Public repo，上傳全部檔案（index.html、css、js、icons、manifest.json、service-worker.js；`.github` 若上傳不到可略過）。
+2. Settings › Pages：Source 選 GitHub Actions；若沒上傳 workflow，改選 Deploy from a branch › main › / (root)。
+3. 網址：`https://<帳號>.github.io/<repo名>/`。所有資源皆為相對路徑，子路徑可用。
+
+## iPhone 安裝
+Safari 開啟網址 › 分享 › 加入主畫面。首次需連網，之後可離線。
+
+## 備份
+個人中心：匯出 JSON；若 iPhone 下載沒反應，用「複製備份文字」存到備忘錄，再用「從文字匯入」。
+
+## 新增課程
+`js/data.js`（g01～g03）、`js/n5b.js`（g04～g05 與 N5 大綱）、`js/n5c.js`（g06～g07）：新增 `D.lessons.gXX`、加入 `D.order` 與 `D.curriculum`。
+更新網站後需開 App 兩次才見新版；要強制更新請改 `service-worker.js` 的 `nihongo-v5`。
+
+## N5 目前進度（7 堂可學、99 題）
+g01 動詞四種變化／g02 は・も・の 與名詞句／g03 に・へ・で／g04 數字與時刻／g05 形容詞／g06 動詞て形／g07 動詞ない形。
+通過條件：總分 ≥75%，且每個考核項目 ≥50%。
+## 部署方式（二選一，不要同時使用）
+- 方式 A（目前 repo 內有 workflow）：Settings › Pages › Source 選 **GitHub Actions**。
+- 方式 B：Source 選 **Deploy from a branch**（main / root），並刪除 `.github/workflows/pages.yml`，否則 workflow 會顯示失敗（網站本身仍會更新）。
+## 尚未製作
+は・が 區別、を・と・から・まで、日期星期、數量詞與價格、比較、辭書形、〜たい・〜ましょう、〜てもいい／〜てはいけません、
+指示詞、あります／います、疑問詞、基礎漢字、閱讀、聽力單元、綜合模擬、Boss 挑戰、其餘實戰情境、語音辨識口說。
+N4～N1 尚未開始（大綱中不放空殼）。語音依賴裝置日文語音；本 App 不評分發音。
