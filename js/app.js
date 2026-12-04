@@ -64,7 +64,7 @@ return h+`<button class="btn full" data-act="resdone">完成</button>`}
 function startLesson(id,resume){const l=S.last&&resume?S.last:null;L={id,stage:l?l.stage:0,max:l?l.max:0,elapsed:l?l.elapsed:0,zh:false,flip:l?l.flip:[],sz:{}};V={type:'lesson'};render()}
 const tm=()=>{const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');return f(L.elapsed)+' / 30:00'};
 const vl=z=>z.vocab.map(id=>D.vocab.find(v=>v.id===id));
-const unlocked=id=>{const i=D.order.indexOf(id);return i<=0||!!S.done[D.order[i-1]]};
+const unlocked=id=>{const order=String(id).startsWith('n4_')?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&String(id).startsWith('n4_'))return D.order.every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
 const learned=()=>D.vocab.filter(v=>S.srs[v.id]);
 const sbtn=t=>`<button class="spk" data-say="${t}">🔊</button>`;
 function lessonV(){const z=D.lessons[L.id],st=L.stage,N=['情境輸入','單字與聽音','文法教學','跟讀與輸出','測驗與總結'],M=[8,6,6,6,4];
@@ -116,16 +116,18 @@ function home(){
       </div>`;
   }else{
     const next=D.order.find(id=>!S.done[id]);
+    const nextN4=(D.orderN4||[]).find(id=>!S.done[id]);
     const beginnerNext=D.curriculum.flatMap(s=>s.units.flatMap(u=>u.lessons))
       .find(item=>item&&item.id&&item.id.startsWith('b')&&!S.done[item.id]);
-    const nextId=next||(beginnerNext&&beginnerNext.id);
+    const nextId=next||nextN4||(beginnerNext&&beginnerNext.id);
     if(nextId&&D.lessons[nextId]){
       const isN5=nextId.startsWith('g');
+      const isN4=nextId.startsWith('n4_');
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
           <div class="ef-mission-title">${esc(D.lessons[nextId].title)}</div>
-          <div class="ef-mission-meta">${isN5?'N5 課程':'入門課程'} · 建議學習 30 分鐘</div>
+          <div class="ef-mission-meta">${isN5?'N5 課程':isN4?'N4 課程':'入門課程'} · 建議學習 30 分鐘</div>
           <button class="btn full" data-act="start" data-id="${nextId}">
             開始課程 <span>→</span>
           </button>
@@ -144,8 +146,9 @@ function home(){
   }
 
   const hist=S.hist.slice(0,3);
-  const completed=D.order.filter(id=>S.done[id]).length;
-  const total=D.order.length;
+  const allOrder=[...D.order,...(D.orderN4||[])];
+  const completed=allOrder.filter(id=>S.done[id]).length;
+  const total=allOrder.length;
 
   return `
   <div class="ef-home">
