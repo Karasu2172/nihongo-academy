@@ -56,6 +56,7 @@ assert.deepEqual(
 );
 
 const vocabIds = new Set(D.vocab.map((item) => item.id));
+assert.equal(vocabIds.size, D.vocab.length, '共用單字 ID 不可重複');
 const supportedTypes = new Set(['mc', 'listen', 'tf', 'multi', 'input', 'order', 'match']);
 const questionCounts = { beginner: 0, n5: 0, total: 0 };
 
@@ -79,13 +80,14 @@ function sameMultiset(a, b) {
 }
 
 for (const vocab of D.vocab) {
-  assert.ok(vocab.id && vocab.jp && vocab.kana && vocab.zh, '共用單字資料有缺漏');
+  assert.ok(vocab.id && vocab.jp && vocab.kana && vocab.zh && vocab.ex && vocab.exzh, '共用單字資料有缺漏');
 }
 
 for (const lesson of Object.values(D.lessons)) {
   assert.ok(lesson.title && Array.isArray(lesson.goals) && lesson.goals.length >= 3, lesson.id + ' 課程目標不完整');
   assert.ok(Array.isArray(lesson.quiz) && lesson.quiz.length > 0, lesson.id + ' 缺少測驗');
   assert.ok(Array.isArray(lesson.vocab) && lesson.vocab.length >= 5, lesson.id + ' 缺少足夠的 vocab');
+  assert.equal(new Set(lesson.vocab).size, lesson.vocab.length, lesson.id + ' 單字引用不可重複');
   lesson.vocab.forEach((id) => assert.ok(vocabIds.has(id), lesson.id + ' 引用不存在的單字：' + id));
 
   assert.ok(Array.isArray(lesson.scene) && lesson.scene.length >= 3, lesson.id + ' 情境對話不足');
