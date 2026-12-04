@@ -43,8 +43,8 @@ assert.ok(G && Array.isArray(G.levels) && Array.isArray(G.nodes), '文法知識�
 assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程');
 assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
 assert.equal(G.counts.n3, 24, '知識圖譜必須完整連結 24 個 N3 課程');
-assert.equal(G.counts.n2, 16, '知識圖譜必須連結已建立的 12 個 N2 課程');
-assert.equal(G.nodes.length, 100, '目前知識圖譜應有 96 個已建立節點');
+assert.equal(G.counts.n2, 20, '知識圖譜必須連結已建立的 20 個 N2 課程');
+assert.equal(G.nodes.length, 104, '目前知識圖譜應有 104 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
 assert.equal(G.levels.find((level) => level.id === 'n2').status, 'available', 'N2 已有正式課程，應標示為開放');
@@ -82,9 +82,9 @@ const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).pad
 const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
 const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
-const n2Ids = Array.from({ length: 16 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
+const n2Ids = Array.from({ length: 20 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 115, '課程總數應為 111 堂');
+assert.equal(lessonIds.length, 119, '課程總數應為 119 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
@@ -433,11 +433,11 @@ assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
 assert.equal(questionCounts.n5, 319, 'N5 測驗題數應為 319 題');
 assert.equal(questionCounts.n4, 555, 'N4 測驗題數應為 555 題');
 assert.equal(questionCounts.n3, 328, 'N3 測驗題數應為 328 題');
-assert.equal(questionCounts.n2, 224, 'N2 測驗題數應為 112 題');
-assert.equal(questionCounts.total, 1576, '總測驗題數應為 1464 題');
+assert.equal(questionCounts.n2, 280, 'N2 測驗題數應為 112 題');
+assert.equal(questionCounts.total, 1632, '總測驗題數應為 1632 題');
 
 console.log('Nihongo Academy curriculum integrity: PASS');
-console.log('Lessons: 115 (beginner 15, N5 23, N4 37, N3 24, N2 16)');
-console.log('Quiz items: 1576 (beginner 150, N5 319, N4 555, N3 328, N2 224)');
+console.log('Lessons: 119 (beginner 15, N5 23, N4 37, N3 24, N2 20)');
+console.log('Quiz items: 1632 (beginner 150, N5 319, N4 555, N3 328, N2 280)');
 console.log('Scenarios: 18 (dialogue lines and comprehension questions validated)');
 console.log('All course references, vocabulary links, question structures, answer keys, explanations, scenario data and category minimums: PASS');
