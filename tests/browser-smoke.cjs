@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// End-to-end browser smoke test for beginner, N5, N4 and the first N3 unit.
+// End-to-end browser smoke test for beginner, N5, N4 and all 24 N3 lessons.
 // Run after: npm install --no-save playwright && npx playwright install chromium
 // Start a local HTTP server at http://127.0.0.1:8080 before running this file.
 
