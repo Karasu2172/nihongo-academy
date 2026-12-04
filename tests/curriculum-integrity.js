@@ -102,6 +102,7 @@ n3Ids.slice(4).forEach((id) => {
     assert.ok(word && !Array.from(word.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), id + ' 單字假名欄不可混入漢字：' + vocabId);
   });
   assert.equal(lesson.wrongTitle, '易混淆觀念', id + ' 的概念辨析不可誤標為錯誤句');
+  assert.equal(new Set(lesson.classes.map((item) => item[2])).size, lesson.classes.length, id + ' 的例句功能標籤不可重複，避免干擾選項出現第二個正解');
   assert.ok(lesson.forms.every((form) => !Array.from(form.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff)), id + ' 文法例句的假名欄不可混入漢字');
   assert.ok(lesson.sentences.every((sentence) => sentence.parts.every((part) => !['前半句', '核心表現', '後半句'].includes(part[0]))), id + ' 不可使用無內容的通用句子拆解標籤');
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
