@@ -44,7 +44,7 @@
 - `js/n1.js`：N1-01～N1-24 正式教材；每課五個專屬單字、四組核心句型、情境對話、句子拆解與十四題測驗。
 - `js/basics.js`：入門 b01～b15。
 - `js/practice.js`：18 種對話情境與理解測驗資料。
-- `js/grammar.js`：N5～N1 文法知識圖譜資料層；由已建立課程產生 N5、N4、N3 知識節點，N2、N1 均已建立二十四個正式課程節點。
+- `js/grammar.js`：N5～N1 文法知識圖譜資料層；由 N5～N1 已建立課程產生 132 個正式文法知識節點。
 - `js/app.js`：課程、測驗、XP、複習、學習紀錄及介面邏輯。
 - `service-worker.js`：PWA 快取與離線支援。
 - `tests/curriculum-integrity.js`：課程、測驗與情境資料完整性檢查。
