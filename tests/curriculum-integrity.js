@@ -1,0 +1,200 @@
+'use strict';
+
+// Browser-independent integrity checks for Nihongo Academy lesson data.
+// Run from the repository root: node tests/curriculum-integrity.js
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const sandbox = {};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+
+[
+  'js/data.js',
+  'js/n5b.js',
+  'js/n5c.js',
+  'js/n5d.js',
+  'js/n4.js',
+  'js/n4b.js',
+  'js/n4c.js',
+  'js/basics.js'
+].forEach((file) => {
+  const source = fs.readFileSync(path.join(root, file), 'utf8');
+  vm.runInContext(source, sandbox, { filename: file });
+});
+
+const D = sandbox.DATA;
+assert.ok(D && D.lessons && D.curriculum, 'DATA、lessons 或 curriculum 未正確載入');
+
+const lessonIds = Object.keys(D.lessons);
+const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
+const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
+const n4Ids = Array.from({ length: 10 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
+
+assert.equal(lessonIds.length, 47, '課程總數應為 47 堂');
+assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G22');
+beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
+n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
+assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-01～N4-10');
+n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
+
+const curriculumIds = [];
+D.curriculum.forEach((section) => {
+  assert.ok(Array.isArray(section.units), '課程區段缺少 units：' + section.name);
+  section.units.forEach((unit) => {
+    assert.ok(Array.isArray(unit.lessons), '課程單元缺少 lessons：' + unit.name);
+    unit.lessons.forEach((item) => {
+      if (typeof item === 'string') return;
+      assert.ok(item && item.id && D.lessons[item.id], '課程目錄引用不存在的課程');
+      curriculumIds.push(item.id);
+    });
+  });
+});
+assert.equal(new Set(curriculumIds).size, curriculumIds.length, '課程目錄有重複課程');
+assert.deepEqual(
+  [...curriculumIds].sort(),
+  [...lessonIds].sort(),
+  '課程目錄與實際課程資料不一致'
+);
+
+const vocabIds = new Set(D.vocab.map((item) => item.id));
+assert.equal(vocabIds.size, D.vocab.length, '共用單字 ID 不可重複');
+const supportedTypes = new Set(['mc', 'listen', 'tf', 'multi', 'input', 'order', 'match']);
+const questionCounts = { beginner: 0, n5: 0, n4: 0, total: 0 };
+
+function normalize(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .replace(/[\s、。，．,.！？!?　]/g, '')
+    .toLowerCase();
+}
+
+function sameMultiset(a, b) {
+  if (a.length !== b.length) return false;
+  const counts = new Map();
+  a.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+  for (const value of b) {
+    const count = counts.get(value) || 0;
+    if (!count) return false;
+    counts.set(value, count - 1);
+  }
+  return [...counts.values()].every((count) => count === 0);
+}
+
+for (const vocab of D.vocab) {
+  assert.ok(vocab.id && vocab.jp && vocab.kana && vocab.zh && vocab.ex && vocab.exzh, '共用單字資料有缺漏');
+}
+
+for (const lesson of Object.values(D.lessons)) {
+  assert.ok(lesson.title && Array.isArray(lesson.goals) && lesson.goals.length >= 3, lesson.id + ' 課程目標不完整');
+  assert.ok(Array.isArray(lesson.quiz) && lesson.quiz.length > 0, lesson.id + ' 缺少測驗');
+  assert.ok(Array.isArray(lesson.vocab) && lesson.vocab.length >= 5, lesson.id + ' 缺少足夠的 vocab');
+  assert.equal(new Set(lesson.vocab).size, lesson.vocab.length, lesson.id + ' 單字引用不可重複');
+  lesson.vocab.forEach((id) => assert.ok(vocabIds.has(id), lesson.id + ' 引用不存在的單字：' + id));
+
+  assert.ok(Array.isArray(lesson.scene) && lesson.scene.length >= 3, lesson.id + ' 情境對話不足');
+  lesson.scene.forEach((line, i) => {
+    assert.ok(line.jp && line.kana && line.zh, lesson.id + ' 情境 ' + (i + 1) + ' 缺少日文、假名或翻譯');
+  });
+
+  assert.ok(Array.isArray(lesson.forms) && lesson.forms.length >= 4, lesson.id + ' 文法教學表格不足');
+  lesson.forms.forEach((form, i) => {
+    assert.ok(form.k && form.jp && form.kana && form.zh && form.how, lesson.id + ' 文法表格 ' + (i + 1) + ' 欄位不完整');
+  });
+
+  assert.ok(lesson.sceneTitle && lesson.formTitle && lesson.formNote && lesson.tblTitle && lesson.classNote && lesson.timeNote, lesson.id + ' 教學區塊標題或說明不完整');
+
+  assert.ok(Array.isArray(lesson.sentences) && lesson.sentences.length >= 3, lesson.id + ' 教學例句不足');
+  lesson.sentences.forEach((sentence, i) => {
+    assert.ok(sentence.jp && sentence.kana && sentence.zh, lesson.id + ' 例句 ' + (i + 1) + ' 缺少日文、假名或翻譯');
+    assert.ok(Array.isArray(sentence.parts) && sentence.parts.length > 0, lesson.id + ' 例句 ' + (i + 1) + ' 缺少句子拆解');
+    sentence.parts.forEach((part) => {
+      assert.ok(Array.isArray(part) && part.length === 3 && part.every(Boolean), lesson.id + ' 例句拆解欄位不完整');
+    });
+  });
+
+  (lesson.extra || []).forEach((extra, i) => {
+    assert.ok(Array.isArray(extra) && extra.length >= 2 && extra[0] && Array.isArray(extra[1]), lesson.id + ' 延伸教學 ' + (i + 1) + ' 格式錯誤');
+    extra[1].forEach((row) => {
+      assert.ok(Array.isArray(row) && row.length >= 3 && row.every(Boolean), lesson.id + ' 延伸教學 ' + (i + 1) + ' 的例子不完整');
+    });
+  });
+
+  assert.ok(Array.isArray(lesson.wrong) && lesson.wrong.length >= 3, lesson.id + ' 常見錯誤示範不足');
+  lesson.wrong.forEach((item, i) => {
+    assert.ok(Array.isArray(item) && item.length >= 3 && item.every(Boolean), lesson.id + ' 常見錯誤 ' + (i + 1) + ' 欄位不完整');
+  });
+
+  assert.ok(Array.isArray(lesson.classes) && lesson.classes.length >= 3, lesson.id + ' 規則整理不足');
+  lesson.classes.forEach((item, i) => {
+    assert.ok(Array.isArray(item) && item.length >= 3 && item.every(Boolean), lesson.id + ' 規則整理 ' + (i + 1) + ' 欄位不完整');
+  });
+
+  assert.ok(Array.isArray(lesson.summary) && lesson.summary.length >= 3, lesson.id + ' 課程總結不足');
+
+  const categories = new Map();
+  lesson.quiz.forEach((q, index) => {
+    const label = lesson.id + ' 第 ' + (index + 1) + ' 題';
+    assert.ok(supportedTypes.has(q.t), label + ' 使用不支援的題型：' + q.t);
+    assert.ok(q.q && q.why, label + ' 缺少題幹或解析');
+    assert.ok(Array.isArray(q.form) && q.form.length, label + ' 缺少考核分類');
+    q.form.forEach((category) => categories.set(category, (categories.get(category) || 0) + 1));
+
+    if (q.t === 'mc' || q.t === 'listen') {
+      assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' 缺少選項');
+      q.opts.forEach((option) => assert.ok(typeof option === 'string' && option.trim(), label + ' 有空白選項'));
+      assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length, label + ' 答案索引無效');
+      const normalizedOptions = q.opts.map(normalize);
+      assert.equal(new Set(normalizedOptions).size, normalizedOptions.length, label + ' 有重複選項');
+    } else if (q.t === 'tf') {
+      assert.equal(typeof q.a, 'boolean', label + ' 是非題答案必須是 boolean');
+    } else if (q.t === 'multi') {
+      assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' 多選題缺少選項');
+      assert.ok(Array.isArray(q.a) && q.a.length > 0, label + ' 多選題缺少答案');
+      assert.equal(new Set(q.a).size, q.a.length, label + ' 多選答案索引重複');
+      q.a.forEach((answer) => assert.ok(Number.isInteger(answer) && answer >= 0 && answer < q.opts.length, label + ' 多選答案索引無效'));
+    } else if (q.t === 'input') {
+      assert.ok(Array.isArray(q.ok) && q.ok.length > 0, label + ' 缺少可接受答案');
+      q.ok.forEach((answer) => assert.ok(typeof answer === 'string' && normalize(answer), label + ' 有空白可接受答案'));
+      const normalized = q.ok.map(normalize);
+      assert.equal(new Set(normalized).size, normalized.length, label + ' 有正規化後重複的可接受答案');
+    } else if (q.t === 'order') {
+      assert.ok(Array.isArray(q.tiles) && Array.isArray(q.a), label + ' 排列題資料格式錯誤');
+      assert.ok(q.tiles.every((tile) => typeof tile === 'string' && tile.trim()), label + ' 排列題有空白字塊');
+      assert.equal(new Set(q.tiles.map(normalize)).size, q.tiles.length, label + ' 排列題不可使用完全相同的字塊，避免介面無法分別選取');
+      assert.ok(sameMultiset(q.tiles, q.a), label + ' 正解與可用字塊不一致');
+      (q.alts || []).forEach((alt) => assert.ok(sameMultiset(q.tiles, alt), label + ' 合理替代答案與字塊不一致'));
+    } else if (q.t === 'match') {
+      assert.ok(Array.isArray(q.pairs) && q.pairs.length >= 2, label + ' 配對題資料不足');
+      q.pairs.forEach((pair) => {
+        assert.ok(Array.isArray(pair) && pair.length === 2, label + ' 配對項目格式錯誤');
+        pair.forEach((value) => assert.ok(typeof value === 'string' && value.trim(), label + ' 配對項目為空'));
+      });
+      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[0]))).size, q.pairs.length, label + ' 配對題左側項目不可重複');
+      assert.equal(new Set(q.pairs.map((pair) => normalize(pair[1]))).size, q.pairs.length, label + ' 配對題右側選項不可重複');
+    }
+  });
+
+  categories.forEach((count, category) => {
+    assert.ok(count >= 2, lesson.id + ' 考核分類「' + category + '」少於兩題');
+  });
+
+  questionCounts.total += lesson.quiz.length;
+  if (lesson.id.startsWith('b')) questionCounts.beginner += lesson.quiz.length;
+  if (lesson.id.startsWith('g')) questionCounts.n5 += lesson.quiz.length;
+  if (lesson.id.startsWith('n4_')) questionCounts.n4 += lesson.quiz.length;
+}
+
+assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
+assert.equal(questionCounts.n5, 302, 'N5 測驗題數應為 302 題');
+assert.equal(questionCounts.n4, 150, 'N4 測驗題數應為 150 題');
+assert.equal(questionCounts.total, 602, '總測驗題數應為 602 題');
+
+console.log('Nihongo Academy curriculum integrity: PASS');
+console.log('Lessons: 47 (beginner 15, N5 22, N4 10)');
+console.log('Quiz items: 602 (beginner 150, N5 302, N4 150)');
+console.log('All course references, vocabulary links, question structures, answer keys, explanations and category minimums: PASS');
