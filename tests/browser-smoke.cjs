@@ -119,10 +119,10 @@ async function main() {
   assert.equal(mixedSample.length, 20, '跨課程抽題應提供 20 題');
   const sampledLessonIds = mixedSample.map((q) => q._id.split(':')[1]);
   assert.equal(new Set(sampledLessonIds).size, 20, '跨課程測驗不可在同一回合重複抽到同一堂課');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('b')).length, 4, '跨課程測驗應包含 4 題入門課程');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('g')).length, 5, '跨課程測驗應包含 5 題 N5 課程');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n4_')).length, 6, '跨課程測驗應包含 6 題 N4 課程');
-  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n3_')).length, 5, '跨課程測驗應包含 5 題 N3 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('b')).length, 5, '跨課程測驗應包含 5 題入門課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('g')).length, 6, '跨課程測驗應包含 6 題 N5 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n4_')).length, 5, '跨課程測驗應包含 5 題 N4 課程');
+  assert.equal(sampledLessonIds.filter((id) => id.startsWith('n3_')).length, 4, '跨課程測驗應包含 4 題 N3 課程');
   await page.locator('button[data-act="comprehensive"]').click();
   assert.ok((await page.locator('#app').innerText()).includes('1/20'), '跨課程綜合測驗應混合 20 題並可開始');
   page.once('dialog', (dialog) => dialog.accept());
