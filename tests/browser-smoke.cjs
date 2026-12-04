@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// End-to-end browser smoke test for the beginner, N5 and first thirty N4 lessons.
+// End-to-end browser smoke test for the beginner, N5 and first thirty-five N4 lessons.
 // Run after: npm install --no-save playwright && npx playwright install chromium
 // Start a local HTTP server at http://127.0.0.1:8080 before running this file.
 
@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const BASE = 'http://127.0.0.1:8080/';
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
 const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
-const n4Ids = Array.from({ length: 30 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
+const n4Ids = Array.from({ length: 35 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 const allIds = [...beginnerIds, ...n5Ids, ...n4Ids];
 
 async function clickTile(page, token) {
@@ -137,7 +137,7 @@ async function main() {
 
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
-  assert.equal(await page.locator('.ef-course-item').count(), 67, '課程列表應有 67 堂實際課程');
+  assert.equal(await page.locator('.ef-course-item').count(), 72, '課程列表應有 72 堂實際課程');
 
   let totalQuestions = 0;
   for (const id of allIds) {
@@ -172,13 +172,13 @@ async function main() {
     await page.locator('button[data-act="resdone"]').click();
   }
 
-  assert.equal(totalQuestions, 902, '應實際走完全部 902 題');
+  assert.equal(totalQuestions, 977, '應實際走完全部 977 題');
 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('b')).length, 15, '入門課程應全部完成');
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('g')).length, 22, 'N5 課程應全部完成');
-  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n4_')).length, 30, 'N4 課程應全部完成');
-  assert.equal(Object.keys(stored.results).length, 67, '67 堂課都應保存測驗紀錄');
+  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('n4_')).length, 35, 'N4 課程應全部完成');
+  assert.equal(Object.keys(stored.results).length, 72, '72 堂課都應保存測驗紀錄');
   assert.ok(stored.xp >= 67 * 70, 'XP 獎勵應正常累計');
 
   await page.locator('button[data-act="tab"][data-t="profile"]').click();
@@ -186,7 +186,7 @@ async function main() {
   await page.reload({ waitUntil: 'networkidle' });
   const afterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(afterReload.xp, stored.xp, '重新載入後 XP 不應遺失');
-  assert.equal(Object.keys(afterReload.results).length, 67, '重新載入後課程測驗紀錄不應遺失');
+  assert.equal(Object.keys(afterReload.results).length, 72, '重新載入後課程測驗紀錄不應遺失');
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, '390px 行動版畫面不應出現水平溢位');
@@ -209,11 +209,11 @@ async function main() {
   await pwaPage.evaluate(() => navigator.serviceWorker.ready);
   const cacheReport = await pwaPage.evaluate(async () => {
     const names = await caches.keys();
-    const cache = await caches.open('nihongo-v28');
+    const cache = await caches.open('nihongo-v29');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
       versionPresent: names.includes('nihongo-v28'),
-      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
+      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
@@ -229,7 +229,7 @@ async function main() {
 
   console.log('Browser smoke test: PASS');
   console.log('Viewports: 390 × 844 mobile emulation and 1365 × 900 desktop Chromium (not iPhone Safari)');
-  console.log('Lessons opened and completed: 67');
+  console.log('Lessons opened and completed: 72');
   console.log('Quiz questions answered through UI: ' + totalQuestions);
   console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence, mobile/desktop overflow and PWA offline shell: PASS');
 }
