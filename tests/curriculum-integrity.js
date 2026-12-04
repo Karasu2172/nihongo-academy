@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 'use strict';
 
 // Browser-independent integrity checks for Nihongo Academy lesson data.
@@ -63,7 +62,7 @@ const questionCounts = { beginner: 0, n5: 0, total: 0 };
 function normalize(value) {
   return String(value ?? '')
     .normalize('NFKC')
-    .replace(/[\\s、。，．,.！？!?　]/g, '')
+    .replace(/[\s、。，．,.！？!?　]/g, '')
     .toLowerCase();
 }
 
