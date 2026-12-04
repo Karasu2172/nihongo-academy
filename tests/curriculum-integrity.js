@@ -123,6 +123,7 @@ assert.ok(D.lessons.n3_04.wrong.some((item) => item[0] === '学生だわけで�
 assert.ok(!D.lessons.n3_04.wrong.some((item) => item[0].includes('学生というわけではありません（此句本身正確）')), 'N3-04 不可把正確的「というわけではない」例句列為錯誤');
 assert.ok(D.lessons.n3_04.quiz.some((q) => q.q === '排列句子：難怪他很忙。' && q.why.includes('い形容詞') && q.why.includes('不加な')), 'N3-04 忙しい＋わけです解析應清楚區分い形容詞與な形容詞');
 
+assert.ok(D.lessons.n3_15.forms.some((form) => form.jp === '学生のみならず、社会人もこの制度を利用できます'), 'N3-15 のみならず例句應明確呈現學生與社會人士都是使用者');
 const n3IntegratedReading = D.lessons.n3_24.reading;
 assert.ok(n3IntegratedReading && n3IntegratedReading.jp && n3IntegratedReading.kana && n3IntegratedReading.zh, 'N3-24 必須提供完整日文、假名與中文短文');
 assert.ok(!Array.from(n3IntegratedReading.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), 'N3-24 閱讀短文假名欄不可混入漢字');
