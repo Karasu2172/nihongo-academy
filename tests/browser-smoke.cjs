@@ -89,6 +89,40 @@ async function main() {
   const navCount = await page.locator('#nav button').count();
   assert.equal(navCount, 5, '底部導覽應有五個分頁');
 
+  // Listening and scenario practice must work without prior course completion.
+  await page.locator('button[data-act="tab"][data-t="challenge"]').click();
+  assert.equal(await page.locator('button[data-act="listen10"]').count(), 1, '聽力挑戰應可直接開始');
+  await page.locator('button[data-act="listen10"]').click();
+  assert.equal(await page.locator('.qtype').innerText(), '聽力選擇', '聽力挑戰應進入聽力題型');
+  for (let i = 0; i < 10; i++) {
+    await page.locator('button[data-act="pick"]').first().click();
+    await page.locator('button[data-act="qnext"]').click();
+  }
+  assert.ok((await page.locator('#app').innerText()).includes('LISTENING RESULT'), '聽力挑戰應顯示成績摘要');
+  await page.locator('button[data-act="resdone"]').click();
+  await page.locator('button[data-act="scene"]').click();
+  assert.equal(await page.locator('button[data-act="sceneOpen"]').count(), 15, '情境資料庫應提供 15 種可選場景');
+  await page.locator('button[data-act="sceneOpen"][data-id="self-intro"]').click();
+  assert.equal(await page.locator('.bub').count(), 4, '自我介紹情境應顯示四句對話');
+  assert.equal(await page.locator('button[data-act="sceneSpeakAll"]').count(), 1, '情境應提供整段語音播放');
+  assert.equal(await page.locator('button[data-say]').count(), 4, '每句對話應提供獨立語音播放');
+  await page.locator('button[data-act="skana"]').click();
+  await page.locator('button[data-act="szh2"]').click();
+  await page.locator('button[data-act="sceneQuiz"]').click();
+  const scenarioQuestions = await page.evaluate(() => window.DATA.scenarios.find((s) => s.id === 'self-intro').quiz);
+  for (const q of scenarioQuestions) {
+    await page.locator('button[data-act="pick"][data-k="' + q.a + '"]').click();
+    await page.locator('button[data-act="qnext"]').click();
+  }
+  assert.ok((await page.locator('#app').innerText()).includes('100%'), '情境理解測驗應能正確評分');
+  await page.locator('button[data-act="resdone"]').click();
+  const scenarioProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')).practice.scenes['self-intro']);
+  assert.equal(scenarioProgress.completed, true, '通過情境後應保存完成狀態');
+  assert.equal(scenarioProgress.best, 100, '情境最佳成績應正確保存');
+  await page.locator('button[data-act="sceneList"]').click();
+  assert.ok((await page.locator('#app').innerText()).includes('CLEARED'), '情境列表應顯示已通過狀態');
+  await page.locator('button[data-act="back"]').click();
+
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
   assert.equal(await page.locator('.ef-course-item').count(), 47, '課程列表應有 47 堂實際課程');
@@ -163,11 +197,11 @@ async function main() {
   await pwaPage.evaluate(() => navigator.serviceWorker.ready);
   const cacheReport = await pwaPage.evaluate(async () => {
     const names = await caches.keys();
-    const cache = await caches.open('nihongo-v23');
+    const cache = await caches.open('nihongo-v24');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v23'),
-      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/basics.js', 'js/app.js'],
+      versionPresent: names.includes('nihongo-v24'),
+      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
