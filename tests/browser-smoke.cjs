@@ -112,6 +112,10 @@ async function main() {
   }
   assert.ok((await page.locator('#app').innerText()).includes('LISTENING RESULT'), '聽力挑戰應顯示成績摘要');
   await page.locator('button[data-act="resdone"]').click();
+  await page.locator('button[data-act="comprehensive"]').click();
+  assert.ok((await page.locator('#app').innerText()).includes('1/20'), '跨課程綜合測驗應混合 20 題並可開始');
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.locator('button[data-act="qquit"]').click();
   await page.locator('button[data-act="scene"]').click();
   assert.equal(await page.locator('button[data-act="sceneOpen"]').count(), 18, '情境資料庫應提供 18 種可選場景');
   await page.locator('button[data-act="sceneOpen"][data-id="self-intro"]').click();
