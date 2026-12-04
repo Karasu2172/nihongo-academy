@@ -19,6 +19,7 @@ vm.createContext(sandbox);
   'js/n5c.js',
   'js/n5d.js',
   'js/n4.js',
+  'js/n4b.js',
   'js/basics.js'
 ].forEach((file) => {
   const source = fs.readFileSync(path.join(root, file), 'utf8');
