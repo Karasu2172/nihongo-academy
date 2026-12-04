@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// End-to-end browser smoke test for the complete beginner + N5 curriculum.
+// End-to-end browser smoke test for the beginner, N5 and first ten N4 lessons.
 // Run after: npm install --no-save playwright && npx playwright install chromium
 // Start a local HTTP server at http://127.0.0.1:8080 before running this file.
 
@@ -125,6 +125,8 @@ async function main() {
     assert.ok((await page.locator('#app').innerText()).includes('100%'), id + ' 全答對後應顯示 100%');
     await page.locator('button[data-act="resdone"]').click();
   }
+
+  assert.equal(totalQuestions, 602, '應實際走完全部 602 題');
 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('b')).length, 15, '入門課程應全部完成');
