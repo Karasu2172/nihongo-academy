@@ -77,6 +77,23 @@ assert.equal(moraQuestion.opts[moraQuestion.a], '三拍', 'きって必須計為
 assert.ok(D.lessons.n4_36.forms.some((form) => form.jp.includes('買う→買われる')), 'N4-36 必須教到う結尾動詞的受身形');
 assert.ok(D.lessons.n4_37.forms.some((form) => form.jp.includes('買う→買わせる')), 'N4-37 必須教到う結尾動詞的使役形');
 
+const invalidDistractorRegressions = [
+  ['g11', 'これは何円ですか'],
+  ['g23', '忙しいですから'],
+  ['n4_03', '日本語を話せます'],
+  ['n4_08', '勉強しながら音楽を聞きます'],
+  ['n4_18', '早く寝るほうがいい'],
+  ['n4_24', '忘れないために'],
+  ['n4_37', '先生は学生に立たせました']
+];
+invalidDistractorRegressions.forEach(([id, phrase]) => {
+  assert.ok(
+    !D.lessons[id].wrong.some((item) => item[0].includes(phrase)),
+    id + ' 不可將語法上可成立或僅有語用差異的表達列為錯誤選項：' + phrase
+  );
+});
+
+
 const curriculumIds = [];
 D.curriculum.forEach((section) => {
   assert.ok(Array.isArray(section.units), '課程區段缺少 units：' + section.name);
