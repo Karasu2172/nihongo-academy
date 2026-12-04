@@ -39,6 +39,10 @@ node tests/curriculum-integrity.js
 
 此檢查會驗證課程數量、課程目錄引用、單字連結、例句欄位、題型結構、選項與答案索引、解析、考核分類題數，以及總題數。
 
+## 自動完整性檢查
+
+`.github/workflows/curriculum-integrity.yml` 會在推送至指定分支及建立指向 `main` 的 Pull Request 時，自動執行課程完整性測試。這是品質檢查 workflow，不負責部署 GitHub Pages；網站仍使用下方的 Branch 部署設定。
+
 若要測試 PWA 與 Service Worker，請使用本機 HTTP 伺服器，不要直接雙擊 `index.html`：
 
 ```bash
