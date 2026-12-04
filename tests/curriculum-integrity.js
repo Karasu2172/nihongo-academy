@@ -100,6 +100,7 @@ n3Ids.slice(4).forEach((id) => {
     reviewedN3Vocab.add(vocabId);
   });
   assert.equal(lesson.wrongTitle, '易混淆觀念', id + ' 的概念辨析不可誤標為錯誤句');
+  assert.ok(lesson.forms.every((form) => !/[\\u3400-\\u9fff]/.test(form.kana)), id + ' 文法例句的假名欄不可混入漢字');
   assert.ok(lesson.sentences.every((sentence) => sentence.parts.every((part) => !['前半句', '核心表現', '後半句'].includes(part[0]))), id + ' 不可使用無內容的通用句子拆解標籤');
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
   assert.ok(lesson.quiz.every((question) => question.q && question.why), id + ' 有題幹或解析缺漏');
