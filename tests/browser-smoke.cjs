@@ -213,15 +213,15 @@ async function main() {
   await pwaPage.evaluate(() => navigator.serviceWorker.ready);
   const cacheReport = await pwaPage.evaluate(async () => {
     const names = await caches.keys();
-    const cache = await caches.open('nihongo-v29');
+    const cache = await caches.open('nihongo-v30');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v29'),
+      versionPresent: names.includes('nihongo-v30'),
       requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立目前的 nihongo-v29 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立目前的 nihongo-v30 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
