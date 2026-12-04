@@ -2704,3 +2704,588 @@ button:disabled {
     font-size: 8px;
   }
 }
+
+/* =========================================
+   ENDFIELD CLOUD UI — PERSONAL TERMINAL
+========================================= */
+
+.ef-profile {
+  width: 100%;
+  animation: ef-enter .28s ease both;
+}
+
+.ef-profile-header {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 5px 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.ef-profile-code {
+  color: #FFF100;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.ef-profile-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.ef-profile-heading h1 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.ef-profile-heading p {
+  margin: 0;
+  color: #A7A7A7;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ef-profile-index {
+  color: #FFF100;
+  font-size: 27px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-profile-index span {
+  color: #737373;
+  font-size: 11px;
+}
+
+.ef-profile-line {
+  width: 42px;
+  height: 3px;
+  margin-top: 15px;
+  background: #FFF100;
+}
+
+/* OPERATOR STATUS */
+
+.ef-profile-identity {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 23px;
+  padding: 15px;
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.08),transparent 65%),
+    #212121;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 3px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.3);
+}
+
+.ef-profile-identity::after {
+  content: "05";
+  position: absolute;
+  right: 7px;
+  top: 30px;
+  color: rgba(255,255,255,.035);
+  font-size: 100px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ef-profile-identity-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #737373;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.ef-profile-online {
+  color: #FFF100;
+}
+
+.ef-profile-level {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 19px 0 15px;
+}
+
+.ef-profile-label {
+  margin-bottom: 4px;
+  color: #737373;
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+
+.ef-profile-level > div:first-child strong {
+  color: #FFF100;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ef-profile-xp {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.ef-profile-xp strong {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-profile-xp span {
+  color: #A7A7A7;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ef-profile-progress {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  height: 5px;
+  background: #444;
+}
+
+.ef-profile-progress-fill {
+  height: 100%;
+  background: #FFF100;
+  box-shadow: 0 0 9px rgba(255,241,0,.3);
+  transition: width .3s ease;
+}
+
+.ef-profile-progress-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+  color: #737373;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.ef-profile-metrics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 5px;
+  margin-top: 19px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.ef-profile-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ef-profile-metrics strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-profile-metrics span {
+  color: #888;
+  font-size: 8px;
+}
+
+/* SECTION HEADERS */
+
+.ef-profile-section {
+  margin-bottom: 23px;
+}
+
+.ef-profile-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+
+.ef-profile-section-head > div > span {
+  color: #FFF100;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.ef-profile-section-head h2 {
+  margin: 5px 0 0;
+  color: #EEEEEE;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ef-profile-section-head > span {
+  color: #737373;
+  font-size: 8px;
+  text-align: right;
+}
+
+/* PERFORMANCE */
+
+.ef-profile-skills {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+
+.ef-profile-skill {
+  min-width: 0;
+  padding: 11px;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 3px;
+}
+
+.ef-profile-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.ef-profile-skill-top span {
+  color: #EEEEEE;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ef-profile-skill-top strong {
+  color: #BFBFBF;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-profile-skill-track {
+  overflow: hidden;
+  height: 4px;
+  background: #444;
+}
+
+.ef-profile-skill-track i {
+  display: block;
+  height: 100%;
+  background: #FFF100;
+}
+
+.ef-profile-skill-foot {
+  margin-top: 7px;
+  color: #737373;
+  font-size: 8px;
+}
+
+.ef-profile-note {
+  margin: 10px 0 0;
+  color: #737373;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* ERROR ANALYSIS */
+
+.ef-profile-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ef-profile-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.1);
+  border-left: 3px solid #F14F53;
+}
+
+.ef-profile-error span {
+  color: #D9D9D9;
+  font-size: 11px;
+}
+
+.ef-profile-error strong {
+  color: #F76468;
+  font-size: 13px;
+}
+
+.ef-profile-error small {
+  color: #888;
+  font-size: 8px;
+}
+
+.ef-profile-empty {
+  padding: 18px 12px;
+  color: #737373;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.1);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ACHIEVEMENTS */
+
+.ef-profile-achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ef-profile-achievement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  background: #1A1A1A;
+  border: 1px solid rgba(255,255,255,.09);
+}
+
+.ef-profile-achievement.unlocked {
+  background: #242414;
+  border-color: rgba(255,241,0,.28);
+}
+
+.ef-profile-achievement-icon {
+  display: grid;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  color: #737373;
+  background: #292929;
+  font-size: 15px;
+}
+
+.ef-profile-achievement.unlocked .ef-profile-achievement-icon {
+  color: #141414;
+  background: #FFF100;
+}
+
+.ef-profile-achievement > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ef-profile-achievement strong {
+  overflow: hidden;
+  color: #D9D9D9;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ef-profile-achievement span {
+  color: #737373;
+  font-size: 8px;
+}
+
+.ef-profile-achievement > b {
+  color: #5E5E5E;
+  font-size: 7px;
+  letter-spacing: .05em;
+}
+
+.ef-profile-achievement.unlocked > b {
+  color: #FFF100;
+}
+
+/* SYSTEM SETTINGS */
+
+.ef-profile-setting {
+  padding: 14px;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 3px;
+}
+
+.ef-profile-setting-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ef-profile-setting-title strong {
+  color: #EEEEEE;
+  font-size: 11px;
+}
+
+.ef-profile-setting-title span {
+  color: #FFF100;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-profile-setting input[type="range"] {
+  width: 100%;
+  margin: 16px 0 9px;
+  accent-color: #FFF100;
+}
+
+.ef-profile-setting-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ef-profile-setting-foot > span {
+  color: #737373;
+  font-size: 8px;
+}
+
+.ef-profile-setting-foot .btn {
+  white-space: nowrap;
+}
+
+/* BACKUP */
+
+.ef-profile-backup {
+  overflow: hidden;
+  padding: 14px;
+  background: #141414;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 3px;
+}
+
+.ef-profile-backup .ef-profile-section-head {
+  margin-bottom: 10px;
+}
+
+.ef-profile-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ef-profile-backup-divider {
+  margin: 17px 0 8px;
+  color: #FFF100;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.ef-profile-backup textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 80px;
+  margin-bottom: 9px;
+  padding: 10px;
+  color: #EEEEEE;
+  background: #080808;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 2px;
+  outline: none;
+  font-size: 10px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ef-profile-backup textarea:focus {
+  border-color: #FFF100;
+}
+
+.ef-profile-backup textarea::placeholder {
+  color: #5E5E5E;
+}
+
+.ef-profile-danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(241,79,83,.3);
+}
+
+.ef-profile-danger > span {
+  color: #F14F53;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.ef-profile-danger .btn {
+  color: #F14F53;
+  border-color: rgba(241,79,83,.4);
+}
+
+/* SMALL SCREEN */
+
+@media (max-width: 360px) {
+  .ef-profile-identity {
+    padding: 12px;
+  }
+
+  .ef-profile-metrics {
+    gap: 3px;
+  }
+
+  .ef-profile-metrics strong {
+    font-size: 15px;
+  }
+
+  .ef-profile-metrics span {
+    font-size: 7px;
+  }
+
+  .ef-profile-skills {
+    gap: 6px;
+  }
+
+  .ef-profile-skill {
+    padding: 9px;
+  }
+
+  .ef-profile-achievement {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .ef-profile-achievement > b {
+    font-size: 6px;
+  }
+
+  .ef-profile-setting-foot {
+    gap: 4px;
+  }
+
+  .ef-profile-setting-foot .btn {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+}
