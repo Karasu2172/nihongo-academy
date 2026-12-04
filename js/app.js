@@ -37,7 +37,7 @@ const norm=s=>String(s||'').normalize('NFKC').replace(/[\s、。，．,.！？!?
 function grade(q,a){switch(q.t){case'mc':case'listen':case'tf':return a===q.a;case'multi':return Array.isArray(a)&&a.length===q.a.length&&q.a.every(x=>a.includes(x));case'input':return q.ok.map(norm).includes(norm(a));case'order':return Array.isArray(a)&&[q.a,...(q.alts||[])].some(x=>x.join('|')===a.join('|'));case'match':return Array.isArray(a)&&q.pairs.every((p,i)=>a[i]===p[1])}return false}
 function ansText(q,a){if(a==null||a==='')return'（未作答）';switch(q.t){case'mc':case'listen':return q.opts[a];case'multi':return a.map(i=>q.opts[i]).join('、');case'tf':return a?'正確':'錯誤';case'order':return a.join(' ');case'match':return q.pairs.map((p,i)=>p[0]+'→'+(a[i]||'?')).join('、');default:return a}}
 const corrText=q=>q.t=='tf'?(q.a?'正確':'錯誤'):q.t=='input'?q.ok[0]:q.t=='order'?q.a.join(' '):q.t=='match'?q.pairs.map(p=>p.join('→')).join('、'):q.t=='multi'?q.a.map(i=>q.opts[i]).join('、'):q.opts[q.a];
-window.__NA={grade,norm};
+window.__NA={grade,norm,buildComprehensiveQuiz};
 const TN={mc:'單選',multi:'多選',tf:'是非',input:'輸入作答',order:'排列句子',match:'配對',listen:'聽力選擇'};
 // ---- 測驗
 function startQuiz(qs,title,onEnd,done,lessonCtx){Q={qs,i:0,ans:[],title,onEnd,done,lessonCtx};V={type:'quiz'};enterQ();render()}
@@ -559,11 +559,15 @@ function buildComprehensiveQuiz(){
     {prefix:'g',count:7},
     {prefix:'n4_',count:8}
   ];
+  // Sample lessons first, then one question per lesson. This prevents a
+  // single lesson from occupying several slots in a cross-course session.
   const picked=groups.flatMap(group=>{
-    const pool=Object.values(D.lessons)
-      .filter(lesson=>lesson.id.startsWith(group.prefix))
-      .flatMap(lesson=>lesson.quiz.map((q,i)=>Object.assign({},q,{_id:'q:'+lesson.id+':'+i})));
-    return sh(pool).slice(0,group.count);
+    const lessons=sh(Object.values(D.lessons)
+      .filter(lesson=>lesson.id.startsWith(group.prefix)&&lesson.quiz.length));
+    return lessons.slice(0,group.count).map(lesson=>{
+      const index=Math.floor(Math.random()*lesson.quiz.length);
+      return Object.assign({},lesson.quiz[index],{_id:'q:'+lesson.id+':'+index});
+    });
   });
   return sh(picked);
 }
