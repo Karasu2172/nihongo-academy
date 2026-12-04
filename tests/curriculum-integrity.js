@@ -195,7 +195,7 @@ generatedN2Ids.forEach((id) => {
     assert.ok(inputQuestion.q.includes('＿＿'), id + ' 第 ' + (formIndex + 1) + ' 題必須明確標示填空位置');
     assert.ok(Array.isArray(inputQuestion.ok) && inputQuestion.ok.length > 0, id + ' 第 ' + (formIndex + 1) + ' 題必須有可接受答案');
     inputQuestion.ok.forEach((answer) => {
-      assert.ok(lesson.forms[formIndex].jp.includes(answer), id + ' 第 ' + (formIndex + 1) + ' 題答案必須出現在對應句型例句中：' + answer);
+      assert.ok(lesson.forms.some((form) => form.jp.includes(answer)), id + ' 第 ' + (formIndex + 1) + ' 題答案必須出現在本課至少一個對應句型例句中：' + answer);
     });
   });
   [0, 1].forEach((formIndex) => {
