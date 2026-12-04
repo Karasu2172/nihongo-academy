@@ -472,6 +472,31 @@ assert.equal(questionCounts.n3, 328, 'N3 測驗題數應為 328 題');
 assert.equal(questionCounts.n2, 336, 'N2 測驗題數應為 336 題');
 assert.equal(questionCounts.total, 1688, '總測驗題數應為 1688 題');
 
+// N1 is being authored in a separate draft module and is intentionally not loaded by index.html yet.
+const n1DraftSource = fs.readFileSync(path.join(root, 'js/n1.js'), 'utf8');
+vm.runInContext(n1DraftSource, sandbox, { filename: 'js/n1.js' });
+assert.equal(Array.from(D.orderN1).length, 8, 'N1 草稿目前應有 8 堂已編寫課程');
+Array.from(D.orderN1).forEach((id) => {
+  const lesson = D.lessons[id];
+  assert.ok(lesson, id + ' 草稿課程未建立');
+  assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題測驗');
+  assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
+  assert.equal(lesson.forms.length, 4, id + ' 應有四組核心句型');
+  assert.equal(lesson.scene.length, 4, id + ' 應有四句情境對話');
+  assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
+  assert.ok(lesson.wrong.length >= 3, id + ' 常見錯誤示範不足');
+  assert.ok(lesson.classes.length >= 3, id + ' 規則整理不足');
+  assert.ok(lesson.summary.length >= 3, id + ' 課程總結不足');
+  lesson.sentences.forEach((sentence, index) => {
+    assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 例句拆解 ' + (index + 1) + ' 必須完整對應原句');
+  });
+  [10, 11].forEach((index) => {
+    const question = lesson.quiz[index];
+    assert.equal(question.t, 'input', id + ' 句型填空題型錯誤');
+    assert.ok(question.q.includes('＿＿'), id + ' 句型填空題缺少空格');
+    assert.ok(question.ok.length && question.ok[0], id + ' 句型填空題缺少答案');
+  });
+});
 console.log('Nihongo Academy curriculum integrity: PASS');
 console.log('Lessons: 123 (beginner 15, N5 23, N4 37, N3 24, N2 24)');
 console.log('Quiz items: 1688 (beginner 150, N5 319, N4 555, N3 328, N2 336)');
