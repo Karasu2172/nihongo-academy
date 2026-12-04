@@ -65,7 +65,19 @@ async function main() {
   // First verify the real first-time unlock state without touching real user data.
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await page.locator('#app').waitFor();
+  const homeProgress = await page.locator('[data-progress-level]').evaluateAll((nodes) =>
+    nodes.map((node) => ({ level: node.dataset.progressLevel, value: node.querySelector('.ef-record-top b').innerText }))
+  );
+  assert.deepEqual(homeProgress, [
+    { level: 'beginner', value: '0 / 15' },
+    { level: 'n5', value: '0 / 22' },
+    { level: 'n4', value: '0 / 10' },
+    { level: 'overall', value: '0 / 47' }
+  ], '首頁應分開顯示入門、N5、N4 與整體課程進度');
   await page.locator('button[data-act="tab"][data-t="course"]').click();
+  const courseOverview = await page.locator('#app').innerText();
+  assert.ok(courseOverview.includes('BEGINNER + JLPT PROGRAM'), '課程總覽標題應涵蓋入門與 JLPT');
+  assert.ok(courseOverview.includes('N3、N2、N1'), '課程總覽應明確標示尚在規劃的級別');
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
   assert.equal(await page.locator('button[data-act="start"][data-id="b01"]').count(), 1, '入門課程應可獨立開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g01"]').count(), 1, 'G01 應可開始');

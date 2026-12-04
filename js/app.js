@@ -146,9 +146,25 @@ function home(){
   }
 
   const hist=S.hist.slice(0,3);
-  const allOrder=[...D.order,...(D.orderN4||[])];
-  const completed=allOrder.filter(id=>S.done[id]).length;
-  const total=allOrder.length;
+  const beginnerOrder=Object.keys(D.lessons).filter(id=>id.startsWith('b')).sort();
+  const n5Order=(D.order||[]).filter(id=>id.startsWith('g'));
+  const n4Order=(D.orderN4||[]).filter(id=>id.startsWith('n4_'));
+  const progressGroups=[
+    {id:'beginner',label:'入門課程',ids:beginnerOrder},
+    {id:'n5',label:'JLPT N5',ids:n5Order},
+    {id:'n4',label:'JLPT N4',ids:n4Order}
+  ];
+  const overallIds=[...beginnerOrder,...n5Order,...n4Order];
+  const progressPanel=(id,label,ids)=>{
+    const done=ids.filter(key=>!!S.done[key]).length;
+    const total=ids.length;
+    const pct=total?Math.round(done/total*100):0;
+    return `<div class="ef-record-panel" data-progress-level="${id}">
+      <div class="ef-record-top"><span>${label}</span><b>${done} / ${total}</b></div>
+      <div class="ef-progress-track"><i style="width:${pct}%"></i></div>
+      <div class="ef-muted">已完成課程數量 · ${pct}%</div>
+    </div>`;
+  };
 
   return `
   <div class="ef-home">
@@ -241,18 +257,12 @@ function home(){
           <div class="ef-kicker">CURRICULUM PROGRESS</div>
           <h3>課程進度</h3>
         </div>
-        <span class="ef-section-index">02 / N5</span>
+        <span class="ef-section-index">02 / PROGRAM</span>
       </div>
 
-      <div class="ef-record-panel">
-        <div class="ef-record-top">
-          <span>JLPT N5</span>
-          <b>${completed} / ${total}</b>
-        </div>
-        <div class="ef-progress-track">
-          <i style="width:${total?completed/total*100:0}%"></i>
-        </div>
-        <div class="ef-muted">已完成課程數量</div>
+      <div class="ef-progress-list">
+        ${progressGroups.map(group=>progressPanel(group.id,group.label,group.ids)).join('')}
+        ${progressPanel('overall','整體課程',overallIds)}
       </div>
     </section>
 
@@ -381,8 +391,9 @@ function course(){
       </header>
 
       <section class="ef-course-overview">
-        <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + N5</div>
+        <div class="ef-kicker">LEARNING PROGRAM / BEGINNER + JLPT PROGRAM</div>
         <div class="ef-course-overview-title">日本語課程總覽</div>
+        <p>目前提供入門、JLPT N5 與 N4 部分課程；N3、N2、N1 及進階自然日語仍在規劃中。</p>
         <div class="ef-course-overview-stats">
           <div>
             <b>${completed}<small> / ${actual}</small></b>
