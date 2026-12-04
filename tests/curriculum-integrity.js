@@ -164,9 +164,9 @@ generatedN3Lessons.forEach((lesson) => {
     assert.equal(input.t, 'input', lesson.id + ' 造句題型索引錯誤');
     assert.ok(input.ok.includes(lesson.forms[formIndex].jp), lesson.id + ' 造句題可接受答案必須包含本課示範句');
   });
-  assert.deepEqual(
-    Array.from(lesson.quiz[10].pairs),
-    Array.from(lesson.forms.map((form, index) => [form.k, lesson.classes[index][2]])),
+  assert.equal(
+    JSON.stringify(lesson.quiz[10].pairs),
+    JSON.stringify(lesson.forms.map((form, index) => [form.k, lesson.classes[index][2]])),
     lesson.id + ' 配對題必須完整對應四組文法功能'
   );
 });
