@@ -101,6 +101,9 @@ assert.deepEqual(Array.from(D.orderN2), n2Ids, 'N2 課程順序必須維持 N2-0
 n2Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N2 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN1), n1Ids, 'N1 課程順序必須維持 N1-01～N1-24');
 n1Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N1 課程 ' + id));
+const n1Curriculum = D.curriculum.find((section) => section.name === 'JLPT N1');
+assert.ok(n1Curriculum && n1Curriculum.units.length === 12, 'N1 課程目錄應分為 12 個單元');
+assert.equal(n1Curriculum.units.reduce((sum, unit) => sum + unit.lessons.length, 0), 24, 'N1 十二個單元必須完整收錄 24 堂課');
 n1Ids.forEach((id) => {
   const lesson = D.lessons[id];
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
