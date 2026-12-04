@@ -250,5 +250,5 @@ specs.forEach(s=>{
 });
 D.orderN2=specs.map(s=>s.id);
 const n2Section=D.curriculum.find(s=>s.name==='JLPT N2');
-if(n2Section){n2Section.units=[{name:'第一單元：正式表達與變化關係',lessons:specs.slice(0,2).map(s=>({id:s.id,title:D.lessons[s.id].title}))},{name:'第二單元：議題論述與語意辨析',lessons:specs.slice(2,4).map(s=>({id:s.id,title:D.lessons[s.id].title}))},{name:'第三單元：條件依據與領域表達',lessons:specs.slice(4,6).map(s=>({id:s.id,title:D.lessons[s.id].title}))},{name:'第四單元：期間與範圍',lessons:specs.slice(6,8).map(s=>({id:s.id,title:D.lessons[s.id].title}))},...n2Section.units.slice(1)];}
+if(n2Section){n2Section.units=[{name:'第一單元：正式表達與變化關係',lessons:specs.slice(0,2).map(s=>({id:s.id,title:D.lessons[s.id].title}))},{name:'第二單元：議題論述與語意辨析',lessons:specs.slice(2,4).map(s=>({id:s.id,title:D.lessons[s.id].title}))},{name:'第三單元：條件依據與領域表達',lessons:specs.slice(4,6).map(s=>({id:s.id,title:D.lessons[s.id].title}))},{name:'第四單元：期間與範圍',lessons:specs.slice(6,8).map(s=>({id:s.id,title:D.lessons[s.id].title}))}];}
 })();
