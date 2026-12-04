@@ -5,7 +5,7 @@ const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=()=>fmt(new Date()),addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)},diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const blank=()=>({v:1,xp:0,awards:{},days:{},done:{},results:{},srs:{},stats:{},errs:{},ach:{},hist:[],last:null,rate:0.85,best:{},rev:{},shadow:{}});
+const blank=()=>({v:1,xp:0,awards:{},days:{},done:{},results:{},srs:{},stats:{},errs:{},ach:{},hist:[],last:null,rate:0.85,best:{},rev:{},shadow:{},practice:{scenes:{},listening:{attempts:0,best:null,lastScore:null,lastAt:null}}});
 let TAB='home',S=blank(),V={type:'tab',tab:'home'},L=null,Q=null;
 const load=()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return Object.assign(blank(),r)}catch(e){}return blank()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('無法儲存（儲存空間被禁止或已滿）')}};
@@ -520,137 +520,44 @@ function review(){
 }
 
 
-function challenge(){
-  const sc=D.scene;
-  return`
-  <div class="ef-challenge">
-    <header class="ef-challenge-header">
-      <div class="ef-kicker">TRAINING FACILITY / 03</div>
-      <div class="ef-challenge-heading">
-        <div>
-          <h1>實戰訓練</h1>
-          <p>透過測驗與情境演練，檢驗你的日語能力。</p>
-        </div>
-        <div class="ef-challenge-index">03<span>/04</span></div>
-      </div>
-      <div class="ef-challenge-line"></div>
-    </header>
 
-    <section class="ef-challenge-intro">
-      <div class="ef-kicker">AVAILABLE OPERATIONS</div>
-      <h2>訓練項目</h2>
-      <p>選擇一項訓練，開始今天的實戰測試。</p>
-    </section>
-
-    <section class="ef-challenge-list">
-      <article class="ef-challenge-card">
-        <div class="ef-challenge-card-top">
-          <span class="ef-challenge-no">01</span>
-          <span class="ef-challenge-type">KATAKANA / READING</span>
-          <span class="ef-challenge-status">AVAILABLE</span>
-        </div>
-        <div class="ef-challenge-card-body">
-          <div>
-            <h3>片假名速讀</h3>
-            <p>辨識片假名，測試你的反應與熟悉程度。</p>
-          </div>
-          <div class="ef-challenge-best">
-            <span>PERSONAL BEST</span>
-            <strong>${S.best.kata==null?'—':S.best.kata+'/10'}</strong>
-          </div>
-        </div>
-        <div class="ef-challenge-card-bottom">
-          <span>10 QUESTIONS / 10 題</span>
-          <button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button>
-        </div>
-      </article>
-
-      <article class="ef-challenge-card">
-        <div class="ef-challenge-card-top">
-          <span class="ef-challenge-no">02</span>
-          <span class="ef-challenge-type">HIRAGANA / READING</span>
-          <span class="ef-challenge-status">AVAILABLE</span>
-        </div>
-        <div class="ef-challenge-card-body">
-          <div>
-            <h3>平假名速讀</h3>
-            <p>強化平假名辨識，建立閱讀基礎。</p>
-          </div>
-          <div class="ef-challenge-best">
-            <span>PERSONAL BEST</span>
-            <strong>${S.best.hira==null?'—':S.best.hira+'/10'}</strong>
-          </div>
-        </div>
-        <div class="ef-challenge-card-bottom">
-          <span>10 QUESTIONS / 10 題</span>
-          <button class="btn" data-act="kana10" data-s="h">開始訓練 <b>→</b></button>
-        </div>
-      </article>
-
-      <article class="ef-challenge-card">
-        <div class="ef-challenge-card-top">
-          <span class="ef-challenge-no">03</span>
-          <span class="ef-challenge-type">AUDIO / LISTENING</span>
-          <span class="ef-challenge-status">AVAILABLE</span>
-        </div>
-        <div class="ef-challenge-card-body">
-          <div>
-            <h3>聽力挑戰</h3>
-            <p>聆聽已學過的單字，選出正確意思。</p>
-          </div>
-          <div class="ef-challenge-best">
-            <span>PERSONAL BEST</span>
-            <strong>${S.best.listen==null?'—':S.best.listen+'/5'}</strong>
-          </div>
-        </div>
-        <div class="ef-challenge-card-bottom">
-          <span>5 QUESTIONS / 5 題</span>
-          <button class="btn" data-act="listen5">開始訓練 <b>→</b></button>
-        </div>
-      </article>
-    </section>
-
-    <section class="ef-challenge-scene">
-      <div class="ef-kicker">FIELD SIMULATION / 04</div>
-      <div class="ef-challenge-scene-heading">
-        <div>
-          <h2>實戰日語</h2>
-          <p>在模擬情境中運用學過的日語。</p>
-        </div>
-        <span class="ef-challenge-scene-mark">SC.</span>
-      </div>
-      <div class="ef-challenge-scene-panel">
-        <span>ACTIVE SCENARIO</span>
-        <strong>${sc.title}</strong>
-        <button class="btn full" data-act="scene">進入情境 <b>→</b></button>
-      </div>
-      <p class="ef-challenge-note">目前提供 1 種情境，其餘 14 種尚未製作。</p>
-    </section>
-
-    <section class="ef-challenge-boss">
-      <div class="ef-challenge-boss-top">
-        <div class="ef-kicker">WEEKLY SPECIAL OPERATION</div>
-        <span>COMING SOON</span>
-      </div>
-      <div class="ef-challenge-boss-title">
-        <div>
-          <h2>每週 Boss</h2>
-          <p>綜合日語能力特別測試</p>
-        </div>
-        <strong>?</strong>
-      </div>
-      <div class="ef-challenge-boss-list">
-        <span>01 / 閱讀理解</span>
-        <span>02 / 日常聽力</span>
-        <span>03 / 自我介紹</span>
-        <span>04 / 遊戲對話</span>
-      </div>
-      <div class="ef-challenge-boss-foot">UNDER DEVELOPMENT / 尚未開放</div>
-    </section>
-  </div>`;
+function ensurePractice(){
+  S.practice=S.practice||{scenes:{},listening:{}};
+  S.practice.scenes=S.practice.scenes||{};
+  S.practice.listening=Object.assign({attempts:0,best:null,lastScore:null,lastAt:null},S.practice.listening||{});
+  return S.practice;
+}
+function buildListeningQuiz(){
+  const vocab=D.vocab.filter(v=>v.jp&&v.kana&&v.zh);
+  const phrases=(D.scenarios||[]).flatMap(s=>s.lines.map(l=>({say:l.kana,zh:l.zh,why:l.jp+'＝'+l.zh})));
+  if(vocab.length<5||phrases.length<5)return [];
+  const items=sh(vocab).slice(0,5).map(v=>({say:v.kana,zh:v.zh,why:v.jp+'（'+v.kana+'）＝'+v.zh,pool:vocab}))
+    .concat(sh(phrases).slice(0,5).map(v=>Object.assign({},v,{pool:phrases})));
+  return items.map(item=>{
+    const opts=[item.zh];
+    sh(item.pool.filter(x=>x.zh!==item.zh)).forEach(x=>{if(opts.length<4&&!opts.includes(x.zh))opts.push(x.zh)});
+    const shuffled=sh(opts);
+    return {t:'listen',q:'聽取日語後，選出正確意思',say:item.say,opts:shuffled,a:shuffled.indexOf(item.zh),skill:'listen',tag:'listening',why:item.why};
+  });
 }
 
-const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
+function challenge(){
+  const p=ensurePractice(),scenes=D.scenarios||[];
+  const cleared=scenes.filter(s=>p.scenes[s.id]&&p.scenes[s.id].completed).length;
+  const best=p.listening.best;
+  return '<div class="ef-challenge">'+
+    '<header class="ef-challenge-header"><div class="ef-kicker">TRAINING FACILITY / 03</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">03<span>/04</span></div></div><div class="ef-challenge-line"></div></header>'+
+    '<section class="ef-challenge-intro"><div class="ef-kicker">AVAILABLE OPERATIONS</div><h2>訓練項目</h2><p>選擇一項訓練，開始今天的實戰測試。</p></section>'+
+    '<section class="ef-challenge-list">'+
+    '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">01</span><span class="ef-challenge-type">KATAKANA / READING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>片假名速讀</h3><p>辨識片假名，測試你的反應與熟悉程度。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(S.best.kata==null?'—':S.best.kata+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button></div></article>'+
+    '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">02</span><span class="ef-challenge-type">HIRAGANA / READING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>平假名速讀</h3><p>強化平假名辨識，建立閱讀基礎。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(S.best.hira==null?'—':S.best.hira+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="kana10" data-s="h">開始訓練 <b>→</b></button></div></article>'+
+    '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">03</span><span class="ef-challenge-type">AUDIO / LISTENING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>聽力挑戰</h3><p>不必先完成課程；從單字到完整句子，聽音辨義。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(best==null?'—':best+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="listen10">開始訓練 <b>→</b></button></div></article>'+
+    '</section>'+
+    '<section class="ef-challenge-scene"><div class="ef-kicker">FIELD SIMULATION / 04</div><div class="ef-challenge-scene-heading"><div><h2>實戰日語</h2><p>從日常生活到遊戲溝通，透過對話與理解測驗練習。</p></div><span class="ef-challenge-scene-mark">SC.</span></div><div class="ef-challenge-scene-panel"><span>SCENARIO DATABASE</span><strong>'+scenes.length+' 種情境　/　已通過 '+cleared+' 種</strong><button class="btn full" data-act="scene">開啟情境資料庫 <b>→</b></button></div><p class="ef-challenge-note">每種情境包含日語對話、逐句語音、假名與中文提示，以及理解測驗。</p></section>'+
+    '<section class="ef-challenge-boss"><div class="ef-challenge-boss-top"><div class="ef-kicker">WEEKLY SPECIAL OPERATION</div><span>COMING SOON</span></div><div class="ef-challenge-boss-title"><div><h2>每週 Boss</h2><p>綜合日語能力特別測試</p></div><strong>?</strong></div><div class="ef-challenge-boss-list"><span>01 / 閱讀理解</span><span>02 / 日常聽力</span><span>03 / 自我介紹</span><span>04 / 遊戲對話</span></div><div class="ef-challenge-boss-foot">UNDER DEVELOPMENT / 尚未開放</div></section>'+
+    '</div>';
+}
+const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen10!=null||S.best.listen!=null]];
 function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
 function profile(){
 const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};
@@ -804,10 +711,26 @@ return`<div class="ef-profile">
 </div>`;
 }
 function kanaV(){const k=V.k||'h';return`<div class="top"><button class="ghost" data-act="back">← 返回</button><div class="row"><button class="btn sm ${k=='h'?'':'ghost'}" data-act="kt" data-k="h">平假名</button><button class="btn sm ${k=='k'?'':'ghost'}" data-act="kt" data-k="k">片假名</button></div></div><div class="kg">${D.kana.map(c=>`<button data-say="${c.h}">${c[k]}<small>${c.r}</small></button>`).join('')}</div><p class="mut">點擊播放發音。</p>`}
-function sceneV(){const s=D.scene;return`<div class="top"><button class="ghost" data-act="back">← 返回</button><b>${s.title}</b><span></span></div><div class="card"><p class="mut">${s.tone}</p>${s.lines.map((l,i)=>`<div class="bub ${i%2?'b':'a'}">${sbtn(l[1])}<div><div class="jp">${l[0]}</div><div class="kana">${l[1]}</div><div class="zh ${V.zh?'':'hid'}">${l[2]}</div></div></div>`).join('')}<button class="btn ghost sm" data-act="szh2">${V.zh?'隱藏':'顯示'}中文</button></div><div class="card"><p>${s.task}</p><button class="btn full" data-act="scenedone">我完成跟讀（自我回報）</button></div>`}
+function sceneListV(){
+  const p=ensurePractice(),scenes=D.scenarios||[];
+  const cards=scenes.map((s,i)=>{
+    const r=p.scenes[s.id];
+    return '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">'+String(i+1).padStart(2,'0')+'</span><span class="ef-challenge-type">'+esc(s.level)+' / '+esc(s.category)+'</span><span class="ef-challenge-status">'+(r&&r.completed?'CLEARED':'AVAILABLE')+'</span></div><div class="ef-challenge-card-body"><div><h3>'+esc(s.title)+'</h3><p>'+esc(s.objective)+'</p></div><div class="ef-challenge-best"><span>BEST SCORE</span><strong>'+(r?r.best+'%':'—')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>'+s.lines.length+' LINES / '+s.quiz.length+' QUESTIONS</span><button class="btn" data-act="sceneOpen" data-id="'+s.id+'">'+(r&&r.completed?'再次練習':'開始練習')+' <b>→</b></button></div></article>';
+  }).join('');
+  return '<div class="ef-challenge"><header class="ef-challenge-header"><button class="btn ghost sm" data-act="back">← 返回訓練中心</button><div class="ef-kicker">FIELD SIMULATION / SCENARIO DATABASE</div><div class="ef-challenge-heading"><div><h1>情境資料庫</h1><p>選擇場景，聆聽對話並完成理解測驗。</p></div><div class="ef-challenge-index">'+scenes.length+'<span> SCENARIOS</span></div></div><div class="ef-challenge-line"></div></header><section class="ef-challenge-list">'+cards+'</section></div>';
+}
+function sceneV(){
+  const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);
+  if(!s)return sceneListV();
+  const r=ensurePractice().scenes[s.id];
+  const lines=s.lines.map((l,i)=>'<div class="bub '+(i%2?'b':'a')+'">'+sbtn(l.kana)+'<div><div class="ef-kicker">'+esc(l.speaker)+' / '+String(i+1).padStart(2,'0')+'</div><div class="jp">'+esc(l.jp)+'</div><div class="kana '+(V.showKana===false?'hid':'')+'">'+esc(l.kana)+'</div><div class="zh '+(V.zh?'':'hid')+'">'+esc(l.zh)+'</div></div></div>').join('');
+  return '<div class="ef-challenge"><header class="ef-challenge-header"><button class="btn ghost sm" data-act="sceneList">← 情境列表</button><div class="ef-kicker">'+esc(s.level)+' / '+esc(s.category)+' / FIELD SIMULATION</div><div class="ef-challenge-heading"><div><h1>'+esc(s.title)+'</h1><p>'+esc(s.objective)+'</p></div><div class="ef-challenge-index">SC<span>.'+String((D.scenarios||[]).findIndex(x=>x.id===s.id)+1).padStart(2,'0')+'</span></div></div><div class="ef-challenge-line"></div></header>'+
+    '<section class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-type">DIALOGUE TRAINING</span><span class="ef-challenge-status">'+(r&&r.completed?'CLEARED':'IN PROGRESS')+'</span></div><div class="ef-challenge-card-body"><div><h3>對話練習</h3><p>點擊每句旁邊的喇叭即可重播日語語音。</p></div><div class="ef-challenge-best"><span>BEST SCORE</span><strong>'+(r?r.best+'%':'—')+'</strong></div></div><div class="ef-challenge-card-bottom"><button class="btn sm" data-act="sceneSpeakAll">🔊 播放整段</button><button class="btn sm ghost" data-act="skana">'+(V.showKana===false?'顯示假名':'隱藏假名')+'</button><button class="btn sm ghost" data-act="szh2">'+(V.zh?'隱藏中文':'顯示中文')+'</button></div>'+lines+'</section>'+
+    '<section class="ef-challenge-scene"><div class="ef-kicker">COMPREHENSION CHECK</div><div class="ef-challenge-scene-heading"><div><h2>對話理解測驗</h2><p>完成 '+s.quiz.length+' 題，檢查是否理解對話內容。</p></div><span class="ef-challenge-scene-mark">Q.</span></div><div class="ef-challenge-scene-panel"><span>PASS MARK / 50%</span><strong>'+(r?'已練習 '+r.attempts+' 次':'尚未完成測驗')+'</strong><button class="btn full" data-act="sceneQuiz">開始理解測驗 <b>→</b></button></div></section><button class="btn ghost full" data-act="sceneList">返回情境列表</button></div>';
+}
 // ---- 渲染與事件
 const TABS=[['home','首頁','🏠'],['course','課程','📚'],['review','複習','🔁'],['challenge','挑戰','⚔️'],['profile','我','🌙']];
-function render(keep){const a=$('#app');a.innerHTML=V.type=='tab'?({home,course,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,scene:sceneV})[V.type]();
+function render(keep){const a=$('#app');a.innerHTML=V.type=='tab'?({home,course,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();
 const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('');if(!keep)window.scrollTo(0,0)}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
@@ -824,11 +747,8 @@ tile(d){Q.cur.push(d.t);render(1)},untile(d){Q.cur.splice(+d.i,1);render(1)},
 qnext(){Q.ans[Q.i]=Q.cur;if(Q.i==Q.qs.length-1)finishQuiz();else{Q.i++;enterQ();render()}},
 qquit(){if(confirm('離開測驗？本次作答不會保存。')){const lc=Q.lessonCtx;Q=null;if(lc&&L){V={type:'lesson'};render()}else back()}},resdone(){const f=V.done;f?f():back()},
 review(){const qs=reviewQs(sh(dueIds()).slice(0,15));if(!qs.length){toast('沒有可複習的題目');return}startQuiz(qs,'複習',res=>{res.forEach(r=>srsRes(r.q._id,r.ok));S.rev[today()]=(S.rev[today()]||0)+res.length;award('rev:'+today(),10,'今日複習');return''},back)},
-listen5(){const ln=learned();if(ln.length<5){toast('請先完成一堂課的單字卡（至少 5 個已學單字）');return}const L5=sh(ln).slice(0,5).map(v=>{const o=sh([v,...sh(D.vocab.filter(x=>x!==v)).slice(0,3)]);return{t:'listen',q:'聽音，選出意思',say:v.kana,opts:o.map(x=>x.zh),a:o.indexOf(v),skill:'listen',why:v.jp+'（'+v.kana+'）＝'+v.zh}});
-startQuiz(L5,'聽力挑戰',res=>{const c=res.filter(r=>r.ok).length;if(S.best.listen==null||c>S.best.listen)S.best.listen=c;award('listen:'+today(),10,'聽力挑戰');return''},back)},
-kana10(d){kana10(d.s)},kana(){V={type:'kana',k:'h',tab:V.tab};render()},kt(d){V.k=d.k;render(1)},back,scene(){V={type:'scene',tab:'challenge',zh:false};render()},
-scenedone(){if(award('scene:game',15,'完成跟讀'))act();checkAch();back()},
-export(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nihongo-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('已匯出備份')},
+listen10(){const qs=buildListeningQuiz();if(qs.length!==10){toast('聽力資料尚未準備完整，請稍後再試');return}startQuiz(qs,'聽力挑戰',res=>{const p=ensurePractice().listening,c=res.filter(r=>r.ok).length,score=Math.round(c/res.length*100);p.attempts++;p.lastScore=score;p.lastAt=today();p.best=p.best==null?score:Math.max(p.best,score);S.best.listen10=p.best;award('listen10:'+today(),10,'完成聽力挑戰');save();return '<div class="ef-challenge-scene-panel"><span>LISTENING RESULT</span><strong>'+score+'%　／　'+c+' of '+res.length+'</strong><p>已完成 '+p.attempts+' 次聽力訓練；個人最佳 '+p.best+'%。</p></div>'},back)},
+kana10(d){kana10(d.s)},kana(){V={type:'kana',k:'h',tab:V.tab};render()},kt(d){V.k=d.k;render(1)},back,scene(){V={type:'sceneList',tab:'challenge'};render()},sceneList(){V={type:'sceneList',tab:'challenge'};render()},sceneOpen(d){if(!(D.scenarios||[]).some(s=>s.id===d.id))return;V={type:'scene',tab:'challenge',sceneId:d.id,zh:false,showKana:true};render()},skana(){V.showKana=V.showKana===false;render(1)},sceneSpeakAll(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(s)say(s.lines.map(l=>l.kana).join('。'))},sceneQuiz(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(!s)return;startQuiz(s.quiz,'情境理解：'+s.title,res=>{const p=ensurePractice(),r=p.scenes[s.id]||(p.scenes[s.id]={attempts:0,best:0,completed:false});const correct=res.filter(x=>x.ok).length,score=Math.round(correct/res.length*100),passed=score>=50;r.attempts++;r.best=Math.max(r.best,score);r.lastScore=score;r.lastAt=today();r.completed=r.completed||passed;if(passed)award('scene:'+s.id,20,'通過情境訓練');save();return '<div class="ef-challenge-scene-panel"><span>SCENARIO RESULT / '+(passed?'CLEARED':'TRY AGAIN')+'</span><strong>'+score+'%　／　'+correct+' of '+res.length+'</strong><p>'+(passed?'已通過此情境，可以繼續挑戰其他場景。':'至少答對一半即可通過，再試一次吧。')+'</p></div>'},()=>{V={type:'scene',tab:'challenge',sceneId:s.id,zh:false,showKana:true};render()})},export(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nihongo-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('已匯出備份')},
 import(){$('#imp').click()},copybk(){const t=JSON.stringify(S);const ta=$('#bk');ta.value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製備份文字'),()=>{ta.select();toast('已放入文字框，請手動全選複製')})},textimp(){importText($('#bk').value)},reset(){if(confirm('確定清除全部學習資料？此動作無法復原。')){S=blank();save();render()}}};
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t.dataset,t)});
 document.addEventListener('input',e=>{if(e.target.id=='qi'&&Q){Q.cur=e.target.value;$('#qn').disabled=!ready()}if(e.target.id=='rt'){S.rate=+e.target.value;save()}});

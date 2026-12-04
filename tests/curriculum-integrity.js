@@ -21,7 +21,8 @@ vm.createContext(sandbox);
   'js/n4.js',
   'js/n4b.js',
   'js/n4c.js',
-  'js/basics.js'
+  'js/basics.js',
+  'js/practice.js'
 ].forEach((file) => {
   const source = fs.readFileSync(path.join(root, file), 'utf8');
   vm.runInContext(source, sandbox, { filename: file });
@@ -29,6 +30,28 @@ vm.createContext(sandbox);
 
 const D = sandbox.DATA;
 assert.ok(D && D.lessons && D.curriculum, 'DATA、lessons 或 curriculum 未正確載入');
+
+assert.ok(Array.isArray(D.scenarios) && D.scenarios.length === 18, '情境練習應提供 18 種場景');
+const scenarioIds = new Set();
+D.scenarios.forEach((scenario) => {
+  assert.ok(scenario.id && !scenarioIds.has(scenario.id), '情境 ID 缺漏或重複');
+  scenarioIds.add(scenario.id);
+  assert.ok(scenario.title && scenario.level && scenario.category && scenario.objective, scenario.id + ' 情境基本資料不完整');
+  assert.ok(Array.isArray(scenario.lines) && scenario.lines.length >= 4, scenario.id + ' 對話至少需要四句');
+  scenario.lines.forEach((line, i) => {
+    assert.ok(line.speaker && line.jp && line.kana && line.zh, scenario.id + ' 對話第 ' + (i + 1) + ' 句缺少欄位');
+  });
+  assert.ok(Array.isArray(scenario.quiz) && scenario.quiz.length >= 2, scenario.id + ' 缺少理解測驗');
+  scenario.quiz.forEach((q, i) => {
+    const label = scenario.id + ' 理解測驗第 ' + (i + 1) + ' 題';
+    assert.equal(q.t, 'mc', label + ' 必須使用單選題');
+    assert.ok(q.q && q.why && q.skill === 'listen', label + ' 題幹、解析或能力分類不完整');
+    assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' 選項不足');
+    assert.equal(new Set(q.opts).size, q.opts.length, label + ' 選項不可重複');
+    assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length, label + ' 正確答案索引無效');
+  });
+});
+assert.ok(D.vocab.length >= 5, '聽力訓練需要至少五個可用單字');
 
 const lessonIds = Object.keys(D.lessons);
 const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
@@ -197,4 +220,5 @@ assert.equal(questionCounts.total, 602, '總測驗題數應為 602 題');
 console.log('Nihongo Academy curriculum integrity: PASS');
 console.log('Lessons: 47 (beginner 15, N5 22, N4 10)');
 console.log('Quiz items: 602 (beginner 150, N5 302, N4 150)');
-console.log('All course references, vocabulary links, question structures, answer keys, explanations and category minimums: PASS');
+console.log('Scenarios: 15 (dialogue lines and comprehension questions validated)');
+console.log('All course references, vocabulary links, question structures, answer keys, explanations, scenario data and category minimums: PASS');
