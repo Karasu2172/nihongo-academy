@@ -487,6 +487,7 @@ for (const lesson of Object.values(D.lessons)) {
   assert.ok(Array.isArray(lesson.wrong) && lesson.wrong.length >= 3, lesson.id + ' 常見錯誤示範不足');
   lesson.wrong.forEach((item, i) => {
     assert.ok(Array.isArray(item) && item.length >= 3 && item.every(Boolean), lesson.id + ' 常見錯誤 ' + (i + 1) + ' 欄位不完整');
+    assert.notEqual(normalize(item[0]), normalize(item[1]), lesson.id + ' 辨析示例 ' + (i + 1) + ' 不可只靠標點或空白區分');
   });
 
   assert.ok(Array.isArray(lesson.classes) && lesson.classes.length >= 3, lesson.id + ' 規則整理不足');
