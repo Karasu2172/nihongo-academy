@@ -11,6 +11,7 @@ const match=(q,pairs,why,form)=>({t:'match',q,pairs,why,form:[].concat(form),ski
 const F=(k,jp,kana,zh,how,c)=>({k,jp,kana,ro:'',zh,how,c});
 const S=(jp,kana,zh,parts)=>({jp,kana,ro:'',zh,parts});
 const add=s=>{
+ s.quiz=s.quiz.slice(0,15);
  s.quiz.forEach((q,i)=>{q.form=[i<5?'文法規則':i<10?'句意理解':'活用應用']});
  s.vocab.forEach(v=>{if(!D.vocab.some(x=>x.id===v[0]))D.vocab.push(V(...v))});
  D.lessons[s.id]={
