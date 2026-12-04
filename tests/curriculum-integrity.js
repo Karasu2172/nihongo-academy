@@ -43,8 +43,8 @@ assert.ok(G && Array.isArray(G.levels) && Array.isArray(G.nodes), '文法知識�
 assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程');
 assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
 assert.equal(G.counts.n3, 24, '知識圖譜必須完整連結 24 個 N3 課程');
-assert.equal(G.counts.n2, 12, '知識圖譜必須連結已建立的 8 個 N2 課程');
-assert.equal(G.nodes.length, 92, '目前知識圖譜應有 92 個已建立節點');
+assert.equal(G.counts.n2, 12, '知識圖譜必須連結已建立的 12 個 N2 課程');
+assert.equal(G.nodes.length, 96, '目前知識圖譜應有 96 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
 assert.equal(G.levels.find((level) => level.id === 'n2').status, 'available', 'N2 已有正式課程，應標示為開放');
@@ -84,7 +84,7 @@ const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStar
 const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
 const n2Ids = Array.from({ length: 12 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 111, '課程總數應為 103 堂');
+assert.equal(lessonIds.length, 111, '課程總數應為 111 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
