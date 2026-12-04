@@ -73,13 +73,13 @@ h+=[s0,s1,s2,s3,s4][st](z);
 return h+`<div class="foot">${st>0?'<button class="btn ghost" data-act="prev">← 上一階段</button>':''}${st<4?'<button class="btn" data-act="next">下一階段 →</button>':''}</div>`}
 const s0=z=>`<div class="card"><h3>${z.sceneTitle}</h3><p class="mut">先聽、先猜，再看中文。</p>${z.scene.map((l,i)=>`<div class="bub ${i%2?'b':'a'}">${sbtn(l.kana)}<div><div class="jp">${esc(l.jp)}</div><div class="kana">${l.kana}</div><div class="zh ${L.zh?'':'hid'}">${l.zh}</div></div></div>`).join('')}<button class="btn ghost sm" data-act="zh">${L.zh?'隱藏':'顯示'}中文</button></div>
 <div class="card"><h3>${z.formTitle}</h3><div class="f2">${z.forms.map(f=>`<div class="fc ${f.c}"><span class="mut">${f.k}</span><div class="jp">${f.jp}</div><div class="kana">${f.kana}</div><div class="ro">${f.ro}・${f.zh}</div><div class="mut">${f.how}</div>${sbtn(f.kana)}</div>`).join('')}</div><p class="mut">${z.formNote}</p></div>`;
-const s1=z=>`<div class="card"><h3>單字與聽音</h3><p class="mut">先想意思，再點卡片翻面。已翻 <b id="fc">${L.flip.length}</b>/${z.vocab.length}</p><div class="vgrid">${vl(z).map((v,i)=>`<div class="vc ${L.flip.includes(i)?'on':''}" data-act="flip" data-i="${i}"><div class="f"><div class="jp">${v.jp}</div><div class="mut">點一下看答案</div></div><div class="b"><b>${v.zh}</b><div class="kana">${v.kana}</div><div class="ro">${v.ro}・${v.cat}</div><div class="exs">${v.ex}<br>${v.exzh}</div></div>${sbtn(v.kana)}</div>`).join('')}</div></div>`;
+const s1=z=>`<div class="card"><h3>單字與聽音</h3><p class="mut">先想意思，再點卡片翻面。已翻 <b id="fc">${L.flip.length}</b>/${z.vocab.length}</p><div class="vgrid">${vl(z).map((v,i)=>`<div class="vc ${L.flip.includes(i)?'on':''}" data-act="flip" data-i="${i}"><div class="f"><div class="jp">${v.jp}</div><div class="mut">點一下看答案</div></div><div class="b"><b>${v.zh}</b><div class="kana">${v.kana}</div><div class="ro">${v.ro?esc(v.ro)+'・':''}${esc(v.cat)}</div><div class="exs">${v.ex}<br>${v.exzh}</div></div>${sbtn(v.kana)}</div>`).join('')}</div></div>`;
 const s2=z=>`<div class="card"><h3>句子結構</h3>${z.sentences.map(s=>`<div style="margin:10px 0 16px"><div class="row">${sbtn(s.kana)}<div>${s.parts.map(p=>`<span class="chip ${p[2]}">${p[0]}<small>${p[1]}</small></span>`).join('')}</div></div><div class="kana">${s.kana}</div><div class="ro">${s.ro}</div><div>${s.zh}</div></div>`).join('')}<p class="mut">${z.timeNote}</p></div>
 <div class="card"><h3>❌ 常見錯誤</h3>${z.wrong.map(w=>`<p><span class="bad">✗ ${w[0]}</span> → <span class="good">✓ ${w[1]}</span><br><span class="mut">${w[2]}</span></p>`).join('')}</div>
 <div class="card"><h3>${z.tblTitle}</h3><table>${z.classes.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}<br><span class="mut">${c[2]}</span></td></tr>`).join('')}</table><p class="mut">${z.classNote}</p></div>${(z.extra||[]).map(x=>`<div class="card"><h3>${x[0]}</h3><table>${x[1].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<br><span class="mut">${r[2]}</span></td></tr>`).join('')}</table>${x[2]?`<p class="mut">${x[2]}</p>`:''}</div>`).join('')}`;
 const s3=z=>`<div class="card"><h3>跟讀與輸出</h3><p class="mut">1 聽原音 → 2 看日文 → 3 隱藏中文再聽 → 4 出聲跟讀 → 5 自我評估。本 App 無法評分發音，以你的自我評估為準。</p>${z.sentences.map((s,i)=>{const r=S.shadow[z.id+i];return`<div class="card"><div class="row">${sbtn(s.kana)}<div class="jp">${s.jp}</div></div><div class="zh ${L.sz[i]?'':'hid'}">${s.zh}</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="szh" data-i="${i}">${L.sz[i]?'隱藏':'顯示'}中文</button><button class="btn sm" data-act="rate" data-i="${i}" data-v="ok">✅ 我跟讀了</button><button class="btn ghost sm" data-act="rate" data-i="${i}" data-v="redo">🔁 要重練</button></div><div class="mut">${r=='ok'?'已標記：可以':r=='redo'?'已標記：需要重練':'尚未自評'}</div></div>`}).join('')}</div>`;
-const s4=z=>{const r=S.results[z.id];return`<div class="card"><h3>測驗與總結</h3><p>${z.quiz.length} 題・混合題型（含聽力、輸入、排列）。先全部作答，再統一批改。</p>${r?`<p class="mut">上次：${r.c}/${r.t}　${r.pass?'✅ 已通過':'未通過'}</p>`:''}<button class="btn full" data-act="startq">開始測驗</button></div><div class="card"><h3>本堂重點</h3>${z.summary.map(s=>`<p>・${s}</p>`).join('')}</div>`};
-const nextMsg=id=>{const n=D.order[D.order.indexOf(id)+1];return n?'下一堂「'+D.lessons[n].title.split('：')[1]+'」已解鎖。':'目前已開放的 N5 課程都完成了；後續課程尚未製作，請用複習與挑戰練習。'};
+const s4=z=>{const r=S.results[z.id],types=String(z.id).startsWith('b')?'混合題型（單選與輸入）':'混合題型（含聽力、輸入、排列）';return`<div class="card"><h3>測驗與總結</h3><p>${z.quiz.length} 題・${types}。先全部作答，再統一批改。</p>${r?`<p class="mut">上次：${r.c}/${r.t}　${r.pass?'✅ 已通過':'未通過'}</p>`:''}<button class="btn full" data-act="startq">開始測驗</button></div><div class="card"><h3>本堂重點</h3>${z.summary.map(s=>`<p>・${s}</p>`).join('')}</div>`};
+const nextMsg=id=>{if(String(id).startsWith('b'))return'入門課程已完成。JLPT N5 可直接開始，兩條學習路線互不設限。';const n=D.order[D.order.indexOf(id)+1];return n?'下一堂「'+D.lessons[n].title.split('：')[1]+'」已解鎖。':'目前已開放的 N5 課程都完成了；後續課程尚未製作，請用複習與挑戰練習。'};
 function lessonQuizEnd(res){const z=D.lessons[L.id],f={};res.forEach(r=>(r.q.form||[]).forEach(k=>{const o=f[k]||(f[k]={c:0,t:0});o.t++;if(r.ok)o.c++}));
 const c=res.filter(r=>r.ok).length,t=res.length,pass=c/t>=.75&&Object.values(f).every(o=>o.c/o.t>=.5);
 S.results[z.id]={c,t,pass,date:today(),f};S.hist.unshift({id:z.id,title:z.title,date:today(),c,t});S.hist=S.hist.slice(0,30);
@@ -93,34 +93,709 @@ const ring=(p,a,b)=>`<div class="ring"><svg width="104" height="104"><circle cx=
 const mins=s=>Math.floor(s/60);
 function lastDays(n){const o=[];for(let i=n-1;i>=0;i--){const d=addDays(today(),-i);o.push([d,(S.days[d]||{sec:0}).sec])}return o}
 function bars(a){const m=Math.max(60,...a.map(x=>x[1]));return`<div class="bars">${a.map(x=>`<div><i style="height:${x[1]/m*70}px"></i>${mins(x[1])}'<br>${x[0].slice(8)}日</div>`).join('')}</div>`}
-function home(){const sec=day().sec,due=dueIds().length;let rec;
-if(S.last)rec=`<button class="btn full" data-act="resume">▶ 繼續上次課程（階段 ${S.last.stage+1}）</button>`;
-else if(D.order.some(i=>!S.done[i])){const n=D.order.find(i=>!S.done[i]);rec=`<button class="btn full" data-act="start" data-id="${n}">開始今日課程：${D.lessons[n].title.split('：')[1]}</button>`}
-else rec=`<button class="btn full" data-act="tab" data-t="review">今日課程已完成，去複習（${due} 項到期）</button>`;
-const hist=S.hist.slice(0,3);
-return`<h1>🌙 日本語學院</h1><div class="card row">${ring(Math.min(1,sec/1800),mins(sec)+'′','/ 30 分')}<div><h3>今日目標</h3><p class="mut">學習滿 30 分鐘。</p><p>目前：N5 學習中<br><span class="mut">App 等級 Lv.${lvl()}・${S.xp} XP</span></p></div></div>${rec}
-<div class="grid2" style="margin:12px 0"><div class="card stat"><b>🔥 ${streak()}</b>連續天數</div><div class="card stat"><b>${(totalSec()/3600).toFixed(1)}h</b>學習總時數</div><div class="card stat"><b>${due}</b>今日待複習</div><div class="card stat"><b>${mastered()}</b>已掌握單字</div></div>
-<div class="card"><h3>最近學習</h3>${hist.length?hist.map(x=>`<p>${x.date}　${esc(x.title.split('：')[0])}　${x.c}/${x.t}</p>`).join(''):'<p class="mut">還沒有學習紀錄。</p>'}</div><div class="card"><h3>本週學習（分鐘）</h3>${bars(lastDays(7))}</div>`}
-function course(){let nr=0,nd=0,np=0;const sec=D.curriculum.map(s=>`<details><summary>${s.name}</summary>${s.units.map(u=>`<p class="mut" style="margin-top:10px"><b>${u.name}</b></p>${u.lessons.length?u.lessons.map(l=>typeof l=='string'?(np++,`<p class="mut">・${l}　<span class="tag">規劃中</span></p>`):(nr++,S.done[l.id]&&nd++,`<div class="row sp"><span>${S.done[l.id]?'✅':'📘'} ${l.title}</span>${unlocked(l.id)?`<button class="btn sm" data-act="start" data-id="${l.id}">${S.done[l.id]?'重學':'開始'}</button>`:'<span class="tag">🔒 先通過上一堂</span>'}</div>`)).join(''):(np++,'<p class="mut">・規劃中，內容尚未製作</p>')}`).join('')}</details>`).join('');
-return`<h1>課程</h1><div class="card"><p>可學課程 ${nr} 堂（完成 ${nd}）；其餘 ${np} 項為規劃中，尚未製作內容。</p><button class="btn full" data-act="kana">假名表（點擊發音）</button></div><div class="card">${sec}</div>`}
-function review(){const ids=Object.keys(S.srs),due=dueIds(),over=ids.filter(k=>S.srs[k].due<today()),weak=ids.filter(k=>S.srs[k].w>0&&S.srs[k].box<=2),ma=ids.filter(k=>S.srs[k].box>=4),done=S.rev[today()]||0;
-return`<h1>複習</h1><div class="grid2"><div class="card stat"><b>${due.length}</b>今日到期</div><div class="card stat"><b>${over.length}</b>逾期</div><div class="card stat"><b>${weak.length}</b>待加強</div><div class="card stat"><b>${ma.length}</b>已掌握</div></div><div class="card"><p>今日已複習 ${done} 題；完成率 ${done+due.length?Math.round(done/(done+due.length)*100):0}%</p><div class="row"><div class="bar"><i style="width:${done+due.length?done/(done+due.length)*100:0}%"></i></div></div></div>${due.length?`<button class="btn full" data-act="review">開始複習（最多 15 題）</button>`:'<div class="card"><p>目前沒有到期項目。完成課程後單字與錯題會自動排程。</p></div>'}<p class="mut">間隔：當天→1→3→7→14→30 天；答錯退回並於當天再出現。</p>`}
-function challenge(){const sc=D.scene;return`<h1>挑戰</h1>
-<div class="card"><h3>片假名速讀</h3><p class="mut">10 題，最佳：${S.best.kata==null?'—':S.best.kata+'/10'}</p><button class="btn full" data-act="kana10" data-s="k">開始</button></div>
-<div class="card"><h3>平假名速讀</h3><p class="mut">最佳：${S.best.hira==null?'—':S.best.hira+'/10'}</p><button class="btn full" data-act="kana10" data-s="h">開始</button></div>
-<div class="card"><h3>聽力挑戰</h3><p class="mut">聽單字選意思，5 題（使用你已學過的單字）。最佳：${S.best.listen==null?'—':S.best.listen+'/5'}</p><button class="btn full" data-act="listen5">開始</button></div>
-<div class="card"><h3>實戰日語：${sc.title}</h3><button class="btn full" data-act="scene">進入情境</button><p class="mut">其餘 14 種情境尚未製作。</p></div>
-<div class="card"><h3>每週 Boss</h3><p class="mut">尚未製作。規劃：無中文理解短文、聽懂日常對話、自我介紹輸出、遊戲對話理解。</p></div>`}
+
+function home(){
+  const sec=day().sec;
+  const due=dueIds().length;
+  const progress=Math.min(1,sec/1800);
+  const percent=Math.round(progress*100);
+  const current=S.last&&D.lessons[S.last.id]?D.lessons[S.last.id]:null;
+
+  let rec='';
+  if(current){
+    rec=`
+      <div class="ef-mission-panel">
+        <div class="ef-kicker">CONTINUE LEARNING / 繼續學習</div>
+        <div class="ef-mission-title">${esc(current.title)}</div>
+        <div class="ef-mission-meta">
+          上次進度　階段 ${Number(S.last.stage||0)+1} / 5
+        </div>
+        <button class="btn full" data-act="resume">
+          繼續學習 <span>→</span>
+        </button>
+      </div>`;
+  }else{
+    const next=D.order.find(id=>!S.done[id]);
+    if(next&&D.lessons[next]){
+      rec=`
+        <div class="ef-mission-panel">
+          <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
+          <div class="ef-mission-title">${esc(D.lessons[next].title)}</div>
+          <div class="ef-mission-meta">N5 課程 · 建議學習 30 分鐘</div>
+          <button class="btn full" data-act="start" data-id="${next}">
+            開始課程 <span>→</span>
+          </button>
+        </div>`;
+    }else{
+      rec=`
+        <div class="ef-mission-panel">
+          <div class="ef-kicker">DAILY OPERATION / 今日任務</div>
+          <div class="ef-mission-title">今日課程已完成</div>
+          <div class="ef-mission-meta">繼續複習，鞏固已學內容。</div>
+          <button class="btn full" data-act="tab" data-t="review">
+            前往複習 <span>→</span>
+          </button>
+        </div>`;
+    }
+  }
+
+  const hist=S.hist.slice(0,3);
+  const completed=D.order.filter(id=>S.done[id]).length;
+  const total=D.order.length;
+
+  return `
+  <div class="ef-home">
+
+    <header class="ef-header">
+      <div>
+        <div class="ef-kicker">EDUCATION SYSTEM / N5 PROGRAM</div>
+        <div class="ef-brand">日本語學院</div>
+      </div>
+      <div class="ef-header-mark">
+        <span>NA</span>
+        <small>01</small>
+      </div>
+    </header>
+
+    <section class="ef-hero">
+      <div class="ef-hero-top">
+        <div>
+          <div class="ef-kicker">PERSONAL LEARNING TERMINAL</div>
+          <div class="ef-hero-title">學習狀態</div>
+          <div class="ef-hero-sub">WELCOME BACK / 歡迎回來</div>
+        </div>
+        <div class="ef-status">
+          <i></i> ONLINE
+        </div>
+      </div>
+
+      <div class="ef-hero-main">
+        ${ring(progress,percent+'%','DAILY')}
+        <div class="ef-hero-info">
+          <div class="ef-kicker">DAILY OBJECTIVE</div>
+          <div class="ef-big-number">${mins(sec)}<small> / 30 MIN</small></div>
+          <div class="ef-progress-track">
+            <i style="width:${percent}%"></i>
+          </div>
+          <div class="ef-muted">今日學習目標完成度</div>
+        </div>
+      </div>
+
+      <div class="ef-level-strip">
+        <div>
+          <span class="ef-kicker">ACADEMY LEVEL</span>
+          <b>LV. ${lvl()}</b>
+        </div>
+        <div>
+          <span class="ef-kicker">TOTAL EXPERIENCE</span>
+          <b>${S.xp} <small>XP</small></b>
+        </div>
+      </div>
+    </section>
+
+    ${rec}
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">PERSONAL DATA</div>
+          <h3>學習數據</h3>
+        </div>
+        <span class="ef-section-index">01 / STATUS</span>
+      </div>
+
+      <div class="ef-stat-grid">
+        <div class="ef-stat">
+          <span class="ef-stat-icon">◷</span>
+          <b>${streak()}</b>
+          <span>連續學習天數</span>
+        </div>
+        <div class="ef-stat">
+          <span class="ef-stat-icon">◴</span>
+          <b>${(totalSec()/3600).toFixed(1)}<small>h</small></b>
+          <span>累積學習時間</span>
+        </div>
+        <div class="ef-stat">
+          <span class="ef-stat-icon">↻</span>
+          <b>${due}</b>
+          <span>待複習項目</span>
+        </div>
+        <div class="ef-stat">
+          <span class="ef-stat-icon">◇</span>
+          <b>${mastered()}</b>
+          <span>已掌握單字</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">CURRICULUM PROGRESS</div>
+          <h3>課程進度</h3>
+        </div>
+        <span class="ef-section-index">02 / N5</span>
+      </div>
+
+      <div class="ef-record-panel">
+        <div class="ef-record-top">
+          <span>JLPT N5</span>
+          <b>${completed} / ${total}</b>
+        </div>
+        <div class="ef-progress-track">
+          <i style="width:${total?completed/total*100:0}%"></i>
+        </div>
+        <div class="ef-muted">已完成課程數量</div>
+      </div>
+    </section>
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">LEARNING HISTORY</div>
+          <h3>最近學習</h3>
+        </div>
+        <span class="ef-section-index">03 / RECORD</span>
+      </div>
+
+      <div class="ef-record-panel">
+        ${hist.length?hist.map((x,i)=>`
+          <div class="ef-history-row">
+            <span class="ef-history-no">0${i+1}</span>
+            <div class="ef-history-info">
+              <b>${esc(x.title)}</b>
+              <small>${esc(x.date)}</small>
+            </div>
+            <span class="ef-history-score">${x.c}/${x.t}</span>
+          </div>
+        `).join(''):'<div class="ef-empty">尚無學習紀錄</div>'}
+      </div>
+    </section>
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">ACTIVITY ANALYSIS</div>
+          <h3>本週學習時間</h3>
+        </div>
+        <span class="ef-section-index">04 / WEEK</span>
+      </div>
+
+      <div class="ef-chart-panel">
+        <div class="ef-chart-summary">
+          <b>${mins(lastDays(7).reduce((a,b)=>a+b[1],0))}</b>
+          <span>MINUTES / 7 DAYS</span>
+        </div>
+        ${bars(lastDays(7))}
+      </div>
+    </section>
+
+    <div class="ef-footer">
+      <span>NIHONGO ACADEMY</span>
+      <span>LEARNING SYSTEM / 2026</span>
+    </div>
+
+  </div>`;
+}
+
+function course(){
+  let actual=0,completed=0,planned=0;
+
+  const groups=D.curriculum.map((section,si)=>{
+    let sectionActual=0,sectionDone=0;
+
+    const units=section.units.map((unit,ui)=>{
+      const items=unit.lessons.map(item=>{
+        if(typeof item==='string'){
+          planned++;
+          return `
+            <div class="ef-course-item is-planned">
+              <span class="ef-course-item-mark">—</span>
+              <span class="ef-course-item-name">${esc(item)}</span>
+              <span class="ef-course-item-status">規劃中</span>
+            </div>`;
+        }
+
+        actual++;
+        sectionActual++;
+        const done=!!S.done[item.id];
+        const open=unlocked(item.id);
+
+        if(done){
+          completed++;
+          sectionDone++;
+        }
+
+        return `
+          <div class="ef-course-item ${done?'is-done':''} ${!open?'is-locked':''}">
+            <span class="ef-course-item-mark">${done?'✓':open?'○':'🔒'}</span>
+            <span class="ef-course-item-name">${esc(item.title)}</span>
+            ${
+              open
+              ? `<button class="btn sm" data-act="start" data-id="${item.id}">${done?'重新學習':'開始課程'} →</button>`
+              : `<span class="ef-course-item-status">尚未解鎖</span>`
+            }
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="ef-course-unit">
+          <div class="ef-course-unit-title">${esc(unit.name)}</div>
+          ${items || '<div class="ef-course-empty">課程內容尚未建立</div>'}
+        </div>`;
+    }).join('');
+
+    const pct=sectionActual
+      ? Math.round(sectionDone/sectionActual*100)
+      : 0;
+
+    return `
+      <details class="ef-course-group" ${si===0?'open':''}>
+        <summary>
+          <span class="ef-course-group-no">${String(si+1).padStart(2,'0')}</span>
+          <span class="ef-course-group-info">
+            <b>${esc(section.name)}</b>
+            <small>${sectionActual?`${sectionDone} / ${sectionActual} 堂完成`:'課程內容規劃中'}</small>
+          </span>
+          <span class="ef-course-group-percent">${pct}%</span>
+        </summary>
+        <div class="ef-course-group-content">${units}</div>
+      </details>`;
+  }).join('');
+
+  const pct=actual?Math.round(completed/actual*100):0;
+
+  return `
+    <div class="ef-course">
+      <header class="ef-page-header">
+        <div class="ef-kicker">ACADEMY DATABASE / CURRICULUM</div>
+        <h1>課程資料庫</h1>
+        <p>從文字、發音到 JLPT，逐步建立完整日語能力。</p>
+      </header>
+
+      <section class="ef-course-overview">
+        <div class="ef-kicker">LEARNING PROGRAM / N5</div>
+        <div class="ef-course-overview-title">日本語課程總覽</div>
+        <div class="ef-course-overview-stats">
+          <div>
+            <b>${completed}<small> / ${actual}</small></b>
+            <span>已完成課程</span>
+          </div>
+          <div>
+            <b>${planned}</b>
+            <span>規劃中項目</span>
+          </div>
+          <div>
+            <b>${pct}%</b>
+            <span>整體完成率</span>
+          </div>
+        </div>
+        <div class="ef-progress-track">
+          <i style="width:${pct}%"></i>
+        </div>
+      </section>
+
+      <div class="ef-course-section-heading">
+        <div>
+          <div class="ef-kicker">COURSE ARCHIVE</div>
+          <h3>學習路線</h3>
+        </div>
+        <span class="ef-section-index">01 / PROGRAM</span>
+      </div>
+
+      <div class="ef-course-groups">${groups}</div>
+
+      <section class="ef-course-tools">
+        <div class="ef-kicker">TRAINING TOOLS</div>
+        <h3>基礎訓練工具</h3>
+        <p>隨時複習平假名與片假名。</p>
+        <button class="btn full" data-act="kana">開啟假名資料庫 →</button>
+      </section>
+    </div>`;
+}
+
+
+function review(){
+  const ids=Object.keys(S.srs),
+  due=dueIds(),
+  over=ids.filter(k=>S.srs[k].due<today()),
+  weak=ids.filter(k=>S.srs[k].w>0&&S.srs[k].box<=2),
+  ma=ids.filter(k=>S.srs[k].box>=4),
+  done=S.rev[today()]||0,
+  total=done+due.length,
+  pct=total?Math.round(done/total*100):0;
+
+  return`
+  <div class="ef-review">
+    <header class="ef-review-header">
+      <div class="ef-kicker">LEARNING OPERATIONS / 02</div>
+      <div class="ef-review-heading">
+        <div>
+          <h1>複習中心</h1>
+          <p>整理記憶，穩定累積你的日語能力。</p>
+        </div>
+        <div class="ef-review-index">02<span>/04</span></div>
+      </div>
+      <div class="ef-review-line"></div>
+    </header>
+
+    <section class="ef-review-main">
+      <div class="ef-kicker">TODAY'S OVERVIEW</div>
+      <div class="ef-review-overview">
+        <div class="ef-review-total">
+          <strong>${due.length}</strong>
+          <span>待複習項目</span>
+        </div>
+        <div class="ef-review-progress">
+          <div class="ef-review-progress-head">
+            <span>今日複習進度</span>
+            <strong>${pct}%</strong>
+          </div>
+          <div class="ef-review-track">
+            <i style="width:${pct}%"></i>
+          </div>
+          <div class="ef-review-progress-foot">
+            <span>已完成 ${done} 題</span>
+            <span>剩餘 ${due.length} 題</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ef-review-stats">
+      <div class="ef-review-stat">
+        <span class="ef-review-stat-label">OVERDUE / 逾期</span>
+        <strong>${over.length}</strong>
+        <span class="ef-review-stat-note">需要優先處理</span>
+      </div>
+      <div class="ef-review-stat">
+        <span class="ef-review-stat-label">WEAK / 待加強</span>
+        <strong>${weak.length}</strong>
+        <span class="ef-review-stat-note">尚未穩定掌握</span>
+      </div>
+      <div class="ef-review-stat">
+        <span class="ef-review-stat-label">MASTERED / 已掌握</span>
+        <strong>${ma.length}</strong>
+        <span class="ef-review-stat-note">記憶程度較穩定</span>
+      </div>
+    </section>
+
+    <section class="ef-review-action">
+      <div class="ef-kicker">TRAINING SESSION</div>
+      <div class="ef-review-action-title">
+        <div>
+          <h2>今日記憶訓練</h2>
+          <p>${due.length?'準備好檢查今天的記憶成果了嗎？':'目前沒有需要複習的項目。'}</p>
+        </div>
+        <span class="ef-review-action-mark">R.</span>
+      </div>
+      ${due.length
+        ?`<button class="btn full ef-review-start" data-act="review">開始複習 <span>→</span></button>
+          <div class="ef-review-limit">SESSION LIMIT / 最多 15 題</div>`
+        :`<div class="ef-review-empty">目前沒有到期項目。完成課程後，單字與錯題會自動排程。</div>`
+      }
+    </section>
+
+    <section class="ef-review-rule">
+      <div class="ef-kicker">SPACED REPETITION SYSTEM</div>
+      <h3>記憶間隔機制</h3>
+      <div class="ef-review-intervals">
+        <span>當天</span><i>→</i>
+        <span>1 天</span><i>→</i>
+        <span>3 天</span><i>→</i>
+        <span>7 天</span><i>→</i>
+        <span>14 天</span><i>→</i>
+        <span>30 天</span>
+      </div>
+      <p>答錯的項目會退回較低階段，並於當天再次出現。</p>
+    </section>
+  </div>`;
+}
+
+
+function challenge(){
+  const sc=D.scene;
+  return`
+  <div class="ef-challenge">
+    <header class="ef-challenge-header">
+      <div class="ef-kicker">TRAINING FACILITY / 03</div>
+      <div class="ef-challenge-heading">
+        <div>
+          <h1>實戰訓練</h1>
+          <p>透過測驗與情境演練，檢驗你的日語能力。</p>
+        </div>
+        <div class="ef-challenge-index">03<span>/04</span></div>
+      </div>
+      <div class="ef-challenge-line"></div>
+    </header>
+
+    <section class="ef-challenge-intro">
+      <div class="ef-kicker">AVAILABLE OPERATIONS</div>
+      <h2>訓練項目</h2>
+      <p>選擇一項訓練，開始今天的實戰測試。</p>
+    </section>
+
+    <section class="ef-challenge-list">
+      <article class="ef-challenge-card">
+        <div class="ef-challenge-card-top">
+          <span class="ef-challenge-no">01</span>
+          <span class="ef-challenge-type">KATAKANA / READING</span>
+          <span class="ef-challenge-status">AVAILABLE</span>
+        </div>
+        <div class="ef-challenge-card-body">
+          <div>
+            <h3>片假名速讀</h3>
+            <p>辨識片假名，測試你的反應與熟悉程度。</p>
+          </div>
+          <div class="ef-challenge-best">
+            <span>PERSONAL BEST</span>
+            <strong>${S.best.kata==null?'—':S.best.kata+'/10'}</strong>
+          </div>
+        </div>
+        <div class="ef-challenge-card-bottom">
+          <span>10 QUESTIONS / 10 題</span>
+          <button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button>
+        </div>
+      </article>
+
+      <article class="ef-challenge-card">
+        <div class="ef-challenge-card-top">
+          <span class="ef-challenge-no">02</span>
+          <span class="ef-challenge-type">HIRAGANA / READING</span>
+          <span class="ef-challenge-status">AVAILABLE</span>
+        </div>
+        <div class="ef-challenge-card-body">
+          <div>
+            <h3>平假名速讀</h3>
+            <p>強化平假名辨識，建立閱讀基礎。</p>
+          </div>
+          <div class="ef-challenge-best">
+            <span>PERSONAL BEST</span>
+            <strong>${S.best.hira==null?'—':S.best.hira+'/10'}</strong>
+          </div>
+        </div>
+        <div class="ef-challenge-card-bottom">
+          <span>10 QUESTIONS / 10 題</span>
+          <button class="btn" data-act="kana10" data-s="h">開始訓練 <b>→</b></button>
+        </div>
+      </article>
+
+      <article class="ef-challenge-card">
+        <div class="ef-challenge-card-top">
+          <span class="ef-challenge-no">03</span>
+          <span class="ef-challenge-type">AUDIO / LISTENING</span>
+          <span class="ef-challenge-status">AVAILABLE</span>
+        </div>
+        <div class="ef-challenge-card-body">
+          <div>
+            <h3>聽力挑戰</h3>
+            <p>聆聽已學過的單字，選出正確意思。</p>
+          </div>
+          <div class="ef-challenge-best">
+            <span>PERSONAL BEST</span>
+            <strong>${S.best.listen==null?'—':S.best.listen+'/5'}</strong>
+          </div>
+        </div>
+        <div class="ef-challenge-card-bottom">
+          <span>5 QUESTIONS / 5 題</span>
+          <button class="btn" data-act="listen5">開始訓練 <b>→</b></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="ef-challenge-scene">
+      <div class="ef-kicker">FIELD SIMULATION / 04</div>
+      <div class="ef-challenge-scene-heading">
+        <div>
+          <h2>實戰日語</h2>
+          <p>在模擬情境中運用學過的日語。</p>
+        </div>
+        <span class="ef-challenge-scene-mark">SC.</span>
+      </div>
+      <div class="ef-challenge-scene-panel">
+        <span>ACTIVE SCENARIO</span>
+        <strong>${sc.title}</strong>
+        <button class="btn full" data-act="scene">進入情境 <b>→</b></button>
+      </div>
+      <p class="ef-challenge-note">目前提供 1 種情境，其餘 14 種尚未製作。</p>
+    </section>
+
+    <section class="ef-challenge-boss">
+      <div class="ef-challenge-boss-top">
+        <div class="ef-kicker">WEEKLY SPECIAL OPERATION</div>
+        <span>COMING SOON</span>
+      </div>
+      <div class="ef-challenge-boss-title">
+        <div>
+          <h2>每週 Boss</h2>
+          <p>綜合日語能力特別測試</p>
+        </div>
+        <strong>?</strong>
+      </div>
+      <div class="ef-challenge-boss-list">
+        <span>01 / 閱讀理解</span>
+        <span>02 / 日常聽力</span>
+        <span>03 / 自我介紹</span>
+        <span>04 / 遊戲對話</span>
+      </div>
+      <div class="ef-challenge-boss-foot">UNDER DEVELOPMENT / 尚未開放</div>
+    </section>
+  </div>`;
+}
+
 const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5（尚未開放）',()=>false],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
 function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
-function profile(){const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};let tc=0,tt=0;Object.values(S.stats).forEach(s=>{tc+=s.c;tt+=s.t});
-const L0=50*(lvl()-1)**2,L1=50*lvl()**2,w=lastDays(7).reduce((a,b)=>a+b[1],0);
-return`<h1>個人中心</h1><div class="card"><h3>Lv.${lvl()}・${S.xp} XP</h3><div class="row"><div class="bar"><i style="width:${(S.xp-L0)/(L1-L0)*100}%"></i></div><span class="mut">${L1-S.xp} XP 升級</span></div><p class="mut">累積 ${(totalSec()/3600).toFixed(2)} 小時・本週 ${mins(w)} 分・連續 ${streak()} 天・測驗正確率 ${tt?Math.round(tc/tt*100)+'%':'—'}</p></div>
-<div class="card"><h3>能力分項（依實際作答）</h3>${Object.keys(SK).map(k=>{const s=S.stats[k];return`<div class="row sp"><span style="min-width:48px">${SK[k]}</span><div class="bar"><i style="width:${s?s.c/s.t*100:0}%"></i></div><span class="mut" style="min-width:64px;text-align:right">${s?s.c+'/'+s.t:'尚無資料'}</span></div>`}).join('<div style="height:8px"></div>')}<p class="mut">JLPT 等級不代表全部能力；漢字、閱讀尚未製作題目。</p></div>
-<div class="card"><h3>錯誤類型</h3>${Object.keys(S.errs).length?Object.entries(S.errs).sort((a,b)=>b[1]-a[1]).map(e=>`<p>${e[0]}：${e[1]} 次</p>`).join(''):'<p class="mut">尚無錯題。</p>'}</div>
-<div class="card"><h3>成就</h3>${ACH.map(a=>`<p>${S.ach[a[0]]?'🏆':'🔒'} ${a[1]}</p>`).join('')}</div>
-<div class="card"><h3>語速</h3><input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="${S.rate}" style="width:100%"><div class="row sp"><span class="mut">慢</span><button class="btn sm" data-say="こんにちは、はじめまして">試聽</button><span class="mut">快</span></div></div>
-<div class="card"><h3>備份與還原</h3><div class="row"><button class="btn sm" data-act="export">匯出 JSON</button><button class="btn sm ghost" data-act="import">匯入 JSON</button></div><p class="mut">若 iPhone 下載沒反應，可改用文字備份：</p><textarea id="bk" rows="3" style="width:100%;background:#101019;color:var(--moon);border:1px solid var(--line);border-radius:12px;padding:8px" placeholder="貼上備份文字後按「從文字匯入」"></textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-act="copybk">複製備份文字</button><button class="btn sm ghost" data-act="textimp">從文字匯入</button></div><button class="btn sm ghost" style="margin-top:10px" data-act="reset">清除全部資料</button></div>`}
+function profile(){
+const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};
+let tc=0,tt=0;
+Object.values(S.stats).forEach(s=>{tc+=s.c;tt+=s.t});
+const L0=50*(lvl()-1)**2,L1=50*lvl()**2;
+const w=lastDays(7).reduce((a,b)=>a+b[1],0);
+const xpPct=Math.max(0,Math.min(100,(S.xp-L0)/(L1-L0)*100));
+const accuracy=tt?Math.round(tc/tt*100):0;
+
+return`<div class="ef-profile">
+  <header class="ef-profile-header">
+    <div class="ef-profile-code">PERSONAL TERMINAL / 05</div>
+    <div class="ef-profile-heading">
+      <div>
+        <h1>個人檔案</h1>
+        <p>學習紀錄、能力分析與系統設定</p>
+      </div>
+      <div class="ef-profile-index">05<span> / 05</span></div>
+    </div>
+    <div class="ef-profile-line"></div>
+  </header>
+
+  <section class="ef-profile-identity">
+    <div class="ef-profile-identity-top">
+      <span>OPERATOR STATUS</span>
+      <span class="ef-profile-online">● ACTIVE</span>
+    </div>
+    <div class="ef-profile-level">
+      <div>
+        <div class="ef-profile-label">CURRENT LEVEL</div>
+        <strong>LV.${lvl()}</strong>
+      </div>
+      <div class="ef-profile-xp">
+        <strong>${S.xp.toLocaleString()}</strong>
+        <span>XP</span>
+      </div>
+    </div>
+    <div class="ef-profile-progress">
+      <div class="ef-profile-progress-fill" style="width:${xpPct}%"></div>
+    </div>
+    <div class="ef-profile-progress-foot">
+      <span>LEVEL ${lvl()} PROGRESS</span>
+      <span>${Math.max(0,L1-S.xp)} XP TO NEXT LEVEL</span>
+    </div>
+    <div class="ef-profile-metrics">
+      <div><strong>${(totalSec()/3600).toFixed(1)}</strong><span>累積時數</span></div>
+      <div><strong>${mins(w)}</strong><span>本週分鐘</span></div>
+      <div><strong>${streak()}</strong><span>連續天數</span></div>
+      <div><strong>${accuracy}%</strong><span>測驗正確率</span></div>
+    </div>
+  </section>
+
+  <section class="ef-profile-section">
+    <div class="ef-profile-section-head">
+      <div><span>01 / PERFORMANCE</span><h2>能力分析</h2></div>
+      <span>依實際作答</span>
+    </div>
+    <div class="ef-profile-skills">
+      ${Object.keys(SK).map(k=>{
+        const s=S.stats[k];
+        const pct=s&&s.t?Math.round(s.c/s.t*100):0;
+        return`<div class="ef-profile-skill">
+          <div class="ef-profile-skill-top">
+            <span>${SK[k]}</span>
+            <strong>${s?s.c+'/'+s.t:'—'}</strong>
+          </div>
+          <div class="ef-profile-skill-track">
+            <i style="width:${pct}%"></i>
+          </div>
+          <div class="ef-profile-skill-foot">${s?pct+'% 正確率':'尚無作答資料'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <p class="ef-profile-note">能力數據依實際作答紀錄計算。漢字與閱讀尚未開放完整題目。</p>
+  </section>
+
+  <section class="ef-profile-section">
+    <div class="ef-profile-section-head">
+      <div><span>02 / ERROR ANALYSIS</span><h2>錯誤紀錄</h2></div>
+      <span>${Object.keys(S.errs).length} TYPES</span>
+    </div>
+    <div class="ef-profile-errors">
+      ${Object.keys(S.errs).length?
+        Object.entries(S.errs).sort((a,b)=>b[1]-a[1]).map(e=>`
+          <div class="ef-profile-error">
+            <span>${e[0]}</span><strong>${e[1]} <small>次</small></strong>
+          </div>`).join(''):
+        '<div class="ef-profile-empty">目前沒有錯題紀錄</div>'}
+    </div>
+  </section>
+
+  <section class="ef-profile-section">
+    <div class="ef-profile-section-head">
+      <div><span>03 / ACHIEVEMENTS</span><h2>成就紀錄</h2></div>
+      <span>${ACH.filter(a=>S.ach[a[0]]).length} / ${ACH.length} UNLOCKED</span>
+    </div>
+    <div class="ef-profile-achievements">
+      ${ACH.map(a=>`
+        <div class="ef-profile-achievement ${S.ach[a[0]]?'unlocked':''}">
+          <div class="ef-profile-achievement-icon">${S.ach[a[0]]?'◆':'◇'}</div>
+          <div>
+            <strong>${a[1]}</strong>
+            <span>${S.ach[a[0]]?'已解鎖':'尚未解鎖'}</span>
+          </div>
+          <b>${S.ach[a[0]]?'UNLOCKED':'LOCKED'}</b>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="ef-profile-section">
+    <div class="ef-profile-section-head">
+      <div><span>04 / SYSTEM SETTINGS</span><h2>系統設定</h2></div>
+      <span>CONFIGURATION</span>
+    </div>
+    <div class="ef-profile-setting">
+      <div class="ef-profile-setting-title">
+        <strong>日語語音播放速度</strong>
+        <span>${S.rate.toFixed(2)}×</span>
+      </div>
+      <input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="${S.rate}">
+      <div class="ef-profile-setting-foot">
+        <span>慢速</span>
+        <button class="btn sm" data-say="こんにちは、はじめまして">▶ 試聽語音</button>
+        <span>快速</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ef-profile-section ef-profile-backup">
+    <div class="ef-profile-section-head">
+      <div><span>05 / DATA MANAGEMENT</span><h2>資料管理</h2></div>
+      <span>LOCAL DATA</span>
+    </div>
+    <p class="ef-profile-note">備份學習進度，或從既有備份還原資料。請妥善保存備份檔案。</p>
+    <div class="ef-profile-backup-actions">
+      <button class="btn sm" data-act="export">匯出 JSON</button>
+      <button class="btn sm ghost" data-act="import">匯入 JSON</button>
+    </div>
+    <div class="ef-profile-backup-divider">TEXT BACKUP</div>
+    <textarea id="bk" rows="4" placeholder="貼上備份文字後，按下方按鈕還原資料"></textarea>
+    <div class="ef-profile-backup-actions">
+      <button class="btn sm" data-act="copybk">複製備份文字</button>
+      <button class="btn sm ghost" data-act="textimp">從文字匯入</button>
+    </div>
+    <div class="ef-profile-danger">
+      <span>危險操作 / IRREVERSIBLE</span>
+      <button class="btn sm ghost" data-act="reset">清除全部資料</button>
+    </div>
+  </section>
+</div>`;
+}
 function kanaV(){const k=V.k||'h';return`<div class="top"><button class="ghost" data-act="back">← 返回</button><div class="row"><button class="btn sm ${k=='h'?'':'ghost'}" data-act="kt" data-k="h">平假名</button><button class="btn sm ${k=='k'?'':'ghost'}" data-act="kt" data-k="k">片假名</button></div></div><div class="kg">${D.kana.map(c=>`<button data-say="${c.h}">${c[k]}<small>${c.r}</small></button>`).join('')}</div><p class="mut">點擊播放發音。</p>`}
 function sceneV(){const s=D.scene;return`<div class="top"><button class="ghost" data-act="back">← 返回</button><b>${s.title}</b><span></span></div><div class="card"><p class="mut">${s.tone}</p>${s.lines.map((l,i)=>`<div class="bub ${i%2?'b':'a'}">${sbtn(l[1])}<div><div class="jp">${l[0]}</div><div class="kana">${l[1]}</div><div class="zh ${V.zh?'':'hid'}">${l[2]}</div></div></div>`).join('')}<button class="btn ghost sm" data-act="szh2">${V.zh?'隱藏':'顯示'}中文</button></div><div class="card"><p>${s.task}</p><button class="btn full" data-act="scenedone">我完成跟讀（自我回報）</button></div>`}
 // ---- 渲染與事件

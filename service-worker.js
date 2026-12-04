@@ -1,4 +1,4 @@
-const V='nihongo-v5',F=['./','index.html','css/style.css','js/data.js','js/n5b.js','js/n5c.js','js/app.js','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const V='nihongo-v14',F=['./','index.html','css/style.css','js/data.js','js/n5b.js','js/n5c.js','js/n5d.js','js/basics.js','js/app.js','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;

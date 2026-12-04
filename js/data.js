@@ -69,14 +69,14 @@ quiz:[
 {t:'multi',q:'選出所有「過去」的說法（可多選）',opts:T,a:[2,3],form:['ました','ませんでした'],why:'過去形結尾是 ました／ませんでした；ます／ません 是現在或未來。',skill:'grammar'},
 {t:'input',q:'把「食べます」改成「過去否定」（漢字或假名都可）',ok:['食べませんでした','たべませんでした'],form:['ませんでした'],why:'食べます→食べませんでした（ます 換成 ませんでした）。',skill:'output'},
 {t:'input',q:'把「飲みます」（のみます）改成「現在否定」',ok:['飲みません','のみません'],form:['ません'],why:'ます→ません，飲みます→飲みません。',skill:'output'},
-{t:'order',q:'排出句子：昨天沒吃肉。',tiles:['昨日','肉を','食べませんでした'],a:['昨日','肉を','食べませんでした'],form:['ませんでした'],why:'順序：時間＋對象を＋動詞。',skill:'output',tag:'order'},
+{t:'order',q:'排出句子：昨天沒吃肉。',tiles:['昨日','肉を','食べませんでした'],a:['昨日','肉を','食べませんでした'],form:['ませんでした','時間詞','を'],why:'順序：時間＋對象を＋動詞。',skill:'output',tag:'order'},
 {t:'listen',q:'聽音，選出意思',say:'たべました',opts:mk4,a:2,form:['ました'],why:'聽到 〜ました 是過去肯定「吃了」。',skill:'listen'},
-{t:'match',q:'配對時間詞與讀音',pairs:[['昨日','きのう'],['今日','きょう'],['明日','あした'],['毎日','まいにち']],why:'昨日＝きのう、今日＝きょう、明日＝あした、毎日＝まいにち。',skill:'vocab',tag:'time'},
+{t:'match',q:'配對時間詞與讀音',pairs:[['昨日','きのう'],['今日','きょう'],['明日','あした'],['毎日','まいにち']],why:'昨日＝きのう、今日＝きょう、明日＝あした、毎日＝まいにち。',form:['時間詞'],skill:'vocab',tag:'time'},
 {t:'mc',q:'（昨天吃了蛋糕）昨日、ケーキを＿＿。',opts:T,a:2,form:['ました'],why:'昨天發生過 → 過去肯定 食べました。',skill:'grammar'},
 {t:'input',q:'翻成日文：明天吃壽司。',ok:ansIn,form:['ます'],why:'明日、寿司を食べます。明天（未來）用 ます 形。',skill:'output'},
 {t:'mc',q:'「する」的 ます 形是？',opts:['します','すます','しります','さます'],a:0,form:['ます'],why:'する是三類（不規則）動詞，ます 形是 します。',skill:'grammar'},
 {t:'listen',q:'聽音，選出意思',say:'たべません',opts:mk4,a:1,form:['ません'],why:'聽到 〜ません 是現在否定「不吃」。',skill:'listen'},
-{t:'mc',q:'パン＿食べます。 空格要填？',opts:['を','に','で','の'],a:0,why:'を標示動作的對象（吃的東西）。',skill:'grammar',tag:'particle'},
+{t:'mc',q:'パン＿食べます。 空格要填？',opts:['を','に','で','の'],a:0,why:'を標示動作的對象（吃的東西）。',form:['を'],skill:'grammar',tag:'particle'},
 {t:'mc',q:'（明天不吃肉）明日、肉を＿＿。',opts:T,a:1,form:['ません'],why:'ません 可表示現在或未來的否定；「明天」不是過去，所以不用 ませんでした。',skill:'grammar'}]};
 
 Object.assign(g01,{vocab:['v_taberu','v_nomu','v_pan','v_sushi','v_niku','v_asagohan','v_kyou','v_kinou','v_ashita','v_mainichi','v_kesa','v_kinounoyoru'],sceneTitle:'🍣 情境：朋友聊昨天吃了什麼',formTitle:'四種變化一張圖',formNote:'橫向：肯定 ↔ 否定　縱向：現在 ↔ 過去',tblTitle:'動詞三類怎麼變成 ます'});
