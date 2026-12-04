@@ -1936,3 +1936,363 @@ button:disabled {
     font-size: 8px;
   }
 }
+
+/* =========================================
+   ENDFIELD CLOUD UI — REVIEW CENTER
+========================================= */
+
+.ef-review {
+  width: 100%;
+  animation: ef-enter .28s ease both;
+}
+
+.ef-review-header {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 5px 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.ef-review-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 7px;
+}
+
+.ef-review-heading h1 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.ef-review-heading p {
+  margin: 0;
+  color: #A7A7A7;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ef-review-index {
+  color: #FFF100;
+  font-size: 27px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-review-index span {
+  color: #737373;
+  font-size: 11px;
+}
+
+.ef-review-line {
+  width: 42px;
+  height: 3px;
+  margin-top: 15px;
+  background: #FFF100;
+}
+
+.ef-review-main {
+  margin-bottom: 17px;
+  padding: 15px;
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.07),transparent 70%),
+    #212121;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 3px;
+}
+
+.ef-review-overview {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 13px;
+}
+
+.ef-review-total {
+  display: flex;
+  flex: 0 0 94px;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 15px;
+  border-right: 1px solid rgba(255,255,255,.17);
+}
+
+.ef-review-total strong {
+  color: #FFF100;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-review-total span {
+  color: #A7A7A7;
+  font-size: 10px;
+}
+
+.ef-review-progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.ef-review-progress-head,
+.ef-review-progress-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ef-review-progress-head {
+  margin-bottom: 10px;
+  color: #BFBFBF;
+  font-size: 10px;
+}
+
+.ef-review-progress-head strong {
+  color: #FFF100;
+  font-size: 13px;
+}
+
+.ef-review-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background: #444;
+}
+
+.ef-review-track i {
+  display: block;
+  height: 100%;
+  background: #FFF100;
+  box-shadow: 0 0 9px rgba(255,241,0,.3);
+  transition: width .25s ease;
+}
+
+.ef-review-progress-foot {
+  margin-top: 8px;
+  color: #737373;
+  font-size: 9px;
+}
+
+.ef-review-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.ef-review-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 93px;
+  padding: 10px 9px;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 3px;
+}
+
+.ef-review-stat-label {
+  color: #A7A7A7;
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+
+.ef-review-stat strong {
+  margin-top: 7px;
+  color: #FFF100;
+  font-size: 25px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-review-stat-note {
+  margin-top: 3px;
+  color: #737373;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.ef-review-action {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 21px;
+  padding: 16px;
+  color: #292929;
+  background: #D9D9D9;
+  border-radius: 3px;
+}
+
+.ef-review-action::after {
+  content: "R.";
+  position: absolute;
+  top: 16px;
+  right: 13px;
+  color: rgba(41,41,41,.07);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ef-review-action .ef-kicker {
+  color: #5E5E5E;
+}
+
+.ef-review-action-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0 17px;
+}
+
+.ef-review-action-title h2 {
+  margin: 0 0 5px;
+  color: #292929;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.ef-review-action-title p {
+  margin: 0;
+  color: #5E5E5E;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ef-review-action-mark {
+  color: #292929;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.ef-review-start {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 43px;
+  padding: 10px 15px;
+  color: #141414;
+  background: #F2E200;
+  border: 0;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ef-review-start span {
+  font-size: 19px;
+}
+
+.ef-review-start:active {
+  background: #918800;
+}
+
+.ef-review-limit {
+  margin-top: 9px;
+  color: #5E5E5E;
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
+.ef-review-empty {
+  padding: 13px;
+  color: #5E5E5E;
+  background: rgba(41,41,41,.07);
+  border: 1px solid rgba(41,41,41,.12);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.ef-review-rule {
+  padding: 14px;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 3px;
+}
+
+.ef-review-rule h3 {
+  margin: 7px 0 13px;
+  color: #EEEEEE;
+  font-size: 14px;
+}
+
+.ef-review-intervals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ef-review-intervals span {
+  padding: 6px 7px;
+  color: #141414;
+  background: #D9D9D9;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ef-review-intervals span:first-child {
+  color: #141414;
+  background: #FFF100;
+}
+
+.ef-review-intervals i {
+  color: #737373;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.ef-review-rule > p {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  color: #737373;
+  border-top: 1px solid rgba(255,255,255,.1);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+@media (max-width: 360px) {
+  .ef-review-main {
+    padding: 12px;
+  }
+
+  .ef-review-overview {
+    gap: 11px;
+  }
+
+  .ef-review-total {
+    flex-basis: 78px;
+    padding-right: 10px;
+  }
+
+  .ef-review-total strong {
+    font-size: 33px;
+  }
+
+  .ef-review-stat {
+    padding: 9px 7px;
+  }
+
+  .ef-review-stat-label {
+    font-size: 7px;
+  }
+
+  .ef-review-stat strong {
+    font-size: 22px;
+  }
+
+  .ef-review-intervals {
+    justify-content: flex-start;
+  }
+}
