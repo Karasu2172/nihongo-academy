@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
-// End-to-end browser smoke test for beginner and complete JLPT N5–N1 curricula.
+// End-to-end browser smoke test for progression boundaries and representative lessons.
+// Full 147-lesson / 2,024-question data coverage is handled by curriculum-integrity.js.
 // Run after: npm install --no-save playwright && npx playwright install chromium
 // Start a local HTTP server at http://127.0.0.1:8080 before running this file.
 
@@ -202,6 +203,7 @@ async function main() {
     for (let i = 0; i < count; i++) await answerQuestion(page, id, i);
 
     assert.ok((await page.locator('#app').innerText()).includes('100%'), id + ' 全答對後應顯示 100%');
+    if (id === 'g23') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N5 課程'), '完成 G23 後應顯示正確級別的完成訊息');
     if (id === 'n4_37') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N4 課程'), '完成 N4-37 後應顯示正確級別的完成訊息');
     if (id === 'n3_24') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N3 課程'), '完成 N3-24 後應顯示正確級別的完成訊息');
     if (id === 'n2_24') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N2 課程'), '完成 N2-24 後應顯示正確級別的完成訊息');
