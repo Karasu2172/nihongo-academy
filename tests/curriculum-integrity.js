@@ -105,6 +105,7 @@ n3Ids.slice(4).forEach((id) => {
   assert.equal(new Set(lesson.classes.map((item) => item[2])).size, lesson.classes.length, id + ' 的例句功能標籤不可重複，避免干擾選項出現第二個正解');
   assert.ok(lesson.forms.every((form) => !Array.from(form.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff)), id + ' 文法例句的假名欄不可混入漢字');
   assert.ok(lesson.sentences.every((sentence) => sentence.parts.every((part) => !['前半句', '核心表現', '後半句'].includes(part[0]))), id + ' 不可使用無內容的通用句子拆解標籤');
+  assert.ok(lesson.sentences.every((sentence) => sentence.parts.map((part) => part[0]).join('') === sentence.jp.replace(/[。！？]$/u, '')), id + ' 句子拆解片段必須逐字對應原句，不可加入額外語意文字');
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
   assert.ok(lesson.quiz.every((question) => question.q && question.why), id + ' 有題幹或解析缺漏');
   const summaryQuestion = lesson.quiz.find((question) => question.q === '下列哪個說明最符合本課重點？');
@@ -121,6 +122,11 @@ assert.ok(D.lessons.n4_37.forms.some((form) => form.jp.includes('買う→買わ
 assert.ok(D.lessons.n3_04.wrong.some((item) => item[0] === '学生だわけではありません'), 'N3-04 名詞接續錯誤示例應使用真正不成立的「だわけではない」');
 assert.ok(!D.lessons.n3_04.wrong.some((item) => item[0].includes('学生というわけではありません（此句本身正確）')), 'N3-04 不可把正確的「というわけではない」例句列為錯誤');
 assert.ok(D.lessons.n3_04.quiz.some((q) => q.q === '排列句子：難怪他很忙。' && q.why.includes('い形容詞') && q.why.includes('不加な')), 'N3-04 忙しい＋わけです解析應清楚區分い形容詞與な形容詞');
+
+const n3IntegratedReading = D.lessons.n3_24.reading;
+assert.ok(n3IntegratedReading && n3IntegratedReading.jp && n3IntegratedReading.kana && n3IntegratedReading.zh, 'N3-24 必須提供完整日文、假名與中文短文');
+assert.ok(!Array.from(n3IntegratedReading.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), 'N3-24 閱讀短文假名欄不可混入漢字');
+assert.ok(D.lessons.n3_24.quiz.slice(0, 4).every((question) => question.q.startsWith('閱讀短文：')), 'N3-24 前四題必須檢查篇章理解，不可只有句型辨識');
 
 const n3EighteenAppearance = D.lessons.n3_18.forms.find((form) => form.k === '樣態辨析');
 assert.ok(n3EighteenAppearance && n3EighteenAppearance.kana === 'このけーきはおいしそうです', 'N3-18 樣態そうだ例句必須提供正確假名讀音');
