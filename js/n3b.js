@@ -98,7 +98,7 @@ specs.forEach((s,idx)=>{
  const summary=[forms[0][5]+'。',forms[1][5]+'。',pitfallNote];
  const goals=['掌握'+grammar+'的核心接續與基本語意','依上下文分辨相近句型的語氣與使用條件','能在閱讀、聽力與造句中正確運用本課表現'];
  const vocabEntries=vocabByLesson[id]||[];const vocabIds=vocabEntries.map((v,i)=>{const vid='v_'+id+'_'+i;if(!D.vocab.some(x=>x.id===vid))D.vocab.push({id:vid,jp:v[0],kana:v[1],ro:'',zh:v[2],cat:v[3],ex:v[4],exzh:v[5]});return vid;});
- const sentences=forms.map(f=>{const clauses=f[1].split('、');const parts=clauses.length>1?[[clauses[0]+'、','前置情境／條件','r-time'],[clauses.slice(1).join('、'),f[4],'r-obj'],[f[5],'本句語意焦點','r-verb']]:[[f[1],f[4],'r-obj'],[f[5],'本句語意焦點','r-verb']];return{jp:f[1]+'。',kana:f[2]+'。',ro:'',zh:f[3]+'。',parts};});
+ const sentences=forms.map(f=>{const clauses=f[1].split('、');const parts=clauses.length>1?[[clauses[0]+'、','背景／條件','r-time'],[clauses.slice(1).join('、'),f[0]+'：'+f[4],'r-verb']]:[[f[1],f[0]+'：'+f[4],'r-verb']];return{jp:f[1]+'。',kana:f[2]+'。',ro:'',zh:f[3]+'。',parts};});
  const quiz=[];
  forms.forEach((f,i)=>{const other=forms.filter((_,j)=>j!==i).map(x=>x[5]);quiz.push(mc('「'+f[1]+'」在本課例句中的主要功能是？',[f[5],other[0],other[1],'表示單純的命令或禁止'],0,'本句型主要表示：'+f[5]+'。請同時確認接續形式與前後文。'));});
  quiz.push(tf('「'+forms[0][1]+'」可用來表達「'+forms[0][5]+'」。',true,'此例句符合本課整理的核心功能：'+forms[0][5]+'。'));
@@ -115,6 +115,17 @@ specs.forEach((s,idx)=>{
  D.lessons[id]={id,title:'N3 文法 '+String(idx+5).padStart(2,'0')+'：'+grammar,goals,prereq:['完成 N4；複習普通形、動詞活用與助詞。'],vocab:vocabIds,sceneTitle:'🧭 情境：'+topic,scene:sentences.map(x=>({jp:x.jp,kana:x.kana,zh:x.zh})),formTitle:topic,formNote:'本課整理句型接續、語意焦點與使用情境。相近句型可能在部分語境重疊，應依句子要表達的關係與後句語氣判斷。',forms:forms.map((f,i)=>({k:f[0],jp:f[1],kana:f[2],ro:'',zh:f[3],how:f[4],c:'c'+(i+1)})),sentences,wrongTitle:'易混淆觀念',wrong:[['把「'+forms[0][0]+'」與「'+forms[1][0]+'」視為任何情況下都能互換','依接續形式、語意焦點與上下文選擇句型',pitfallNote],['只根據中文翻譯判斷「'+forms[0][0]+'」，不確認日文接續','先確認詞性、接續與句子關係',pitfallNote],['把「'+forms[2][0]+'」的一種常見用法當成唯一用法','同時留意本課其他接續與語用差異',pitfallNote]],tblTitle:topic+'整理',classes:forms.map(f=>[f[0],f[1],f[5]]),classNote:pitfallNote,timeNote:'判斷時先確認接續，再閱讀前後句，留意說話者的立場、語氣、時間與因果關係。',extra:[],summary,quiz};
  lessonIds.push(id);
 });
+const integrated=D.lessons.n3_24;
+integrated.reading={
+ title:'短文：言葉を学ぶことと地域の交流',
+ jp:'私の町では、最近、外国から来た人が増えています。最初は、言葉や生活習慣の違いに困る人もいました。しかし、地域の人たちが日本語教室を開いたおかげで、少しずつ交流が増えてきました。日本語を勉強するにつれて、お互いの考え方も分かるようになります。大切なのは、相手の文化を理解しようとすることです。違いがあるからといって、分かり合えないわけではありません。',
+ kana:'わたしのまちでは、さいきん、がいこくからきたひとがふえています。さいしょは、ことばやせいかつしゅうかんのちがいにこまるひともいました。しかし、ちいきのひとたちがにほんごきょうしつをひらいたおかげで、すこしずつこうりゅうがふえてきました。にほんごをべんきょうするにつれて、おたがいのかんがえかたもわかるようになります。たいせつなのは、あいてのぶんかをりかいしようとすることです。ちがいがあるからといって、わかりあえないわけではありません。',
+ zh:'我的城鎮最近來自國外的人增加了。一開始，也有人因語言和生活習慣的差異而感到困擾。不過，多虧當地居民開設了日語教室，彼此的交流逐漸增加。隨著日語學習的進展，人們也逐漸能理解彼此的想法。重要的是，試著理解對方的文化。即使存在差異，也不代表彼此就無法理解。'
+};
+integrated.quiz[0]=mc('閱讀短文：一開始，有些人遇到什麼困難？',['語言與生活習慣的差異','找不到工作','交通費太高','沒有日語教科書'],0,'短文第二句指出，最初有人因語言與生活習慣的差異而感到困擾。');
+integrated.quiz[1]=mc('閱讀短文：是什麼讓當地交流逐漸增加？',['舉辦大型運動會','居民開設日語教室','所有人搬到同一棟大樓','取消原有生活習慣'],1,'短文指出，多虧當地居民開設日語教室，交流才逐漸增加。');
+integrated.quiz[2]=mc('閱讀短文：「勉強するにつれて」在此表示什麼？',['因為不想學習','只要學過一次','隨著學習進展而逐漸發生變化','學習結束以前不能交流'],2,'につれて表示伴隨某種變化，另一種變化也逐漸發生。');
+integrated.quiz[3]=mc('閱讀短文：作者最想表達哪個觀點？',['文化差異一定會造成衝突','只有使用同一種語言才能交流','應該避免和不同文化的人接觸','存在差異也不代表無法互相理解'],3,'最後兩句強調理解對方文化；存在差異不等於無法互相理解。');
 D.orderN3=[...Array.from({length:4},(_,i)=>'n3_'+String(i+1).padStart(2,'0')),...lessonIds];
 const section=D.curriculum.find(x=>x.name==='JLPT N3');
 if(section)section.units=[
