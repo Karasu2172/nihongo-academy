@@ -5,7 +5,7 @@ const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=()=>fmt(new Date()),addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)},diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const blank=()=>({v:1,xp:0,awards:{},days:{},done:{},results:{},srs:{},stats:{},errs:{},ach:{},hist:[],last:null,rate:0.85,best:{},rev:{},shadow:{}});
+const blank=()=>({v:1,xp:0,awards:{},days:{},done:{},results:{},srs:{},stats:{},errs:{},ach:{},hist:[],last:null,rate:0.85,best:{},rev:{},shadow:{},practice:{scenes:{},listening:{attempts:0,best:null,lastScore:null,lastAt:null}}});
 let TAB='home',S=blank(),V={type:'tab',tab:'home'},L=null,Q=null;
 const load=()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return Object.assign(blank(),r)}catch(e){}return blank()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('無法儲存（儲存空間被禁止或已滿）')}};
