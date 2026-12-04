@@ -13,6 +13,7 @@ const S=(jp,kana,zh,parts)=>({jp,kana,ro:'',zh,parts});
 const add=s=>{
  s.vocab.forEach(v=>{if(!D.vocab.some(x=>x.id===v[0]))D.vocab.push(V(...v))});
  D.lessons[s.id]={id:s.id,title:s.title,goals:s.goals,prereq:['建議完成 N4-20；本課不會重設既有進度。'],vocab:s.vocab.map(v=>v[0]),sceneTitle:s.sceneTitle,scene:s.scene.map(x=>({jp:x[0],kana:x[1],zh:x[2]})),formTitle:s.formTitle,formNote:s.formNote,forms:s.forms.map(x=>F(...x)),sentences:s.sentences.map(x=>S(...x)),wrong:s.wrong,tblTitle:s.tblTitle,classes:s.classes,classNote:s.classNote,timeNote:s.timeNote,extra:[],summary:s.summary,quiz:s.quiz};
+ D.lessons[s.id].quiz.forEach((q,i)=>{q.form=[i<5?'文法規則':i<10?'句意理解':'活用應用']});
 };
 const specs=[
 {
