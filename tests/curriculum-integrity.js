@@ -99,10 +99,10 @@ n3Ids.slice(4).forEach((id) => {
     assert.ok(!reviewedN3Vocab.has(vocabId), id + ' 的單字 ID 不可與其他 N3 課程重複：' + vocabId);
     reviewedN3Vocab.add(vocabId);
     const word = D.vocab.find((item) => item.id === vocabId);
-    assert.ok(word && !/[\\u3400-\\u9fff]/.test(word.kana), id + ' 單字假名欄不可混入漢字：' + vocabId);
+    assert.ok(word && !Array.from(word.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), id + ' 單字假名欄不可混入漢字：' + vocabId);
   });
   assert.equal(lesson.wrongTitle, '易混淆觀念', id + ' 的概念辨析不可誤標為錯誤句');
-  assert.ok(lesson.forms.every((form) => !/[\\u3400-\\u9fff]/.test(form.kana)), id + ' 文法例句的假名欄不可混入漢字');
+  assert.ok(lesson.forms.every((form) => !Array.from(form.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff)), id + ' 文法例句的假名欄不可混入漢字');
   assert.ok(lesson.sentences.every((sentence) => sentence.parts.every((part) => !['前半句', '核心表現', '後半句'].includes(part[0]))), id + ' 不可使用無內容的通用句子拆解標籤');
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
   assert.ok(lesson.quiz.every((question) => question.q && question.why), id + ' 有題幹或解析缺漏');
