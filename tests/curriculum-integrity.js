@@ -101,6 +101,35 @@ assert.deepEqual(Array.from(D.orderN2), n2Ids, 'N2 課程順序必須維持 N2-0
 n2Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N2 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN1), n1Ids, 'N1 課程順序必須維持 N1-01～N1-24');
 n1Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N1 課程 ' + id));
+n1Ids.forEach((id) => {
+  const lesson = D.lessons[id];
+  assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
+  assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
+  assert.equal(lesson.forms.length, 4, id + ' 應有四組核心句型');
+  assert.equal(lesson.scene.length, 4, id + ' 應有四句情境對話');
+  assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
+  assert.ok(lesson.wrong.length >= 3, id + ' 常見錯誤示範不足');
+  assert.ok(lesson.classes.length >= 3, id + ' 規則整理不足');
+  assert.ok(lesson.summary.length >= 3, id + ' 課程總結不足');
+  const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
+  lesson.scene.forEach((line, index) => assert.ok(noKanji(line.kana), id + ' 情境 ' + (index + 1) + ' 假名欄不可混入漢字'));
+  lesson.forms.forEach((form, index) => assert.ok(noKanji(form.kana), id + ' 文法例句 ' + (index + 1) + ' 假名欄不可混入漢字'));
+  lesson.sentences.forEach((sentence, index) => {
+    assert.ok(noKanji(sentence.kana), id + ' 句子 ' + (index + 1) + ' 假名欄不可混入漢字');
+    assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 例句拆解必須完整對應原句');
+  });
+  [0, 1].forEach((formIndex) => {
+    const question = lesson.quiz[8 + formIndex];
+    assert.equal(question.t, 'listen', id + ' 聽力題型索引錯誤');
+    assert.equal(question.say, lesson.forms[formIndex].kana, id + ' 聽力文字必須對應本課假名例句');
+    assert.equal(question.opts[question.a], lesson.forms[formIndex].zh, id + ' 聽力正解必須對應本課例句翻譯');
+  });
+  [10, 11].forEach((index) => {
+    const question = lesson.quiz[index];
+    assert.equal(question.t, 'input', id + ' 句型填空題型錯誤');
+    assert.ok(question.q.includes('＿＿') && question.ok.length, id + ' 句型填空題缺少空格或答案');
+  });
+});
 n2Ids.forEach((id) => {
   const lesson = D.lessons[id];
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
