@@ -232,12 +232,12 @@ for (const lesson of Object.values(D.lessons)) {
 }
 
 assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
-assert.equal(questionCounts.n5, 302, 'N5 測驗題數應為 302 題');
+assert.equal(questionCounts.n5, 304, 'N5 測驗題數應為 304 題');
 assert.equal(questionCounts.n4, 525, 'N4 測驗題數應為 525 題');
-assert.equal(questionCounts.total, 977, '總測驗題數應為 977 題');
+assert.equal(questionCounts.total, 979, '總測驗題數應為 979 題');
 
 console.log('Nihongo Academy curriculum integrity: PASS');
 console.log('Lessons: 72 (beginner 15, N5 22, N4 35)');
-console.log('Quiz items: 977 (beginner 150, N5 302, N4 525)');
+console.log('Quiz items: 979 (beginner 150, N5 304, N4 525)');
 console.log('Scenarios: 18 (dialogue lines and comprehension questions validated)');
 console.log('All course references, vocabulary links, question structures, answer keys, explanations, scenario data and category minimums: PASS');
