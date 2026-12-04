@@ -2296,3 +2296,411 @@ button:disabled {
     justify-content: flex-start;
   }
 }
+
+/* =========================================
+   ENDFIELD CLOUD UI — CHALLENGE FACILITY
+========================================= */
+
+.ef-challenge {
+  width: 100%;
+  animation: ef-enter .28s ease both;
+}
+
+.ef-challenge-header {
+  margin-bottom: 20px;
+  padding: 5px 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.ef-challenge-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+.ef-challenge-heading h1 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.ef-challenge-heading p {
+  margin: 0;
+  color: #A7A7A7;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ef-challenge-index {
+  color: #FFF100;
+  font-size: 27px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-challenge-index span {
+  color: #737373;
+  font-size: 11px;
+}
+
+.ef-challenge-line {
+  width: 42px;
+  height: 3px;
+  margin-top: 15px;
+  background: #FFF100;
+}
+
+.ef-challenge-intro {
+  margin-bottom: 12px;
+}
+
+.ef-challenge-intro h2 {
+  margin: 6px 0 4px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ef-challenge-intro p {
+  margin: 0;
+  color: #737373;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.ef-challenge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.ef-challenge-card {
+  position: relative;
+  overflow: hidden;
+  padding: 13px;
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.045),transparent 65%),
+    #212121;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 3px;
+}
+
+.ef-challenge-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 43px;
+  background: #FFF100;
+}
+
+.ef-challenge-card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.ef-challenge-no {
+  color: #FFF100;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ef-challenge-type {
+  flex: 1;
+  min-width: 0;
+  color: #A7A7A7;
+  font-size: 8px;
+  letter-spacing: .045em;
+}
+
+.ef-challenge-status {
+  flex-shrink: 0;
+  color: #FFF100;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+
+.ef-challenge-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+}
+
+.ef-challenge-card-body > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.ef-challenge-card-body h3 {
+  margin: 0 0 5px;
+  color: #EEEEEE;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ef-challenge-card-body p {
+  margin: 0;
+  color: #737373;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.ef-challenge-best {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.ef-challenge-best span {
+  color: #737373;
+  font-size: 7px;
+  letter-spacing: .04em;
+}
+
+.ef-challenge-best strong {
+  color: #FFF100;
+  font-size: 18px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-challenge-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.ef-challenge-card-bottom > span {
+  color: #737373;
+  font-size: 8px;
+  letter-spacing: .04em;
+}
+
+.ef-challenge-card-bottom .btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 31px;
+  padding: 6px 10px;
+  color: #141414;
+  background: #F2E200;
+  border: 0;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.ef-challenge-card-bottom .btn b {
+  font-size: 14px;
+}
+
+.ef-challenge-card-bottom .btn:active {
+  background: #918800;
+}
+
+.ef-challenge-scene {
+  margin-bottom: 18px;
+  padding: 15px;
+  background: #D9D9D9;
+  color: #292929;
+  border-radius: 3px;
+}
+
+.ef-challenge-scene .ef-kicker {
+  color: #5E5E5E;
+}
+
+.ef-challenge-scene-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.ef-challenge-scene-heading h2 {
+  margin: 0 0 4px;
+  color: #292929;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.ef-challenge-scene-heading p {
+  margin: 0;
+  color: #5E5E5E;
+  font-size: 9px;
+}
+
+.ef-challenge-scene-mark {
+  color: rgba(41,41,41,.2);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.ef-challenge-scene-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  background: #212121;
+  color: #fff;
+}
+
+.ef-challenge-scene-panel > span {
+  color: #A7A7A7;
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
+.ef-challenge-scene-panel > strong {
+  color: #FFF100;
+  font-size: 16px;
+}
+
+.ef-challenge-scene-panel .btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 37px;
+  padding: 8px 11px;
+  color: #141414;
+  background: #F2E200;
+  border: 0;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.ef-challenge-scene-panel .btn b {
+  font-size: 16px;
+}
+
+.ef-challenge-note {
+  margin: 9px 0 0;
+  color: #5E5E5E;
+  font-size: 8px;
+}
+
+.ef-challenge-boss {
+  overflow: hidden;
+  padding: 14px;
+  background: #141414;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 3px;
+}
+
+.ef-challenge-boss-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ef-challenge-boss-top > span {
+  padding: 4px 6px;
+  color: #141414;
+  background: #FFF100;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+.ef-challenge-boss-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 13px 0;
+}
+
+.ef-challenge-boss-title h2 {
+  margin: 0 0 4px;
+  color: #EEEEEE;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ef-challenge-boss-title p {
+  margin: 0;
+  color: #737373;
+  font-size: 9px;
+}
+
+.ef-challenge-boss-title > strong {
+  color: #FFF100;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.ef-challenge-boss-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+}
+
+.ef-challenge-boss-list span {
+  padding: 8px;
+  color: #A7A7A7;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.1);
+  font-size: 9px;
+}
+
+.ef-challenge-boss-foot {
+  margin-top: 12px;
+  padding-top: 9px;
+  color: #737373;
+  border-top: 1px solid rgba(255,255,255,.1);
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 360px) {
+  .ef-challenge-card {
+    padding: 11px;
+  }
+
+  .ef-challenge-type {
+    font-size: 7px;
+  }
+
+  .ef-challenge-card-body {
+    gap: 6px;
+  }
+
+  .ef-challenge-card-body h3 {
+    font-size: 14px;
+  }
+
+  .ef-challenge-best strong {
+    font-size: 16px;
+  }
+
+  .ef-challenge-card-bottom > span {
+    font-size: 7px;
+  }
+
+  .ef-challenge-card-bottom .btn {
+    gap: 7px;
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+}
