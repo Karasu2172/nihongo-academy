@@ -89,6 +89,8 @@ assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-0
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-24');
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
+assert.equal(D.lessons.n3_03.sentences[1].parts[0][0], '彼は', 'N3-03 第二句拆解不可遺漏主語「彼は」');
+
 n3Ids.forEach((id) => {
   const lesson = D.lessons[id];
   const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
