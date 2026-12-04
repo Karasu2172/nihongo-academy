@@ -1555,3 +1555,384 @@ button:disabled {
     font-size: 25px;
   }
 }
+
+/* =========================================
+   ENDFIELD CLOUD UI — COURSE DATABASE
+========================================= */
+
+.ef-course {
+  width: 100%;
+  animation: ef-enter .28s ease both;
+}
+
+.ef-page-header {
+  position: relative;
+  margin-bottom: 19px;
+  padding: 5px 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.ef-page-header::after {
+  content: "N / A";
+  position: absolute;
+  right: 0;
+  bottom: 13px;
+  color: rgba(255,255,255,.045);
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -.08em;
+  pointer-events: none;
+}
+
+.ef-page-header h1 {
+  margin: 7px 0 5px;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.ef-page-header p {
+  margin: 0;
+  color: #A7A7A7;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ef-course-overview {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+  padding: 16px;
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.07),transparent 65%),
+    #212121;
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+}
+
+.ef-course-overview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 58px;
+  background: #FFF100;
+}
+
+.ef-course-overview-title {
+  margin-top: 7px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ef-course-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin: 20px 0 15px;
+}
+
+.ef-course-overview-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ef-course-overview-stats b {
+  color: #FFF100;
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-course-overview-stats b small {
+  color: #A7A7A7;
+  font-size: 11px;
+}
+
+.ef-course-overview-stats span {
+  color: #A7A7A7;
+  font-size: 9px;
+}
+
+.ef-course-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0 0 11px;
+}
+
+.ef-course-section-heading h3 {
+  margin: 3px 0 0;
+  color: #fff;
+  font-size: 16px;
+}
+
+.ef-course-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ef-course-group {
+  overflow: hidden;
+  background: #212121;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 3px;
+}
+
+.ef-course-group[open] {
+  border-color: rgba(255,241,0,.38);
+}
+
+.ef-course-group summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 69px;
+  padding: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ef-course-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.ef-course-group summary::after {
+  content: "+";
+  margin-left: 3px;
+  color: #737373;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.ef-course-group[open] summary::after {
+  content: "−";
+  color: #FFF100;
+}
+
+.ef-course-group-no {
+  display: flex;
+  flex: 0 0 35px;
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  color: #000;
+  background: #FFF100;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ef-course-group-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.ef-course-group-info b {
+  color: #EEEEEE;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ef-course-group-info small {
+  color: #737373;
+  font-size: 9px;
+}
+
+.ef-course-group-percent {
+  color: #FFF100;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-course-group-content {
+  padding: 0 12px 13px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.ef-course-unit {
+  margin-top: 13px;
+}
+
+.ef-course-unit-title {
+  margin-bottom: 7px;
+  padding-left: 8px;
+  color: #BFBFBF;
+  border-left: 2px solid #FFF100;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.ef-course-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ef-course-item:last-child {
+  border-bottom: 0;
+}
+
+.ef-course-item-mark {
+  display: flex;
+  flex: 0 0 21px;
+  align-items: center;
+  justify-content: center;
+  color: #FFF100;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ef-course-item-name {
+  flex: 1;
+  min-width: 0;
+  color: #EEEEEE;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ef-course-item .btn {
+  flex-shrink: 0;
+  min-height: 29px;
+  padding: 5px 9px;
+  color: #141414;
+  background: #F2E200;
+  border: 0;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ef-course-item .btn:active {
+  background: #918800;
+}
+
+.ef-course-item.is-done .ef-course-item-mark {
+  color: #FFF100;
+}
+
+.ef-course-item.is-locked .ef-course-item-name {
+  color: #737373;
+}
+
+.ef-course-item.is-locked .ef-course-item-mark {
+  color: #737373;
+}
+
+.ef-course-item-status {
+  flex-shrink: 0;
+  color: #737373;
+  font-size: 9px;
+}
+
+.ef-course-item.is-planned .ef-course-item-name {
+  color: #737373;
+}
+
+.ef-course-item.is-planned .ef-course-item-mark {
+  color: #555;
+}
+
+.ef-course-empty {
+  padding: 13px 5px;
+  color: #737373;
+  font-size: 10px;
+  text-align: center;
+  background: rgba(0,0,0,.16);
+}
+
+.ef-course-tools {
+  position: relative;
+  margin-top: 23px;
+  padding: 16px;
+  background: #D9D9D9;
+  color: #292929;
+  border-radius: 3px;
+}
+
+.ef-course-tools::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  border-top: 2px solid #292929;
+  border-right: 2px solid #292929;
+  opacity: .45;
+}
+
+.ef-course-tools .ef-kicker {
+  color: #5E5E5E;
+}
+
+.ef-course-tools h3 {
+  margin: 7px 0 5px;
+  color: #292929;
+  font-size: 16px;
+}
+
+.ef-course-tools p {
+  margin: 0 0 13px;
+  color: #5E5E5E;
+  font-size: 10px;
+}
+
+.ef-course-tools .btn {
+  width: 100%;
+  min-height: 39px;
+  color: #292929;
+  background: #F2E200;
+  border: 0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 360px) {
+  .ef-course-overview {
+    padding: 13px;
+  }
+
+  .ef-course-overview-stats {
+    gap: 5px;
+  }
+
+  .ef-course-overview-stats b {
+    font-size: 18px;
+  }
+
+  .ef-course-group summary {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .ef-course-item {
+    gap: 6px;
+  }
+
+  .ef-course-item-name {
+    font-size: 10px;
+  }
+
+  .ef-course-item .btn {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+}
