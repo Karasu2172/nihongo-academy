@@ -116,13 +116,17 @@ function home(){
       </div>`;
   }else{
     const next=D.order.find(id=>!S.done[id]);
-    if(next&&D.lessons[next]){
+    const beginnerNext=D.curriculum.flatMap(s=>s.units.flatMap(u=>u.lessons))
+      .find(item=>item&&item.id&&item.id.startsWith('b')&&!S.done[item.id]);
+    const nextId=next||(beginnerNext&&beginnerNext.id);
+    if(nextId&&D.lessons[nextId]){
+      const isN5=nextId.startsWith('g');
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
-          <div class="ef-mission-title">${esc(D.lessons[next].title)}</div>
-          <div class="ef-mission-meta">N5 課程 · 建議學習 30 分鐘</div>
-          <button class="btn full" data-act="start" data-id="${next}">
+          <div class="ef-mission-title">${esc(D.lessons[nextId].title)}</div>
+          <div class="ef-mission-meta">${isN5?'N5 課程':'入門課程'} · 建議學習 30 分鐘</div>
+          <button class="btn full" data-act="start" data-id="${nextId}">
             開始課程 <span>→</span>
           </button>
         </div>`;
@@ -130,7 +134,7 @@ function home(){
       rec=`
         <div class="ef-mission-panel">
           <div class="ef-kicker">DAILY OPERATION / 今日任務</div>
-          <div class="ef-mission-title">今日課程已完成</div>
+          <div class="ef-mission-title">目前所有課程已完成</div>
           <div class="ef-mission-meta">繼續複習，鞏固已學內容。</div>
           <button class="btn full" data-act="tab" data-t="review">
             前往複習 <span>→</span>
