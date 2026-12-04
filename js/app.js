@@ -790,7 +790,7 @@ function grammar(){
   }
   return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div><strong>05<span> LEVELS</span></strong></div><div class="gg-line"></div></header>'+
     '<section class="gg-overview"><div><span>ACTIVE NODES</span><b>'+all.length+'</b></div><div><span>LEVELS PLANNED</span><b>5 / 5</b></div><div><span>COURSE LINKS</span><b>'+all.length+'</b></div></section>'+
-    '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3 已開放完整 24 堂課程；N2～N1 保留規劃狀態，待教材完成審核後再開放。</p></section>'+
+    '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3 已開放完整 24 堂課程；N2 已開放完整 24 堂課程；N1 正在建置中，完成教材與品質審核後再開放。</p></section>'+
     '<section class="gg-search"><label for="gg-search-input">搜尋文法、句型或學習目標</label><input id="gg-search-input" type="search" value="'+esc(GRAMMAR_QUERY)+'" placeholder="例如：可能形、條件、推測"></section>'+body+
     '</div>';
 }
