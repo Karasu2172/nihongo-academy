@@ -42,7 +42,7 @@ assert.ok(G && Array.isArray(G.levels) && Array.isArray(G.nodes), '文法知識�
 assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程');
 assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
 assert.equal(G.counts.n3, 24, '知識圖譜必須完整連結 24 個 N3 課程');
-assert.equal(G.nodes.length, 64, '目前知識圖譜應有 64 個已建立節點');
+assert.equal(G.nodes.length, 84, '目前知識圖譜應有 84 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
 assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n2', 'n1'].includes(level.id)), 'N2～N1 應標示為規劃中，不得冒充已完成教材');
