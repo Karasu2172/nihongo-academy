@@ -76,7 +76,9 @@ async function main() {
     rate: 0.85, best: {}, rev: {}, shadow: {}
   };
   await context.addInitScript((value) => {
-    localStorage.setItem('nihongo-academy-v1', JSON.stringify(value));
+    if (!localStorage.getItem('nihongo-academy-v1')) {
+      localStorage.setItem('nihongo-academy-v1', JSON.stringify(value));
+    }
   }, seed);
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await page.locator('#app').waitFor();
