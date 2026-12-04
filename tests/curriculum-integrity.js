@@ -90,6 +90,24 @@ n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-24');
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
 
+const reviewedN3Vocab = new Set();
+n3Ids.slice(4).forEach((id) => {
+  const lesson = D.lessons[id];
+  assert.equal(lesson.vocab.length, 5, id + ' 應配置五個本課專屬單字');
+  lesson.vocab.forEach((vocabId) => {
+    assert.ok(vocabId.startsWith('v_' + id + '_'), id + ' 不可引用其他課程的通用單字：' + vocabId);
+    assert.ok(!reviewedN3Vocab.has(vocabId), id + ' 的單字 ID 不可與其他 N3 課程重複：' + vocabId);
+    reviewedN3Vocab.add(vocabId);
+  });
+  assert.equal(lesson.wrongTitle, '易混淆觀念', id + ' 的概念辨析不可誤標為錯誤句');
+  assert.ok(lesson.sentences.every((sentence) => sentence.parts.every((part) => !['前半句', '核心表現', '後半句'].includes(part[0]))), id + ' 不可使用無內容的通用句子拆解標籤');
+  assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
+  assert.ok(lesson.quiz.every((question) => question.q && question.why), id + ' 有題幹或解析缺漏');
+  const summaryQuestion = lesson.quiz.find((question) => question.q === '下列哪個說明最符合本課重點？');
+  assert.ok(summaryQuestion && summaryQuestion.opts[0] === lesson.summary[0], id + ' 缺少課程總結題正解');
+  assert.ok(!lesson.summary.slice(1).some((item) => summaryQuestion.opts.includes(item)), id + ' 總結題不可把其他正確總結當成干擾選項');
+});
+
 const moraQuestion = D.lessons.b09.quiz.find((q) => q.q === '「きって」共有幾拍？');
 assert.ok(moraQuestion, '入門 B03 缺少促音拍數題');
 assert.equal(moraQuestion.opts[moraQuestion.a], '三拍', 'きって必須計為三拍（き・っ・て）');
