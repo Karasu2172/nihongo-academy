@@ -101,7 +101,7 @@ async function main() {
   assert.ok((await page.locator('#app').innerText()).includes('LISTENING RESULT'), '聽力挑戰應顯示成績摘要');
   await page.locator('button[data-act="resdone"]').click();
   await page.locator('button[data-act="scene"]').click();
-  assert.equal(await page.locator('button[data-act="sceneOpen"]').count(), 15, '情境資料庫應提供 15 種可選場景');
+  assert.equal(await page.locator('button[data-act="sceneOpen"]').count(), 15, '情境資料庫應提供 18 種可選場景');
   await page.locator('button[data-act="sceneOpen"][data-id="self-intro"]').click();
   assert.equal(await page.locator('.bub').count(), 4, '自我介紹情境應顯示四句對話');
   assert.equal(await page.locator('button[data-act="sceneSpeakAll"]').count(), 1, '情境應提供整段語音播放');
@@ -205,7 +205,7 @@ async function main() {
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v23 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v24 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
