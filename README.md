@@ -25,6 +25,9 @@
 - `js/n5b.js`：G04～G05。
 - `js/n5c.js`：G06～G07。
 - `js/n5d.js`：G08～G22 與 N5 課程順序。
+- `js/n4.js`：N4-01～N4-05，建立 N4 課程目錄與前五堂課。
+- `js/n4b.js`：N4-06～N4-08，經驗句、活動列舉與同時動作。
+- `js/n4c.js`：N4-09～N4-10，嘗試與事先準備。
 - `js/basics.js`：入門 b01～b15。
 - `js/app.js`：課程、測驗、XP、複習、學習紀錄及介面邏輯。
 - `service-worker.js`：PWA 快取與離線支援。
