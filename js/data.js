@@ -15,7 +15,23 @@ const vocab=[
 {id:'v_ashita',jp:'明日',kana:'あした',ro:'ashita',zh:'明天',cat:'時間',ex:'明日、寿司を食べます。',exzh:'明天吃壽司。'},
 {id:'v_mainichi',jp:'毎日',kana:'まいにち',ro:'mainichi',zh:'每天',cat:'時間',ex:'毎日、水を飲みます。',exzh:'每天喝水。'},
 {id:'v_kesa',jp:'今朝',kana:'けさ',ro:'kesa',zh:'今天早上',cat:'時間',ex:'今朝、パンを食べました。',exzh:'今天早上吃了麵包。'},
-{id:'v_kinounoyoru',jp:'昨日の夜',kana:'きのうのよる',ro:'kinō no yoru',zh:'昨天晚上',cat:'時間',ex:'昨日の夜、寿司を食べました。',exzh:'昨天晚上吃了壽司。'}];
+{id:'v_kinounoyoru',jp:'昨日の夜',kana:'きのうのよる',ro:'kinō no yoru',zh:'昨天晚上',cat:'時間',ex:'昨日の夜、寿司を食べました。',exzh:'昨天晚上吃了壽司。'},
+{id:'v_watashi',jp:'私',kana:'わたし',ro:'watashi',zh:'我',cat:'名詞',ex:'私は学生です。',exzh:'我是學生。'},
+{id:'v_gakusei',jp:'学生',kana:'がくせい',ro:'gakusei',zh:'學生',cat:'名詞',ex:'友達は学生です。',exzh:'朋友是學生。'},
+{id:'v_sensei',jp:'先生',kana:'せんせい',ro:'sensei',zh:'老師',cat:'名詞',ex:'田中さんは先生です。',exzh:'田中是老師。'},
+{id:'v_tomodachi',jp:'友達',kana:'ともだち',ro:'tomodachi',zh:'朋友',cat:'名詞',ex:'友達は日本人です。',exzh:'朋友是日本人。'},
+{id:'v_hon',jp:'本',kana:'ほん',ro:'hon',zh:'書',cat:'名詞',ex:'私の本です。',exzh:'是我的書。'},
+{id:'v_taiwanjin',jp:'台湾人',kana:'たいわんじん',ro:'taiwanjin',zh:'台灣人',cat:'名詞',ex:'私は台湾人です。',exzh:'我是台灣人。'},
+{id:'v_nihonjin',jp:'日本人',kana:'にほんじん',ro:'nihonjin',zh:'日本人',cat:'名詞',ex:'田中さんは日本人です。',exzh:'田中是日本人。'},
+{id:'v_kaishain',jp:'会社員',kana:'かいしゃいん',ro:'kaishain',zh:'上班族',cat:'名詞',ex:'友達は会社員です。',exzh:'朋友是上班族。'},
+{id:'v_gakkou',jp:'学校',kana:'がっこう',ro:'gakkō',zh:'學校',cat:'場所',ex:'学校へ行きます。',exzh:'去學校。'},
+{id:'v_eki',jp:'駅',kana:'えき',ro:'eki',zh:'車站',cat:'場所',ex:'駅へ行きます。',exzh:'去車站。'},
+{id:'v_ie',jp:'家',kana:'いえ',ro:'ie',zh:'家',cat:'場所',ex:'家へ帰ります。',exzh:'回家。'},
+{id:'v_toshokan',jp:'図書館',kana:'としょかん',ro:'toshokan',zh:'圖書館',cat:'場所',ex:'図書館で勉強します。',exzh:'在圖書館讀書。'},
+{id:'v_densha',jp:'電車',kana:'でんしゃ',ro:'densha',zh:'電車',cat:'交通',ex:'電車で行きます。',exzh:'搭電車去。'},
+{id:'v_iku',jp:'行く',kana:'いく',ro:'iku',zh:'去',cat:'動詞・一類',ex:'学校へ行きます。',exzh:'去學校。'},
+{id:'v_kaeru',jp:'帰る',kana:'かえる',ro:'kaeru',zh:'回去、回家',cat:'動詞・一類',ex:'家へ帰ります。',exzh:'回家。'},
+{id:'v_benkyou',jp:'勉強する',kana:'べんきょうする',ro:'benkyō suru',zh:'讀書、學習',cat:'動詞・三類',ex:'図書館で勉強します。',exzh:'在圖書館讀書。'}];
 const T=['食べます','食べません','食べました','食べませんでした'];
 const mk4=['吃','不吃','吃了','沒吃'];
 const ansIn=[];['明日','あした'].forEach(a=>['寿司','すし'].forEach(b=>['食べます','たべます'].forEach(c=>ansIn.push(a+b+'を'+c))));
@@ -62,7 +78,73 @@ quiz:[
 {t:'listen',q:'聽音，選出意思',say:'たべません',opts:mk4,a:1,form:['ません'],why:'聽到 〜ません 是現在否定「不吃」。',skill:'listen'},
 {t:'mc',q:'パン＿食べます。 空格要填？',opts:['を','に','で','の'],a:0,why:'を標示動作的對象（吃的東西）。',skill:'grammar',tag:'particle'},
 {t:'mc',q:'（明天不吃肉）明日、肉を＿＿。',opts:T,a:1,form:['ません'],why:'ません 可表示現在或未來的否定；「明天」不是過去，所以不用 ませんでした。',skill:'grammar'}]};
-const P=(a,b)=>a.map(t=>typeof t==='string'?t:t);
+
+Object.assign(g01,{vocab:['v_taberu','v_nomu','v_pan','v_sushi','v_niku','v_asagohan','v_kyou','v_kinou','v_ashita','v_mainichi','v_kesa','v_kinounoyoru'],sceneTitle:'🍣 情境：朋友聊昨天吃了什麼',formTitle:'四種變化一張圖',formNote:'橫向：肯定 ↔ 否定　縱向：現在 ↔ 過去',tblTitle:'動詞三類怎麼變成 ます'});
+const sen=(jp,kana,ro,zh,parts)=>({jp,kana,ro,zh,parts});
+const g02={id:'g02',title:'N5 基礎文法 02：は・も・の 與名詞句（です／ではありません）',
+goals:['用「AはBです」做自我介紹','分辨 は（主題）、も（也）、の（的）','說出 です／ではありません／でした／ではありませんでした'],prereq:['完成 N5 文法 01'],
+vocab:['v_watashi','v_gakusei','v_sensei','v_tomodachi','v_hon','v_taiwanjin','v_nihonjin','v_kaishain'],
+sceneTitle:'👋 情境：第一次見面自我介紹',
+scene:[{jp:'はじめまして。私は王です。',kana:'はじめまして。わたしはおうです。',zh:'初次見面。我是王。'},
+{jp:'田中です。私も学生です。',kana:'たなかです。わたしもがくせいです。',zh:'我是田中。我也是學生。'},
+{jp:'田中さんは日本人ですか。',kana:'たなかさんはにほんじんですか。',zh:'田中是日本人嗎？'},
+{jp:'はい、日本人です。',kana:'はい、にほんじんです。',zh:'是的，我是日本人。'}],
+formTitle:'「です」的四種形',formNote:'橫向：肯定 ↔ 否定　縱向：現在 ↔ 過去',
+forms:[{k:'現在肯定',jp:'学生です',kana:'がくせいです',ro:'gakusei desu',zh:'是學生',how:'です＝是（禮貌）',c:'c1'},
+{k:'現在否定',jp:'学生ではありません',kana:'がくせいではありません',ro:'gakusei dewa arimasen',zh:'不是學生',how:'ではありません＝不是',c:'c2'},
+{k:'過去肯定',jp:'学生でした',kana:'がくせいでした',ro:'gakusei deshita',zh:'以前是學生',how:'でした＝（以前）是',c:'c3'},
+{k:'過去否定',jp:'学生ではありませんでした',kana:'がくせいではありませんでした',ro:'gakusei dewa arimasen deshita',zh:'以前不是學生',how:'ではありませんでした',c:'c4'}],
+sentences:[sen('私は学生です。','わたしはがくせいです。','Watashi wa gakusei desu.','我是學生。',[['私は','主題（は）','r-top'],['学生です','名詞＋です','r-verb']]),
+sen('私は先生ではありません。','わたしはせんせいではありません。','Watashi wa sensei dewa arimasen.','我不是老師。',[['私は','主題（は）','r-top'],['先生ではありません','否定','r-verb']]),
+sen('友達も学生です。','ともだちもがくせいです。','Tomodachi mo gakusei desu.','朋友也是學生。',[['友達も','主題（も＝也）','r-top'],['学生です','名詞＋です','r-verb']]),
+sen('私の友達は日本人です。','わたしのともだちはにほんじんです。','Watashi no tomodachi wa nihonjin desu.','我的朋友是日本人。',[['私の','的（の）','r-obj'],['友達は','主題（は）','r-top'],['日本人です','名詞＋です','r-verb']])],
+wrong:[['私は学生ありません','私は学生ではありません','否定要說 ではありません（口語可說 じゃありません）'],['私も学生もです','私も学生です','も 接在名詞後面，不放在 です 前'],['友達私の本','友達の本','A の B ＝A 的 B，順序是「擁有者の物」']],
+tblTitle:'助詞與句型速查',classes:[['は','主題：「關於…」','私は学生です。'],['も','也（取代 は）','私も学生です。'],['の','的（A の B）','私の本／友達の本'],['でした／ではありませんでした','過去的 是／不是','学生でした。（以前是學生）']],
+classNote:'は 當助詞時讀作 wa，不是 ha。ではありません 口語常說 じゃありません，意思相同。',timeNote:'です 本身沒有「現在／過去」以外的變化：現在用 です，過去用 でした。',
+summary:['AはBです：A 是 B','も＝也；の＝的；は 讀 wa','否定 ではありません，過去 でした，過去否定 ではありませんでした'],
+quiz:[{t:'mc',q:'「私は先生ではありません。」的意思？',opts:['我是老師','我不是老師','我以前是老師','我以前不是老師'],a:1,form:['名詞句'],why:'ではありません＝不是（現在否定）。',skill:'grammar'},
+{t:'mc',q:'「友達は学生でした。」的意思？',opts:['朋友是學生','朋友不是學生','朋友以前是學生','朋友以前不是學生'],a:2,form:['名詞句'],why:'でした＝過去肯定：以前是。',skill:'grammar'},
+{t:'tf',q:'助詞「は」在「私は学生です」裡讀作「ha」。',a:false,form:['は'],why:'作為助詞時，は 讀作 wa。',skill:'grammar',tag:'particle'},
+{t:'mc',q:'（我是學生）私＿学生です。',opts:['は','を','の','に'],a:0,form:['は'],why:'は 標示主題「我」。',skill:'grammar',tag:'particle'},
+{t:'mc',q:'（我也是學生）私＿学生です。',opts:['は','も','の','を'],a:1,form:['も'],why:'「也」用 も，取代 は。',skill:'grammar',tag:'particle'},
+{t:'input',q:'填入助詞：私＿友達は日本人です。（我的朋友是日本人）',ok:['の'],form:['の'],why:'A の B ＝A 的 B：私の友達。',skill:'output',tag:'particle'},
+{t:'order',q:'排出句子：我是台灣人。',tiles:['私は','台湾人','です'],a:['私は','台湾人','です'],form:['名詞句'],why:'順序：主題は＋名詞＋です。',skill:'output',tag:'order'},
+{t:'listen',q:'聽音，選出意思',say:'わたしはせんせいではありません',opts:['我是老師','我不是老師','我以前是老師','我以前不是老師'],a:1,form:['名詞句'],why:'聽到 〜ではありません＝不是。',skill:'listen'},
+{t:'match',q:'配對「A の B」的意思',pairs:[['私の本','我的書'],['友達の本','朋友的書'],['先生の本','老師的書'],['日本人の友達','日本人的朋友']],form:['の'],why:'擁有者／屬性放在 の 前面。',skill:'vocab',tag:'particle'},
+{t:'input',q:'把「学生です」改成否定（禮貌）',ok:['学生ではありません','学生じゃありません','がくせいではありません','がくせいじゃありません'],form:['名詞句'],why:'です→ではありません（或 じゃありません）。',skill:'output'},
+{t:'multi',q:'選出所有正確的句子（可多選）',opts:['私は学生です。','私は学生ではありません。','私も学生もです。','私学生はです。'],a:[0,1],form:['名詞句'],why:'後兩句語序或助詞位置錯誤。',skill:'grammar'},
+{t:'mc',q:'「王さんも日本人です。」表示？',opts:['王是日本人','王也是日本人','王不是日本人','王以前是日本人'],a:1,form:['も'],why:'も＝也。',skill:'grammar',tag:'particle'}]};
+const ansT=[];['電車で','でんしゃで'].forEach(a=>['図書館','としょかん'].forEach(b=>['へ','に'].forEach(c=>['行きます','いきます'].forEach(e=>ansT.push(a+b+c+e)))));
+const g03={id:'g03',title:'N5 基礎文法 03：に・へ・で（時間、方向、場所）',
+goals:['用 に 說時間點','用 へ／に 說去哪裡','用 で 說在哪裡做事、搭什麼去'],prereq:['完成 N5 文法 02'],
+vocab:['v_gakkou','v_eki','v_ie','v_toshokan','v_densha','v_iku','v_kaeru','v_benkyou'],
+sceneTitle:'🚃 情境：約明天去哪裡',
+scene:[{jp:'明日、どこへ行きますか。',kana:'あした、どこへいきますか。',zh:'明天要去哪裡？'},{jp:'図書館へ行きます。',kana:'としょかんへいきます。',zh:'去圖書館。'},
+{jp:'何時に行きますか。',kana:'なんじにいきますか。',zh:'幾點去？'},{jp:'9時に行きます。電車で行きます。',kana:'くじにいきます。でんしゃでいきます。',zh:'九點去。搭電車去。'}],
+formTitle:'三個助詞四種用法',formNote:'に＝點（時間）　へ＝方向　で＝場所／手段',
+forms:[{k:'時間點',jp:'7時に',kana:'しちじに',ro:'shichiji ni',zh:'在七點',how:'に＝時間點',c:'c1'},{k:'方向',jp:'学校へ',kana:'がっこうへ',ro:'gakkō e',zh:'往學校',how:'へ＝方向（讀 e）',c:'c2'},
+{k:'動作場所',jp:'図書館で',kana:'としょかんで',ro:'toshokan de',zh:'在圖書館（做事）',how:'で＝動作的場所',c:'c3'},{k:'手段',jp:'電車で',kana:'でんしゃで',ro:'densha de',zh:'搭電車',how:'で＝手段・工具',c:'c4'}],
+sentences:[sen('7時に学校へ行きます。','しちじにがっこうへいきます。','Shichiji ni gakkō e ikimasu.','七點去學校。',[['7時に','時間點（に）','r-time'],['学校へ','方向（へ）','r-obj'],['行きます','動詞','r-verb']]),
+sen('電車で駅へ行きます。','でんしゃでえきへいきます。','Densha de eki e ikimasu.','搭電車去車站。',[['電車で','手段（で）','r-top'],['駅へ','方向（へ）','r-obj'],['行きます','動詞','r-verb']]),
+sen('図書館で勉強します。','としょかんでべんきょうします。','Toshokan de benkyō shimasu.','在圖書館讀書。',[['図書館で','動作場所（で）','r-top'],['勉強します','動詞','r-verb']]),
+sen('昨日、8時に家へ帰りました。','きのう、はちじにいえへかえりました。','Kinō, hachiji ni ie e kaerimashita.','昨天八點回家。',[['昨日、','時間','r-time'],['8時に','時間點（に）','r-time'],['家へ','方向（へ）','r-obj'],['帰りました','動詞・過去','r-verb']])],
+wrong:[['図書館に勉強します','図書館で勉強します','做動作的場所用 で；に 是到達點／時間點'],['学校で行きます','学校へ行きます','移動的目的地用 へ（或 に）'],['7時で行きます','7時に行きます','明確的鐘點用 に'],['電車に行きます','電車で行きます','交通工具用 で']],
+tblTitle:'三個助詞怎麼分',classes:[['に','時間點・到達點','9時に行きます／家に帰ります'],['へ','方向（讀作 e）','学校へ行きます'],['で','動作場所／手段','図書館で勉強します／電車で行きます']],
+classNote:'目的地用 へ 或 に 通常都可以；但「在哪裡做事」一定是 で。',timeNote:'昨日、今日、明日 這類詞不加 に；「7時」這類明確鐘點要加 に。',
+summary:['に：時間點（7時に）','へ：方向（学校へ）','で：場所（図書館で）與手段（電車で）'],
+quiz:[{t:'mc',q:'（七點去學校）7時＿学校へ行きます。',opts:['に','へ','で','を'],a:0,form:['に'],why:'鐘點用 に。',skill:'grammar',tag:'particle'},
+{t:'mc',q:'（去學校）学校＿行きます。',opts:['へ','で','を','の'],a:0,form:['へ'],why:'方向用 へ。',skill:'grammar',tag:'particle'},
+{t:'mc',q:'（在圖書館讀書）図書館＿勉強します。',opts:['に','で','へ','を'],a:1,form:['で'],why:'動作發生的場所用 で。',skill:'grammar',tag:'particle'},
+{t:'mc',q:'（搭電車去車站）電車＿駅へ行きます。',opts:['で','に','を','は'],a:0,form:['で'],why:'交通工具用 で。',skill:'grammar',tag:'particle'},
+{t:'tf',q:'助詞「へ」讀作「he」。',a:false,form:['へ'],why:'作為助詞時，へ 讀作 e。',skill:'grammar',tag:'particle'},
+{t:'input',q:'填入助詞：昨日、8時＿家へ帰りました。',ok:['に'],form:['に'],why:'鐘點用 に。',skill:'output',tag:'particle'},
+{t:'order',q:'排出句子：我搭電車去學校。',tiles:['電車で','学校へ','行きます'],a:['電車で','学校へ','行きます'],form:['で','へ'],why:'手段で＋方向へ＋動詞。',skill:'output',tag:'order'},
+{t:'listen',q:'聽音，選出意思',say:'しちじにがっこうへいきます',opts:['七點去學校','七點在學校','搭車去學校','在學校讀書'],a:0,form:['に'],why:'しちじに＝七點；がっこうへいきます＝去學校。',skill:'listen'},
+{t:'match',q:'配對助詞用法',pairs:[['7時＿','時間點'],['学校＿行く','方向'],['図書館＿勉強する','動作場所'],['電車＿行く','手段']],form:['に','へ','で'],why:'に=時間點、へ=方向、で=場所與手段。',skill:'grammar',tag:'particle'},
+{t:'multi',q:'選出「で」用法正確的句子（可多選）',opts:['図書館で勉強します。','電車で行きます。','学校で行きます。','7時で行きます。'],a:[0,1],form:['で'],why:'目的地用 へ、鐘點用 に，不用 で。',skill:'grammar',tag:'particle'},
+{t:'input',q:'翻成日文：我搭電車去圖書館。',ok:ansT,form:['で','へ'],why:'電車で図書館へ行きます。',skill:'output'},
+{t:'mc',q:'「9時に行きます」的「に」表示？',opts:['時間點','場所','手段','對象'],a:0,form:['に'],why:'9時 是鐘點，に 表示時間點。',skill:'grammar'}]};
+
 const lv=n=>({name:n,units:['文法課程','詞彙課程','漢字課程','閱讀課程','聽力課程','綜合測驗','模擬考試（自製練習，非官方試題）','錯題整理'].map(u=>({name:u,lessons:[]}))});
 const U=(name,l)=>({name,lessons:l});
 const curriculum=[
@@ -71,7 +153,7 @@ const curriculum=[
 {name:'JLPT N4',units:[U('文法課程',['辭書形','可能形','意向形','授受表現','比較','原因理由','條件句']),...lv('N4').units.slice(1)]},
 {name:'JLPT N3',units:lv('N3').units},{name:'JLPT N2',units:lv('N2').units},{name:'JLPT N1',units:lv('N1').units},
 {name:'N1 以上：自然日語',units:[U('實際日語能力',['聽力・口說・閱讀・寫作','口語縮略與語氣','敬語與場合','日劇・動畫・YouTube・遊戲實況理解'])]}];
-return {kana,vocab,lessons:{g01},curriculum,
+return {kana,vocab,order:['g01','g02','g03'],lessons:{g01,g02,g03},curriculum,
 scene:{title:'遊戲交流（FPS・隊伍溝通）',tone:'打遊戲時常用較隨意的說法（タメ語），對不熟的人可加 です／ます。',lines:[
 ['敵が右にいる！','てきがみぎにいる','敵人在右邊！'],['助けて！','たすけて','救我！'],['リロードするから、カバーして！','リロードするから、カバーして','我要換彈，掩護我！'],['ごめん、やられた。','ごめん、やられた','抱歉，我被打倒了。'],['ありがとう、助かった！','ありがとう、たすかった','謝謝，幫大忙了！'],['お疲れ様でした。','おつかれさまでした','辛苦了。（遊戲結束後）']],
 task:'輸出任務：不看中文，大聲說出「抱歉，我被打倒了」與「謝謝，幫大忙了」。'}};
