@@ -560,9 +560,9 @@ function buildListeningQuiz(){
 function buildComprehensiveQuiz(){
   const groups=[
     {prefix:'b',count:5},
-    {prefix:'g',count:7},
-    {prefix:'n4_',count:6},
-    {prefix:'n3_',count:5}
+    {prefix:'g',count:6},
+    {prefix:'n4_',count:5},
+    {prefix:'n3_',count:4}
   ];
   // Sample lessons first, then one question per lesson. This prevents a
   // single lesson from occupying several slots in a cross-course session.
