@@ -741,6 +741,50 @@ return`<div class="ef-profile">
   </section>
 </div>`;
 }
+
+let GRAMMAR_FILTER='all',GRAMMAR_QUERY='';
+function grammar(){
+  const G=window.GRAMMAR_GRAPH,all=G.nodes;
+  const q=GRAMMAR_QUERY.trim().toLowerCase();
+  const filtered=all.filter(n=>(GRAMMAR_FILTER==='all'||n.level===GRAMMAR_FILTER)&&(!q||n.searchText.includes(q)));
+  const levelCards=G.levels.map(l=>{
+    const count=G.counts[l.id]||0,active=GRAMMAR_FILTER===l.id;
+    return '<button class="gg-level '+(active?'active':'')+' '+(l.status==='planned'?'planned':'')+'" data-act="grammarLevel" data-level="'+l.id+'"><strong>'+l.name+'</strong><span>'+(l.status==='available'?count+' 個知識節點':'架構規劃中')+'</span></button>';
+  }).join('');
+  const cards=filtered.map(n=>{
+    const done=!!S.done[n.lessonId],isUnlocked=unlocked(n.lessonId);
+    return '<button class="gg-node" data-act="grammarOpen" data-id="'+n.id+'"><span class="gg-node-index">'+n.level.toUpperCase()+' / '+String(n.index).padStart(2,'0')+'</span><strong>'+esc(n.title)+'</strong><span class="gg-node-foot">'+(done?'已完成':isUnlocked?'可學習':'尚未解鎖')+' <b>→</b></span></button>';
+  }).join('');
+  const detail=V.grammarId?G.nodes.find(n=>n.id===V.grammarId):null;
+  let body='';
+  if(detail){
+    const forms=detail.forms.map(f=>{
+      if(Array.isArray(f))return '<div class="gg-form"><b>'+esc(f[0])+'</b><span>'+esc(f[1]||'')+'</span><small>'+esc(f[2]||'')+'</small></div>';
+      return '<div class="gg-form"><b>'+esc(f.k||f.label||'形式')+'</b><span>'+esc(f.jp||'')+'</span><small>'+esc(f.zh||f.how||'')+'</small></div>';
+    }).join('');
+    const examples=detail.sentences.slice(0,8).map(s=>{
+      const jp=Array.isArray(s)?s[0]:s.jp, kana=Array.isArray(s)?s[1]:s.kana, zh=Array.isArray(s)?s[2]:s.zh;
+      return '<article class="gg-example"><strong>'+esc(jp||'')+'</strong><span>'+esc(kana||'')+'</span><small>'+esc(zh||'')+'</small></article>';
+    }).join('');
+    const prev=detail.previous&&G.nodes.find(n=>n.lessonId===detail.previous);
+    const next=detail.next&&G.nodes.find(n=>n.lessonId===detail.next);
+    body='<section class="gg-detail"><button class="btn ghost sm" data-act="grammarClose">← 返回知識圖譜</button><div class="gg-detail-kicker">'+detail.level.toUpperCase()+' KNOWLEDGE NODE / '+String(detail.index).padStart(2,'0')+'</div><h2>'+esc(detail.title)+'</h2><p class="gg-muted">'+esc(detail.fullTitle)+'</p>'+
+      (detail.goals.length?'<h3>學習目標</h3><ul>'+detail.goals.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+      (detail.prereq.length?'<h3>先備知識</h3><ul>'+detail.prereq.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+      (forms?'<h3>核心形式</h3><div class="gg-forms">'+forms+'</div>':'')+
+      (examples?'<h3>例句與語境</h3><div class="gg-examples">'+examples+'</div>':'')+
+      (detail.summary.length?'<h3>掌握重點</h3><ul>'+detail.summary.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+      '<div class="gg-relations"><span>前置節點：'+(prev?esc(prev.title):'本級起點')+'</span><span>後續節點：'+(next?esc(next.title):'本級完成')+'</span></div>'+
+      '<button class="btn full" data-act="grammarLesson" data-id="'+detail.lessonId+'">'+(unlocked(detail.lessonId)?'前往對應課程 →':'查看對應課程（依序解鎖） →')+'</button></section>';
+  }else{
+    body='<section class="gg-results"><div class="gg-results-head"><div><h2>知識節點</h2><p>'+filtered.length+' / '+all.length+' 個已建立節點</p></div><span>INDEX / '+String(filtered.length).padStart(2,'0')+'</span></div>'+(cards?'<div class="gg-node-list">'+cards+'</div>':'<div class="gg-empty">找不到符合條件的文法節點。</div>')+'</section>';
+  }
+  return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div><strong>05<span> LEVELS</span></strong></div><div class="gg-line"></div></header>'+
+    '<section class="gg-overview"><div><span>ACTIVE NODES</span><b>'+all.length+'</b></div><div><span>LEVELS PLANNED</span><b>5 / 5</b></div><div><span>COURSE LINKS</span><b>'+all.length+'</b></div></section>'+
+    '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3～N1 已納入整體級別架構；目前先呈現規劃方向，不會把尚未編寫與審核的內容標示成正式教材。</p></section>'+
+    '<section class="gg-search"><label for="gg-search-input">搜尋文法、句型或學習目標</label><input id="gg-search-input" type="search" value="'+esc(GRAMMAR_QUERY)+'" placeholder="例如：可能形、條件、推測"></section>'+body+
+    '</div>';
+}
 function kanaV(){const k=V.k||'h';return`<div class="top"><button class="ghost" data-act="back">← 返回</button><div class="row"><button class="btn sm ${k=='h'?'':'ghost'}" data-act="kt" data-k="h">平假名</button><button class="btn sm ${k=='k'?'':'ghost'}" data-act="kt" data-k="k">片假名</button></div></div><div class="kg">${D.kana.map(c=>`<button data-say="${c.h}">${c[k]}<small>${c.r}</small></button>`).join('')}</div><p class="mut">點擊播放發音。</p>`}
 function sceneListV(){
   const p=ensurePractice(),scenes=D.scenarios||[];
@@ -760,14 +804,14 @@ function sceneV(){
     '<section class="ef-challenge-scene"><div class="ef-kicker">COMPREHENSION CHECK</div><div class="ef-challenge-scene-heading"><div><h2>對話理解測驗</h2><p>完成 '+s.quiz.length+' 題，檢查是否理解對話內容。</p></div><span class="ef-challenge-scene-mark">Q.</span></div><div class="ef-challenge-scene-panel"><span>PASS MARK / 50%</span><strong>'+(r?'已練習 '+r.attempts+' 次':'尚未完成測驗')+'</strong><button class="btn full" data-act="sceneQuiz">開始理解測驗 <b>→</b></button></div></section><button class="btn ghost full" data-act="sceneList">返回情境列表</button></div>';
 }
 // ---- 渲染與事件
-const TABS=[['home','首頁','🏠'],['course','課程','📚'],['review','複習','🔁'],['challenge','挑戰','⚔️'],['profile','我','🌙']];
-function render(keep){const a=$('#app');a.innerHTML=V.type=='tab'?({home,course,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();
+const TABS=[['home','首頁','🏠'],['course','課程','📚'],['grammar','文法','⌘'],['review','複習','🔁'],['challenge','挑戰','⚔️'],['profile','我','🌙']];
+function render(keep){const a=$('#app');a.innerHTML=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();
 const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('');if(!keep)window.scrollTo(0,0)}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
 function kana10(s){const pool=sh(D.kana.filter(c=>c.h!='を')).slice(0,10);const qs=pool.map((c,i)=>{const o=sh([c,...sh(D.kana.filter(x=>x!==c&&x.r!==c.r)).slice(0,3)]);const rev=i%2;return rev?{t:'mc',q:'哪一個是「'+c.r+'」？',opts:o.map(x=>x[s]),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}:{t:'mc',q:'「'+c[s]+'」怎麼念？',opts:o.map(x=>x.r),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}});
 const key=s=='k'?'kata':'hira';startQuiz(qs,(s=='k'?'片假名':'平假名')+'速讀',res=>{const c=res.filter(r=>r.ok).length;if(S.best[key]==null||c>S.best[key])S.best[key]=c;award('kana:'+key+':'+today(),10,'假名挑戰');return''},back)}
-const A={tab(d){TAB=d.t;V={type:'tab',tab:d.t};render()},start(d){if(!unlocked(d.id)){toast('請先通過上一堂課');return}startLesson(d.id,false)},resume(){startLesson(S.last.id,true)},
+const A={grammarLevel(d){GRAMMAR_FILTER=d.level;V.grammarId=null;render()},grammarOpen(d){V.grammarId=d.id;render()},grammarClose(){V.grammarId=null;render()},grammarLesson(d){const id=d.id;if(!unlocked(id)){toast('請先完成前置課程');return}startLesson(id,false)},tab(d){TAB=d.t;V={type:'tab',tab:d.t};render()},start(d){if(!unlocked(d.id)){toast('請先通過上一堂課');return}startLesson(d.id,false)},resume(){startLesson(S.last.id,true)},
 pause(){pauseLesson();toast('已暫停，可從首頁繼續');back()},stage(d){L.stage=+d.i;render()},prev(){L.stage--;render()},next(){L.stage++;L.max=Math.max(L.max,L.stage);render()},
 zh(){L.zh=!L.zh;render(1)},szh(d){L.sz[d.i]=!L.sz[d.i];render(1)},szh2(){V.zh=!V.zh;render(1)},
 flip(d,el){el.classList.toggle('on');const i=+d.i;if(!L.flip.includes(i))L.flip.push(i);$('#fc').textContent=L.flip.length;const zz=D.lessons[L.id];if(L.flip.length==zz.vocab.length){zz.vocab.forEach(id=>srsAdd(id));if(award('vocab5:'+L.id,15,'學會新單字'))act()}},
@@ -782,7 +826,7 @@ listen10(){const qs=buildListeningQuiz();if(qs.length!==10){toast('聽力資料�
 kana10(d){kana10(d.s)},kana(){V={type:'kana',k:'h',tab:V.tab};render()},kt(d){V.k=d.k;render(1)},back,scene(){V={type:'sceneList',tab:'challenge'};render()},sceneList(){V={type:'sceneList',tab:'challenge'};render()},sceneOpen(d){if(!(D.scenarios||[]).some(s=>s.id===d.id))return;V={type:'scene',tab:'challenge',sceneId:d.id,zh:false,showKana:true};render()},skana(){V.showKana=V.showKana===false;render(1)},sceneSpeakAll(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(s)say(s.lines.map(l=>l.kana).join('。'))},sceneQuiz(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(!s)return;startQuiz(s.quiz,'情境理解：'+s.title,res=>{const p=ensurePractice(),r=p.scenes[s.id]||(p.scenes[s.id]={attempts:0,best:0,completed:false});const correct=res.filter(x=>x.ok).length,score=Math.round(correct/res.length*100),passed=score>=50;r.attempts++;r.best=Math.max(r.best,score);r.lastScore=score;r.lastAt=today();r.completed=r.completed||passed;if(passed)award('scene:'+s.id,20,'通過情境訓練');save();return '<div class="ef-challenge-scene-panel"><span>SCENARIO RESULT / '+(passed?'CLEARED':'TRY AGAIN')+'</span><strong>'+score+'%　／　'+correct+' of '+res.length+'</strong><p>'+(passed?'已通過此情境，可以繼續挑戰其他場景。':'至少答對一半即可通過，再試一次吧。')+'</p></div>'},()=>{V={type:'scene',tab:'challenge',sceneId:s.id,zh:false,showKana:true};render()})},export(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nihongo-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('已匯出備份')},
 import(){$('#imp').click()},copybk(){const t=JSON.stringify(S);const ta=$('#bk');ta.value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製備份文字'),()=>{ta.select();toast('已放入文字框，請手動全選複製')})},textimp(){importText($('#bk').value)},reset(){if(confirm('確定清除全部學習資料？此動作無法復原。')){S=blank();save();render()}}};
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t.dataset,t)});
-document.addEventListener('input',e=>{if(e.target.id=='qi'&&Q){Q.cur=e.target.value;$('#qn').disabled=!ready()}if(e.target.id=='rt'){S.rate=+e.target.value;save()}});
+document.addEventListener('input',e=>{if(e.target.id=='qi'&&Q){Q.cur=e.target.value;$('#qn').disabled=!ready()}if(e.target.id=='rt'){S.rate=+e.target.value;save()}if(e.target.id=='gg-search-input'){GRAMMAR_QUERY=e.target.value;const pos=e.target.selectionStart;render(1);const input=$('#gg-search-input');if(input){input.focus();input.setSelectionRange(pos,pos)}}});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.m!=null&&Q){Q.cur[+e.target.dataset.m]=e.target.value;$('#qn').disabled=!ready()}
 if(e.target.id=='imp'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importText(r.result);e.target.value=''};r.readAsText(f)}});
 function importText(t){try{const o=JSON.parse(t);if(o.v!==1||typeof o.xp!=='number')throw 0;if(!confirm('匯入會覆蓋目前的學習資料，確定？'))return;S=Object.assign(blank(),o);save();toast('匯入成功');V={type:'tab',tab:'profile'};render()}catch(x){toast('匯入失敗：內容格式不正確')}}
