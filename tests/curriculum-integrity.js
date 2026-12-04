@@ -43,7 +43,8 @@ assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程')
 assert.equal(G.counts.n3, 4, '知識圖譜必須完整連結首批 4 個 N3 課程');
 assert.equal(G.nodes.length, 64, '目前知識圖譜應有 64 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
-assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n3', 'n2', 'n1'].includes(level.id)), 'N3～N1 應標示為規劃中，不得冒充已完成教材');
+assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
+assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n2', 'n1'].includes(level.id)), 'N2～N1 應標示為規劃中，不得冒充已完成教材');
 G.nodes.forEach((node) => {
   assert.ok(node.lessonId && D.lessons[node.lessonId], node.id + ' 未連結有效課程');
   assert.ok(node.title && node.goals.length && node.summary.length, node.id + ' 缺少文法節點教學資料');
