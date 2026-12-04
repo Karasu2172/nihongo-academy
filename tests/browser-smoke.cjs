@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+'use strict';
+
+// End-to-end browser smoke test for the complete beginner + N5 curriculum.
+// Run after: npm install --no-save playwright && npx playwright install chromium
+// Start a local HTTP server at http://127.0.0.1:8080 before running this file.
+
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const BASE = 'http://127.0.0.1:8080/';
+const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
+const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
+const allIds = [...beginnerIds, ...n5Ids];
+
+async function clickTile(page, token) {
+  await page.evaluate((value) => {
+    const el = Array.from(document.querySelectorAll('button[data-act="tile"]'))
+      .find((node) => node.dataset.t === value);
+    if (!el) throw new Error('找不到排列題字塊：' + value);
+    el.click();
+  }, token);
+}
+
+async function answerQuestion(page, lessonId, index) {
+  const q = await page.evaluate(({ id, i }) => window.DATA.lessons[id].quiz[i], { id: lessonId, i: index });
+
+  if (q.t === 'mc' || q.t === 'listen') {
+    await page.locator('button[data-act="pick"][data-k="' + q.a + '"]').click();
+  } else if (q.t === 'tf') {
+    await page.locator('button[data-act="pick"][data-k="' + String(q.a) + '"]').click();
+  } else if (q.t === 'multi') {
+    for (const answer of q.a) {
+      await page.locator('button[data-act="pick"][data-k="' + answer + '"]').click();
+    }
+  } else if (q.t === 'input') {
+    await page.locator('#qi').fill(q.ok[0]);
+  } else if (q.t === 'order') {
+    for (const token of q.a) await clickTile(page, token);
+  } else if (q.t === 'match') {
+    for (let i = 0; i < q.pairs.length; i++) {
+      await page.locator('select[data-m="' + i + '"]').selectOption({ label: q.pairs[i][1] });
+    }
+  } else {
+    throw new Error('未支援的題型：' + q.t + ' (' + lessonId + ' #' + (index + 1) + ')');
+  }
+
+  await page.locator('button[data-act="qnext"]').click();
+}
+
+async function main() {
+  const browser = await chromium.launch({ headless: true });
+  const errors = [];
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: 'block'
+  });
+  const page = await context.newPage();
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  // First verify the real first-time unlock state without touching real user data.
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.locator('#app').waitFor();
+  await page.locator('button[data-act="tab"][data-t="course"]').click();
+  await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+  assert.equal(await page.locator('button[data-act="start"][data-id="g01"]').count(), 1, 'G01 應可開始');
+  assert.equal(await page.locator('button[data-act="start"][data-id="g02"]').count(), 0, '未通過 G01 前 G02 不應解鎖');
+
+  // Use isolated browser storage populated only with test data; never read or alter a learner's real device.
+  const seed = {
+    v: 1, xp: 0, awards: {}, days: {}, done: Object.fromEntries(n5Ids.map((id) => [id, '2026-01-01'])),
+    results: {}, srs: {}, stats: {}, errs: {}, ach: {}, hist: [], last: null,
+    rate: 0.85, best: {}, rev: {}, shadow: {}
+  };
+  await context.addInitScript((value) => {
+    localStorage.setItem('nihongo-academy-v1', JSON.stringify(value));
+  }, seed);
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.locator('#app').waitFor();
+
+  const navCount = await page.locator('#nav button').count();
+  assert.equal(navCount, 5, '底部導覽應有五個分頁');
+
+  await page.locator('button[data-act="tab"][data-t="course"]').click();
+  await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+  assert.equal(await page.locator('.ef-course-item').count(), 37, '課程列表應有 37 堂實際課程');
+
+  let totalQuestions = 0;
+  for (const id of allIds) {
+    await page.locator('button[data-act="start"][data-id="' + id + '"]').click();
+    assert.equal(await page.locator('.steps .step').count(), 5, id + ' 應有五個教學階段');
+
+    // Stage 1: scenario input.
+    await page.locator('button[data-act="next"]').click();
+    const vocabCount = await page.evaluate((lessonId) => window.DATA.lessons[lessonId].vocab.length, id);
+    assert.equal(await page.locator('.vc').count(), vocabCount, id + ' 單字卡數量不符');
+    await page.locator('.vc').evaluateAll((nodes) => nodes.forEach((node) => node.click()));
+
+    // Stage 2: grammar and sentence teaching.
+    await page.locator('button[data-act="next"]').click();
+    const formCount = await page.evaluate((lessonId) => window.DATA.lessons[lessonId].forms.length, id);
+    assert.equal(await page.locator('.fc').count(), formCount, id + ' 文法卡片數量不符');
+
+    // Stage 3: shadowing and output.
+    await page.locator('button[data-act="next"]').click();
+    assert.ok(await page.locator('.jp').count() > 0, id + ' 跟讀階段沒有日文內容');
+
+    // Stage 4: test and summary.
+    await page.locator('button[data-act="next"]').click();
+    await page.locator('button[data-act="startq"]').click();
+    const count = await page.evaluate((lessonId) => window.DATA.lessons[lessonId].quiz.length, id);
+    totalQuestions += count;
+
+    for (let i = 0; i < count; i++) await answerQuestion(page, id, i);
+
+    assert.ok((await page.locator('#app').innerText()).includes('100%'), id + ' 全答對後應顯示 100%');
+    await page.locator('button[data-act="resdone"]').click();
+  }
+
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
+  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('b')).length, 15, '入門課程應全部完成');
+  assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('g')).length, 22, 'N5 課程應全部完成');
+  assert.equal(Object.keys(stored.results).length, 37, '37 堂課都應保存測驗紀錄');
+  assert.ok(stored.xp >= 37 * 70, 'XP 獎勵應正常累計');
+
+  await page.locator('button[data-act="tab"][data-t="profile"]').click();
+  assert.ok((await page.locator('#app').innerText()).includes('完成 N5 全部課程'), 'N5 全課程成就應顯示');
+  await page.reload({ waitUntil: 'networkidle' });
+  const afterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
+  assert.equal(afterReload.xp, stored.xp, '重新載入後 XP 不應遺失');
+  assert.equal(Object.keys(afterReload.results).length, 37, '重新載入後課程測驗紀錄不應遺失');
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+  assert.equal(overflow, false, '390px 行動版畫面不應出現水平溢位');
+  assert.deepEqual(errors, [], '瀏覽器執行期間不應有未捕捉的 JavaScript 錯誤');
+
+  await context.close();
+  await browser.close();
+
+  console.log('Browser smoke test: PASS');
+  console.log('Viewport: 390 × 844 (Chromium mobile emulation; not iPhone Safari)');
+  console.log('Lessons opened and completed: 37');
+  console.log('Quiz questions answered through UI: ' + totalQuestions);
+  console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence and mobile overflow: PASS');
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
