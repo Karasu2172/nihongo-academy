@@ -389,6 +389,13 @@ const buildN2Spec=(id,title,topic,goal,vocab,forms,scene,sentences,wrong,classes
  const normalizedQuiz=quiz?quiz.map(row=>row.slice()):makeN2Quiz(forms,classes,summary);
  normalizedQuiz[8]=makeN2Listen(id,forms,0);
  normalizedQuiz[9]=makeN2Listen(id,forms,1);
+ const wrongExamples=wrong.slice();
+ if(wrongExamples.length<3){
+  const notation=String(forms[0][3]||'').split('＋').pop().split('（')[0].split('(')[0].trim();
+  const incorrect=notation.startsWith('に')?'を'+notation.slice(1):notation.startsWith('を')?'に'+notation.slice(1):notation.startsWith('から')?'を'+notation:notation.replace(/ならず$/u,'ならない');
+  const incorrectSentence=forms[0][0].replace(notation,incorrect);
+  wrongExamples.push([incorrectSentence,forms[0][0],'本課句型「'+notation+'」有固定接續形式，不可任意替換助詞或句尾。']);
+ }
  return {
   id,title,topic,goal,note:summary.join(' '),
   vocab:vocab.map((v,i)=>['v_'+id+'_0'+(i+1),...v]),
@@ -399,7 +406,7 @@ const buildN2Spec=(id,title,topic,goal,vocab,forms,scene,sentences,wrong,classes
   }),
   scene:scene.map(x=>[x[0],x[1],x[2]]),
   sentences:sentences.map(x=>[x[0],x[1],x[2],splitN2Sentence(x[0],forms)]),
-  wrong,classes,summary,quiz:normalizedQuiz
+  wrong:wrongExamples,classes,summary,quiz:normalizedQuiz
  };
 };
 specs.push(
