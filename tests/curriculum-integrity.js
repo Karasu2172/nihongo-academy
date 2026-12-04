@@ -28,6 +28,7 @@ vm.createContext(sandbox);
   'js/n4h.js',
   'js/n3.js',
   'js/n3b.js',
+  'js/n2.js',
   'js/basics.js',
   'js/practice.js',
   'js/grammar.js'
@@ -42,9 +43,11 @@ assert.ok(G && Array.isArray(G.levels) && Array.isArray(G.nodes), '文法知識�
 assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程');
 assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
 assert.equal(G.counts.n3, 24, '知識圖譜必須完整連結 24 個 N3 課程');
-assert.equal(G.nodes.length, 84, '目前知識圖譜應有 84 個已建立節點');
+assert.equal(G.counts.n2, 4, '知識圖譜必須連結已建立的 4 個 N2 課程');
+assert.equal(G.nodes.length, 88, '目前知識圖譜應有 88 個已建立節點');
 assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
 assert.equal(G.levels.find((level) => level.id === 'n3').status, 'available', 'N3 已有正式課程內容，應標示為開放');
+assert.equal(G.levels.find((level) => level.id === 'n2').status, 'available', 'N2 已有第一批正式課程，應標示為開放');
 assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n2', 'n1'].includes(level.id)), 'N2～N1 應標示為規劃中，不得冒充已完成教材');
 G.nodes.forEach((node) => {
   assert.ok(node.lessonId && D.lessons[node.lessonId], node.id + ' 未連結有效課程');
@@ -79,8 +82,9 @@ const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).pad
 const n5Ids = Array.from({ length: 23 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
 const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStart(2, '0'));
 const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
+const n2Ids = Array.from({ length: 4 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
 
-assert.equal(lessonIds.length, 99, '課程總數應為 99 堂');
+assert.equal(lessonIds.length, 103, '課程總數應為 103 堂');
 assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G23');
 beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
 n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
@@ -89,6 +93,17 @@ assert.deepEqual(Array.from(D.orderN4), n4Ids, 'N4 課程順序必須維持 N4-0
 n4Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N4 課程 ' + id));
 assert.deepEqual(Array.from(D.orderN3), n3Ids, 'N3 課程順序必須維持 N3-01～N3-24');
 n3Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N3 課程 ' + id));
+assert.deepEqual(Array.from(D.orderN2), n2Ids, 'N2 課程順序必須維持 N2-01～N2-04');
+n2Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N2 課程 ' + id));
+n2Ids.forEach((id) => {
+  const lesson = D.lessons[id];
+  assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
+  assert.equal(lesson.forms.length, 4, id + ' 應有四組核心句型');
+  assert.equal(lesson.scene.length, 4, id + ' 應有四句情境對話');
+  assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
+  assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
+  assert.ok(lesson.quiz.every(q => q.q && q.why), id + ' 題目需有題幹與解析');
+});
 assert.equal(D.lessons.n3_03.sentences[1].parts[0][0], '彼は', 'N3-03 第二句拆解不可遺漏主語「彼は」');
 
 n3Ids.forEach((id) => {
