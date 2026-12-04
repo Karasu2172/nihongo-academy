@@ -172,6 +172,7 @@ n2Ids.forEach((id) => {
   assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
   assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
   assert.ok(lesson.quiz.every(q => q.q && q.why), id + ' 題目需有題幹與解析');
+  assert.ok(lesson.wrong.every((row) => row[0] !== row[1]), id + ' 錯誤示範不可把正確句子標成錯誤');
 });
 const generatedN2Ids = n2Ids.slice(12);
 generatedN2Ids.forEach((id) => {
