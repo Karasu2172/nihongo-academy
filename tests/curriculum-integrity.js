@@ -77,6 +77,11 @@ assert.equal(moraQuestion.opts[moraQuestion.a], '三拍', 'きって必須計為
 assert.ok(D.lessons.n4_36.forms.some((form) => form.jp.includes('買う→買われる')), 'N4-36 必須教到う結尾動詞的受身形');
 assert.ok(D.lessons.n4_37.forms.some((form) => form.jp.includes('買う→買わせる')), 'N4-37 必須教到う結尾動詞的使役形');
 
+const teFormTrueFalse = D.lessons.g06.quiz.find((q) => q.t === 'tf' && q.q === '「行って」是動詞「行く」的て形。');
+assert.ok(teFormTrueFalse && teFormTrueFalse.a === true, 'N5 G06 て形是非題必須是明確敘述句');
+const shikaTimeQuestion = D.lessons.n4_32.quiz.find((q) => q.q.includes('しか～ない') && q.q.includes('三十分鐘'));
+assert.ok(shikaTimeQuestion && shikaTimeQuestion.opts[shikaTimeQuestion.a] === '三十分しか勉強できません', 'N4-32 必須指定しか～ない句型，避免だけ形成第二個答案');
+
 const invalidDistractorRegressions = [
   ['g08', '田中さんは来ます'],
   ['g11', 'これは何円ですか'],
