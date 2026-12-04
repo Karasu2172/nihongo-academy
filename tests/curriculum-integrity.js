@@ -118,6 +118,10 @@ assert.equal(moraQuestion.opts[moraQuestion.a], '三拍', 'きって必須計為
 assert.ok(D.lessons.n4_36.forms.some((form) => form.jp.includes('買う→買われる')), 'N4-36 必須教到う結尾動詞的受身形');
 assert.ok(D.lessons.n4_37.forms.some((form) => form.jp.includes('買う→買わせる')), 'N4-37 必須教到う結尾動詞的使役形');
 
+assert.ok(D.lessons.n3_04.wrong.some((item) => item[0] === '学生だわけではありません'), 'N3-04 名詞接續錯誤示例應使用真正不成立的「だわけではない」');
+assert.ok(!D.lessons.n3_04.wrong.some((item) => item[0].includes('学生というわけではありません（此句本身正確）')), 'N3-04 不可把正確的「というわけではない」例句列為錯誤');
+assert.ok(D.lessons.n3_04.quiz.some((q) => q.q === '排列句子：難怪他很忙。' && q.why.includes('い形容詞') && q.why.includes('不加な')), 'N3-04 忙しい＋わけです解析應清楚區分い形容詞與な形容詞');
+
 const n3EighteenAppearance = D.lessons.n3_18.forms.find((form) => form.k === '樣態辨析');
 assert.ok(n3EighteenAppearance && n3EighteenAppearance.kana === 'このけーきはおいしそうです', 'N3-18 樣態そうだ例句必須提供正確假名讀音');
 
