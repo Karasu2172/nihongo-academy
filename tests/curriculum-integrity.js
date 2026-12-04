@@ -78,13 +78,42 @@ function sameMultiset(a, b) {
   return [...counts.values()].every((count) => count === 0);
 }
 
+for (const vocab of D.vocab) {
+  assert.ok(vocab.id && vocab.jp && vocab.kana && vocab.zh, '共用單字資料有缺漏');
+}
+
 for (const lesson of Object.values(D.lessons)) {
+  assert.ok(lesson.title && Array.isArray(lesson.goals) && lesson.goals.length >= 3, lesson.id + ' 課程目標不完整');
   assert.ok(Array.isArray(lesson.quiz) && lesson.quiz.length > 0, lesson.id + ' 缺少測驗');
-  assert.ok(Array.isArray(lesson.vocab), lesson.id + ' 缺少 vocab 陣列');
+  assert.ok(Array.isArray(lesson.vocab) && lesson.vocab.length >= 5, lesson.id + ' 缺少足夠的 vocab');
   lesson.vocab.forEach((id) => assert.ok(vocabIds.has(id), lesson.id + ' 引用不存在的單字：' + id));
-  (lesson.sentences || []).forEach((sentence, i) => {
+
+  assert.ok(Array.isArray(lesson.scene) && lesson.scene.length >= 3, lesson.id + ' 情境對話不足');
+  lesson.scene.forEach((line, i) => {
+    assert.ok(line.jp && line.kana && line.zh, lesson.id + ' 情境 ' + (i + 1) + ' 缺少日文、假名或翻譯');
+  });
+
+  assert.ok(Array.isArray(lesson.forms) && lesson.forms.length >= 4, lesson.id + ' 文法教學表格不足');
+  lesson.forms.forEach((form, i) => {
+    assert.ok(form.k && form.jp && form.kana && form.zh && form.how, lesson.id + ' 文法表格 ' + (i + 1) + ' 欄位不完整');
+  });
+
+  assert.ok(Array.isArray(lesson.sentences) && lesson.sentences.length >= 3, lesson.id + ' 教學例句不足');
+  lesson.sentences.forEach((sentence, i) => {
     assert.ok(sentence.jp && sentence.kana && sentence.zh, lesson.id + ' 例句 ' + (i + 1) + ' 缺少日文、假名或翻譯');
   });
+
+  assert.ok(Array.isArray(lesson.wrong) && lesson.wrong.length >= 3, lesson.id + ' 常見錯誤示範不足');
+  lesson.wrong.forEach((item, i) => {
+    assert.ok(Array.isArray(item) && item.length >= 3 && item.every(Boolean), lesson.id + ' 常見錯誤 ' + (i + 1) + ' 欄位不完整');
+  });
+
+  assert.ok(Array.isArray(lesson.classes) && lesson.classes.length >= 3, lesson.id + ' 規則整理不足');
+  lesson.classes.forEach((item, i) => {
+    assert.ok(Array.isArray(item) && item.length >= 3 && item.every(Boolean), lesson.id + ' 規則整理 ' + (i + 1) + ' 欄位不完整');
+  });
+
+  assert.ok(Array.isArray(lesson.summary) && lesson.summary.length >= 3, lesson.id + ' 課程總結不足');
 
   const categories = new Map();
   lesson.quiz.forEach((q, index) => {
