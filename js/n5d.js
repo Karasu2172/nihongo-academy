@@ -33,7 +33,7 @@ const add=(s)=>{
  D.lessons[s.id]={
   id:s.id,title:s.title,goals:s.goals,prereq:s.prereq,vocab,
   sceneTitle:s.sceneTitle,scene:s.scene.map(x=>({jp:x[0],kana:x[1],zh:x[2]})),
-  formTitle:s.formTitle,formNote:s.formNote,forms:s.forms.map(fm),
+  formTitle:s.formTitle,formNote:s.formNote,forms:s.forms.map(x=>fm(...x)),
   sentences:s.sentences.map(x=>sn(x[0],x[1],x[2],x[3])),
   wrong:s.wrong,tblTitle:s.tblTitle,classes:s.classes,classNote:s.classNote,timeNote:s.timeNote,
   extra:s.extra||[],summary:s.summary,quiz:mk(s)
