@@ -207,6 +207,12 @@ generatedN2Ids.forEach((id) => {
 });
 assert.ok(generatedN2Ids.some((id) => D.lessons[id].quiz.slice(0, 4).some((question) => question.a !== 0)), 'N2 後 12 堂選擇題不可全部固定第一個選項為正解');
 assert.ok(generatedN2Ids.some((id) => D.lessons[id].quiz.slice(8, 10).some((question) => question.a !== 0)), 'N2 後 12 堂聽力題不可全部固定第一個選項為正解');
+const n2Thirteen = D.lessons.n2_13;
+assert.equal(n2Thirteen.quiz[0].opts[n2Thirteen.quiz[0].a], '契約に先立ち、条件を確認する。', 'N2-13 第一題正解必須對應「に先立ち」');
+assert.ok(!n2Thirteen.quiz[0].opts.includes('契約に先駆けて条件を確認する。'), 'N2-13 第一題不可把語意可成立的「に先駆けて」當成唯一錯誤干擾項');
+assert.equal(n2Thirteen.quiz[1].opts[n2Thirteen.quiz[1].a], '他社に先駆けてサービスを始めた。', 'N2-13 第二題正解必須對應「に先駆けて」');
+assert.ok(!n2Thirteen.quiz[1].opts.includes('他社に先立ってサービスを始めた。'), 'N2-13 第二題不可把語意相近的「に先立って」當成唯一錯誤干擾項');
+
 const n2AdvancedInputChecks = [
   ['n2_21', ['にかけては', 'に関しては']],
   ['n2_22', ['のみならず', 'ばかりか']],
