@@ -27,13 +27,25 @@ vm.createContext(sandbox);
   'js/n4g.js',
   'js/n4h.js',
   'js/basics.js',
-  'js/practice.js'
+  'js/practice.js',
+  'js/grammar.js'
 ].forEach((file) => {
   const source = fs.readFileSync(path.join(root, file), 'utf8');
   vm.runInContext(source, sandbox, { filename: file });
 });
 
 const D = sandbox.DATA;
+const G = sandbox.GRAMMAR_GRAPH;
+assert.ok(G && Array.isArray(G.levels) && Array.isArray(G.nodes), '文法知識圖譜未正確載入');
+assert.equal(G.counts.n5, 23, '知識圖譜必須完整連結 23 個 N5 課程');
+assert.equal(G.counts.n4, 37, '知識圖譜必須完整連結 37 個 N4 課程');
+assert.equal(G.nodes.length, 60, '目前知識圖譜應有 60 個已建立節點');
+assert.deepEqual(Array.from(G.levels.map((level) => level.id)), ['n5', 'n4', 'n3', 'n2', 'n1'], '知識圖譜必須保留 N5～N1 五級架構');
+assert.ok(G.levels.filter((level) => level.status === 'planned').every((level) => ['n3', 'n2', 'n1'].includes(level.id)), 'N3～N1 應標示為規劃中，不得冒充已完成教材');
+G.nodes.forEach((node) => {
+  assert.ok(node.lessonId && D.lessons[node.lessonId], node.id + ' 未連結有效課程');
+  assert.ok(node.title && node.goals.length && node.summary.length, node.id + ' 缺少文法節點教學資料');
+});
 assert.ok(D && D.lessons && D.curriculum, 'DATA、lessons 或 curriculum 未正確載入');
 
 assert.ok(Array.isArray(D.scenarios) && D.scenarios.length === 18, '情境練習應提供 18 種場景');
