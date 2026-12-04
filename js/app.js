@@ -93,14 +93,210 @@ const ring=(p,a,b)=>`<div class="ring"><svg width="104" height="104"><circle cx=
 const mins=s=>Math.floor(s/60);
 function lastDays(n){const o=[];for(let i=n-1;i>=0;i--){const d=addDays(today(),-i);o.push([d,(S.days[d]||{sec:0}).sec])}return o}
 function bars(a){const m=Math.max(60,...a.map(x=>x[1]));return`<div class="bars">${a.map(x=>`<div><i style="height:${x[1]/m*70}px"></i>${mins(x[1])}'<br>${x[0].slice(8)}日</div>`).join('')}</div>`}
-function home(){const sec=day().sec,due=dueIds().length;let rec;
-if(S.last)rec=`<button class="btn full" data-act="resume">▶ 繼續上次課程（階段 ${S.last.stage+1}）</button>`;
-else if(D.order.some(i=>!S.done[i])){const n=D.order.find(i=>!S.done[i]);rec=`<button class="btn full" data-act="start" data-id="${n}">開始今日課程：${D.lessons[n].title.split('：')[1]}</button>`}
-else rec=`<button class="btn full" data-act="tab" data-t="review">今日課程已完成，去複習（${due} 項到期）</button>`;
-const hist=S.hist.slice(0,3);
-return`<h1>🌙 日本語學院</h1><div class="card row">${ring(Math.min(1,sec/1800),mins(sec)+'′','/ 30 分')}<div><h3>今日目標</h3><p class="mut">學習滿 30 分鐘。</p><p>目前：N5 學習中<br><span class="mut">App 等級 Lv.${lvl()}・${S.xp} XP</span></p></div></div>${rec}
-<div class="grid2" style="margin:12px 0"><div class="card stat"><b>🔥 ${streak()}</b>連續天數</div><div class="card stat"><b>${(totalSec()/3600).toFixed(1)}h</b>學習總時數</div><div class="card stat"><b>${due}</b>今日待複習</div><div class="card stat"><b>${mastered()}</b>已掌握單字</div></div>
-<div class="card"><h3>最近學習</h3>${hist.length?hist.map(x=>`<p>${x.date}　${esc(x.title.split('：')[0])}　${x.c}/${x.t}</p>`).join(''):'<p class="mut">還沒有學習紀錄。</p>'}</div><div class="card"><h3>本週學習（分鐘）</h3>${bars(lastDays(7))}</div>`}
+
+function home(){
+  const sec=day().sec;
+  const due=dueIds().length;
+  const progress=Math.min(1,sec/1800);
+  const percent=Math.round(progress*100);
+  const current=S.last&&D.lessons[S.last.id]?D.lessons[S.last.id]:null;
+
+  let rec='';
+  if(current){
+    rec=`
+      <div class="ef-mission-panel">
+        <div class="ef-kicker">CONTINUE LEARNING / 繼續學習</div>
+        <div class="ef-mission-title">${esc(current.title)}</div>
+        <div class="ef-mission-meta">
+          上次進度　階段 ${Number(S.last.stage||0)+1} / 5
+        </div>
+        <button class="btn full" data-act="resume">
+          繼續學習 <span>→</span>
+        </button>
+      </div>`;
+  }else{
+    const next=D.order.find(id=>!S.done[id]);
+    if(next&&D.lessons[next]){
+      rec=`
+        <div class="ef-mission-panel">
+          <div class="ef-kicker">RECOMMENDED OPERATION / 今日課程</div>
+          <div class="ef-mission-title">${esc(D.lessons[next].title)}</div>
+          <div class="ef-mission-meta">N5 課程 · 建議學習 30 分鐘</div>
+          <button class="btn full" data-act="start" data-id="${next}">
+            開始課程 <span>→</span>
+          </button>
+        </div>`;
+    }else{
+      rec=`
+        <div class="ef-mission-panel">
+          <div class="ef-kicker">DAILY OPERATION / 今日任務</div>
+          <div class="ef-mission-title">今日課程已完成</div>
+          <div class="ef-mission-meta">繼續複習，鞏固已學內容。</div>
+          <button class="btn full" data-act="tab" data-t="review">
+            前往複習 <span>→</span>
+          </button>
+        </div>`;
+    }
+  }
+
+  const hist=S.hist.slice(0,3);
+  const completed=D.order.filter(id=>S.done[id]).length;
+  const total=D.order.length;
+
+  return `
+  <div class="ef-home">
+
+    <header class="ef-header">
+      <div>
+        <div class="ef-kicker">EDUCATION SYSTEM / N5 PROGRAM</div>
+        <div class="ef-brand">日本語學院</div>
+      </div>
+      <div class="ef-header-mark">
+        <span>NA</span>
+        <small>01</small>
+      </div>
+    </header>
+
+    <section class="ef-hero">
+      <div class="ef-hero-top">
+        <div>
+          <div class="ef-kicker">PERSONAL LEARNING TERMINAL</div>
+          <div class="ef-hero-title">學習狀態</div>
+          <div class="ef-hero-sub">WELCOME BACK / 歡迎回來</div>
+        </div>
+        <div class="ef-status">
+          <i></i> ONLINE
+        </div>
+      </div>
+
+      <div class="ef-hero-main">
+        ${ring(progress,percent+'%','DAILY')}
+        <div class="ef-hero-info">
+          <div class="ef-kicker">DAILY OBJECTIVE</div>
+          <div class="ef-big-number">${mins(sec)}<small> / 30 MIN</small></div>
+          <div class="ef-progress-track">
+            <i style="width:${percent}%"></i>
+          </div>
+          <div class="ef-muted">今日學習目標完成度</div>
+        </div>
+      </div>
+
+      <div class="ef-level-strip">
+        <div>
+          <span class="ef-kicker">ACADEMY LEVEL</span>
+          <b>LV. ${lvl()}</b>
+        </div>
+        <div>
+          <span class="ef-kicker">TOTAL EXPERIENCE</span>
+          <b>${S.xp} <small>XP</small></b>
+        </div>
+      </div>
+    </section>
+
+    ${rec}
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">PERSONAL DATA</div>
+          <h3>學習數據</h3>
+        </div>
+        <span class="ef-section-index">01 / STATUS</span>
+      </div>
+
+      <div class="ef-stat-grid">
+        <div class="ef-stat">
+          <span class="ef-stat-icon">◷</span>
+          <b>${streak()}</b>
+          <span>連續學習天數</span>
+        </div>
+        <div class="ef-stat">
+          <span class="ef-stat-icon">◴</span>
+          <b>${(totalSec()/3600).toFixed(1)}<small>h</small></b>
+          <span>累積學習時間</span>
+        </div>
+        <div class="ef-stat">
+          <span class="ef-stat-icon">↻</span>
+          <b>${due}</b>
+          <span>待複習項目</span>
+        </div>
+        <div class="ef-stat">
+          <span class="ef-stat-icon">◇</span>
+          <b>${mastered()}</b>
+          <span>已掌握單字</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">CURRICULUM PROGRESS</div>
+          <h3>課程進度</h3>
+        </div>
+        <span class="ef-section-index">02 / N5</span>
+      </div>
+
+      <div class="ef-record-panel">
+        <div class="ef-record-top">
+          <span>JLPT N5</span>
+          <b>${completed} / ${total}</b>
+        </div>
+        <div class="ef-progress-track">
+          <i style="width:${total?completed/total*100:0}%"></i>
+        </div>
+        <div class="ef-muted">已完成課程數量</div>
+      </div>
+    </section>
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">LEARNING HISTORY</div>
+          <h3>最近學習</h3>
+        </div>
+        <span class="ef-section-index">03 / RECORD</span>
+      </div>
+
+      <div class="ef-record-panel">
+        ${hist.length?hist.map((x,i)=>`
+          <div class="ef-history-row">
+            <span class="ef-history-no">0${i+1}</span>
+            <div class="ef-history-info">
+              <b>${esc(x.title)}</b>
+              <small>${esc(x.date)}</small>
+            </div>
+            <span class="ef-history-score">${x.c}/${x.t}</span>
+          </div>
+        `).join(''):'<div class="ef-empty">尚無學習紀錄</div>'}
+      </div>
+    </section>
+
+    <section class="ef-section">
+      <div class="ef-section-heading">
+        <div>
+          <div class="ef-kicker">ACTIVITY ANALYSIS</div>
+          <h3>本週學習時間</h3>
+        </div>
+        <span class="ef-section-index">04 / WEEK</span>
+      </div>
+
+      <div class="ef-chart-panel">
+        <div class="ef-chart-summary">
+          <b>${mins(lastDays(7).reduce((a,b)=>a+b[1],0))}</b>
+          <span>MINUTES / 7 DAYS</span>
+        </div>
+        ${bars(lastDays(7))}
+      </div>
+    </section>
+
+    <div class="ef-footer">
+      <span>NIHONGO ACADEMY</span>
+      <span>LEARNING SYSTEM / 2026</span>
+    </div>
+
+  </div>`;
+}
 function course(){let nr=0,nd=0,np=0;const sec=D.curriculum.map(s=>`<details><summary>${s.name}</summary>${s.units.map(u=>`<p class="mut" style="margin-top:10px"><b>${u.name}</b></p>${u.lessons.length?u.lessons.map(l=>typeof l=='string'?(np++,`<p class="mut">・${l}　<span class="tag">規劃中</span></p>`):(nr++,S.done[l.id]&&nd++,`<div class="row sp"><span>${S.done[l.id]?'✅':'📘'} ${l.title}</span>${unlocked(l.id)?`<button class="btn sm" data-act="start" data-id="${l.id}">${S.done[l.id]?'重學':'開始'}</button>`:'<span class="tag">🔒 先通過上一堂</span>'}</div>`)).join(''):(np++,'<p class="mut">・規劃中，內容尚未製作</p>')}`).join('')}</details>`).join('');
 return`<h1>課程</h1><div class="card"><p>可學課程 ${nr} 堂（完成 ${nd}）；其餘 ${np} 項為規劃中，尚未製作內容。</p><button class="btn full" data-act="kana">假名表（點擊發音）</button></div><div class="card">${sec}</div>`}
 function review(){const ids=Object.keys(S.srs),due=dueIds(),over=ids.filter(k=>S.srs[k].due<today()),weak=ids.filter(k=>S.srs[k].w>0&&S.srs[k].box<=2),ma=ids.filter(k=>S.srs[k].box>=4),done=S.rev[today()]||0;
