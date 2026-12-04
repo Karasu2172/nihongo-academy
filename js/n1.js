@@ -1,4 +1,4 @@
-// JLPT N1 curriculum draft. Keep this module out of index.html until all 24 lessons pass review.
+// JLPT N1 curriculum: 24 lessons, 12 units. Continue maintaining through curriculum-integrity checks.
 (()=>{'use strict';
 const D=window.DATA;
 const mc=(q,opts,a,why)=>({t:'mc',q,opts,a,why,form:['文法規則'],skill:'grammar'});
