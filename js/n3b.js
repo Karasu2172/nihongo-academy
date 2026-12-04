@@ -96,7 +96,7 @@ specs.forEach((s,idx)=>{
  quiz.push(mc('下列哪個說明最符合本課重點？',[summary[0],summary[1],summary[2],'所有相近句型都能在任何情況下互換'],0,'本課總結：'+summary[0]));
  quiz.forEach((q,i)=>q.form=[i<4?'文法規則':i<8?'句意理解':'活用應用']);
  const vocabPrefix='v_n3_shared_';
- D.lessons[id]={id,title:'N3 文法 '+String(idx+5).padStart(2,'0')+'：'+grammar,goals,prereq:['完成 N4；複習普通形、動詞活用與助詞。'],vocab:vocabIds,sceneTitle:'🧭 情境：'+topic,scene:sentences.map(x=>({jp:x.jp,kana:x.kana,zh:x.zh})),formTitle:topic,formNote:'本課整理句型接續、語意焦點與使用情境。相近句型可能在部分語境重疊，應依句子要表達的關係與後句語氣判斷。',forms:forms.map((f,i)=>({k:f[0],jp:f[1],kana:f[2],ro:'',zh:f[3],how:f[4],c:'c'+(i+1)})),sentences,wrong:[[pitfalls[0],forms[0][1],pitfalls[2]],[pitfalls[1],forms[1][1],pitfalls[2]],[grammar+' 的接續必須依詞性判斷',forms[2][1],pitfalls[2]]],tblTitle:topic+'整理',classes:forms.map(f=>[f[0],f[1],f[5]]),classNote:pitfalls[2],timeNote:'判斷時先確認接續，再閱讀前後句，留意說話者的立場、語氣、時間與因果關係。',extra:[],summary,quiz};
+ D.lessons[id]={id,title:'N3 文法 '+String(idx+5).padStart(2,'0')+'：'+grammar,goals,prereq:['完成 N4；複習普通形、動詞活用與助詞。'],vocab:vocabIds,sceneTitle:'🧭 情境：'+topic,scene:sentences.map(x=>({jp:x.jp,kana:x.kana,zh:x.zh})),formTitle:topic,formNote:'本課整理句型接續、語意焦點與使用情境。相近句型可能在部分語境重疊，應依句子要表達的關係與後句語氣判斷。',forms:forms.map((f,i)=>({k:f[0],jp:f[1],kana:f[2],ro:'',zh:f[3],how:f[4],c:'c'+(i+1)})),sentences,wrong:[['只根據中文翻譯選擇句型，而不確認接續','先確認詞性與文法接續，再判斷句意',pitfalls[2]],['把相近句型視為任何情況都能互換','依前後文、語氣與表達焦點判斷',pitfalls[2]],['把某一種常見用法當成唯一用法','參照本課各句型的核心功能與限制',pitfalls[2]]],tblTitle:topic+'整理',classes:forms.map(f=>[f[0],f[1],f[5]]),classNote:pitfalls[2],timeNote:'判斷時先確認接續，再閱讀前後句，留意說話者的立場、語氣、時間與因果關係。',extra:[],summary,quiz};
  lessonIds.push(id);
 });
 D.orderN3=[...Array.from({length:4},(_,i)=>'n3_'+String(i+1).padStart(2,'0')),...lessonIds];
