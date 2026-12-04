@@ -109,7 +109,7 @@ n3Ids.slice(4).forEach((id) => {
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
   assert.ok(lesson.quiz.every((question) => question.q && question.why), id + ' 有題幹或解析缺漏');
   const summaryQuestion = lesson.quiz.find((question) => question.q === '下列哪個說明最符合本課重點？');
-  assert.ok(summaryQuestion && summaryQuestion.opts[0] === lesson.summary[0], id + ' 缺少課程總結題正解');
+  assert.ok(summaryQuestion && summaryQuestion.opts[summaryQuestion.a] === lesson.summary[0], id + ' 缺少課程總結題正解');
   assert.ok(!lesson.summary.slice(1).some((item) => summaryQuestion.opts.includes(item)), id + ' 總結題不可把其他正確總結當成干擾選項');
 });
 
@@ -127,6 +127,12 @@ assert.ok(D.lessons.n3_15.forms.some((form) => form.jp === '学生のみなら�
 assert.ok(D.lessons.n3_10.forms.some((form) => form.jp === '日本語の勉強を始めたばかりです'), 'N3-10 たばかり例句應使用自然的「日本語の勉強」表達');
 assert.ok(D.lessons.n3_12.forms.some((form) => form.jp === '三日ごとに予定を確認します'), 'N3-12 ごとに例句應使用一般生活情境，不暗示藥物服用頻率');
 assert.ok(D.lessons.n3_19.forms.some((form) => form.jp === 'この方法は便利に違いない'), 'N3-19 に違いない例句應採自然主題句');
+const generatedN3Lessons = n3Ids.slice(4).map((id) => D.lessons[id]);
+assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.slice(0, 4).some((question) => question.a !== 0)), 'N3 後 20 堂選擇題不可全部固定第一個選項為正解');
+assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.slice(8, 10).some((question) => question.a !== 0)), 'N3 後 20 堂聽力題不可全部固定第一個選項為正解');
+assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz[13].a !== 0), 'N3 後 20 堂總結題不可全部固定第一個選項為正解');
+assert.ok(generatedN3Lessons.some((lesson) => lesson.quiz.filter((question) => question.t === 'tf' && question.a === true).length >= 2), 'N3 是非題答案分布不可一律只有一題為正確');
+
 const n3IntegratedReading = D.lessons.n3_24.reading;
 assert.ok(n3IntegratedReading && n3IntegratedReading.jp && n3IntegratedReading.kana && n3IntegratedReading.zh, 'N3-24 必須提供完整日文、假名與中文短文');
 assert.ok(!Array.from(n3IntegratedReading.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), 'N3-24 閱讀短文假名欄不可混入漢字');
