@@ -84,6 +84,8 @@ assert.ok(shikaTimeQuestion && shikaTimeQuestion.opts[shikaTimeQuestion.a] === '
 
 const invalidDistractorRegressions = [
   ['g08', '田中さんは来ます'],
+  ['g08', '私が学生です（單純自我介紹）'],
+  ['g09', '駅まで学校から歩きます'],
   ['g11', 'これは何円ですか'],
   ['g23', '忙しいですから'],
   ['n4_03', '日本語を話せます'],
