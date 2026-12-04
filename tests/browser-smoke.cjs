@@ -212,12 +212,12 @@ async function main() {
     const cache = await caches.open('nihongo-v27');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v26'),
+      versionPresent: names.includes('nihongo-v27'),
       requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應保留上一版 nihongo-v26 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立目前的 nihongo-v27 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
