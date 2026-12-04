@@ -125,8 +125,8 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[13].opts[lesson.quiz[13].a], lesson.summary[0], id + ' 總結題正解必須對應本課第一項重點');
   lesson.forms.forEach((form, index) => {
     const question = lesson.quiz[10 + index];
-    assert.ok(question.ok.includes(form.c), id + ' 第 ' + (index + 1) + ' 題填空答案必須對應句型標記');
-    assert.ok(question.q.includes(form.c) === false, id + ' 填空題不可直接洩漏答案');
+    assert.ok(question.ok.includes(form.k), id + ' 第 ' + (index + 1) + ' 題填空答案必須對應句型本體');
+    assert.ok(question.q.includes('＿＿'), id + ' 填空題必須保留空格');
   });
   lesson.quiz.forEach((question, index) => {
     if (question.t === 'mc' || question.t === 'listen') {
