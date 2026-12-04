@@ -71,8 +71,8 @@ async function main() {
   assert.deepEqual(homeProgress, [
     { level: 'beginner', value: '0 / 15' },
     { level: 'n5', value: '0 / 22' },
-    { level: 'n4', value: '0 / 30' },
-    { level: 'overall', value: '0 / 67' }
+    { level: 'n4', value: '0 / 35' },
+    { level: 'overall', value: '0 / 72' }
   ], '首頁應分開顯示入門、N5、N4 與整體課程進度');
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   const courseOverview = await page.locator('#app').innerText();
@@ -212,12 +212,12 @@ async function main() {
     const cache = await caches.open('nihongo-v29');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v28'),
+      versionPresent: names.includes('nihongo-v29'),
       requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立目前的 nihongo-v28 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立目前的 nihongo-v29 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
