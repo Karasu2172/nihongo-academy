@@ -414,8 +414,104 @@ function course(){
     </div>`;
 }
 
-function review(){const ids=Object.keys(S.srs),due=dueIds(),over=ids.filter(k=>S.srs[k].due<today()),weak=ids.filter(k=>S.srs[k].w>0&&S.srs[k].box<=2),ma=ids.filter(k=>S.srs[k].box>=4),done=S.rev[today()]||0;
-return`<h1>複習</h1><div class="grid2"><div class="card stat"><b>${due.length}</b>今日到期</div><div class="card stat"><b>${over.length}</b>逾期</div><div class="card stat"><b>${weak.length}</b>待加強</div><div class="card stat"><b>${ma.length}</b>已掌握</div></div><div class="card"><p>今日已複習 ${done} 題；完成率 ${done+due.length?Math.round(done/(done+due.length)*100):0}%</p><div class="row"><div class="bar"><i style="width:${done+due.length?done/(done+due.length)*100:0}%"></i></div></div></div>${due.length?`<button class="btn full" data-act="review">開始複習（最多 15 題）</button>`:'<div class="card"><p>目前沒有到期項目。完成課程後單字與錯題會自動排程。</p></div>'}<p class="mut">間隔：當天→1→3→7→14→30 天；答錯退回並於當天再出現。</p>`}
+
+function review(){
+  const ids=Object.keys(S.srs),
+  due=dueIds(),
+  over=ids.filter(k=>S.srs[k].due<today()),
+  weak=ids.filter(k=>S.srs[k].w>0&&S.srs[k].box<=2),
+  ma=ids.filter(k=>S.srs[k].box>=4),
+  done=S.rev[today()]||0,
+  total=done+due.length,
+  pct=total?Math.round(done/total*100):0;
+
+  return`
+  <div class="ef-review">
+    <header class="ef-review-header">
+      <div class="ef-kicker">LEARNING OPERATIONS / 02</div>
+      <div class="ef-review-heading">
+        <div>
+          <h1>複習中心</h1>
+          <p>整理記憶，穩定累積你的日語能力。</p>
+        </div>
+        <div class="ef-review-index">02<span>/04</span></div>
+      </div>
+      <div class="ef-review-line"></div>
+    </header>
+
+    <section class="ef-review-main">
+      <div class="ef-kicker">TODAY'S OVERVIEW</div>
+      <div class="ef-review-overview">
+        <div class="ef-review-total">
+          <strong>${due.length}</strong>
+          <span>待複習項目</span>
+        </div>
+        <div class="ef-review-progress">
+          <div class="ef-review-progress-head">
+            <span>今日複習進度</span>
+            <strong>${pct}%</strong>
+          </div>
+          <div class="ef-review-track">
+            <i style="width:${pct}%"></i>
+          </div>
+          <div class="ef-review-progress-foot">
+            <span>已完成 ${done} 題</span>
+            <span>剩餘 ${due.length} 題</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ef-review-stats">
+      <div class="ef-review-stat">
+        <span class="ef-review-stat-label">OVERDUE / 逾期</span>
+        <strong>${over.length}</strong>
+        <span class="ef-review-stat-note">需要優先處理</span>
+      </div>
+      <div class="ef-review-stat">
+        <span class="ef-review-stat-label">WEAK / 待加強</span>
+        <strong>${weak.length}</strong>
+        <span class="ef-review-stat-note">尚未穩定掌握</span>
+      </div>
+      <div class="ef-review-stat">
+        <span class="ef-review-stat-label">MASTERED / 已掌握</span>
+        <strong>${ma.length}</strong>
+        <span class="ef-review-stat-note">記憶程度較穩定</span>
+      </div>
+    </section>
+
+    <section class="ef-review-action">
+      <div class="ef-kicker">TRAINING SESSION</div>
+      <div class="ef-review-action-title">
+        <div>
+          <h2>今日記憶訓練</h2>
+          <p>${due.length?'準備好檢查今天的記憶成果了嗎？':'目前沒有需要複習的項目。'}</p>
+        </div>
+        <span class="ef-review-action-mark">R.</span>
+      </div>
+      ${due.length
+        ?`<button class="btn full ef-review-start" data-act="review">開始複習 <span>→</span></button>
+          <div class="ef-review-limit">SESSION LIMIT / 最多 15 題</div>`
+        :`<div class="ef-review-empty">目前沒有到期項目。完成課程後，單字與錯題會自動排程。</div>`
+      }
+    </section>
+
+    <section class="ef-review-rule">
+      <div class="ef-kicker">SPACED REPETITION SYSTEM</div>
+      <h3>記憶間隔機制</h3>
+      <div class="ef-review-intervals">
+        <span>當天</span><i>→</i>
+        <span>1 天</span><i>→</i>
+        <span>3 天</span><i>→</i>
+        <span>7 天</span><i>→</i>
+        <span>14 天</span><i>→</i>
+        <span>30 天</span>
+      </div>
+      <p>答錯的項目會退回較低階段，並於當天再次出現。</p>
+    </section>
+  </div>`;
+}
+
 function challenge(){const sc=D.scene;return`<h1>挑戰</h1>
 <div class="card"><h3>片假名速讀</h3><p class="mut">10 題，最佳：${S.best.kata==null?'—':S.best.kata+'/10'}</p><button class="btn full" data-act="kana10" data-s="k">開始</button></div>
 <div class="card"><h3>平假名速讀</h3><p class="mut">最佳：${S.best.hira==null?'—':S.best.hira+'/10'}</p><button class="btn full" data-act="kana10" data-s="h">開始</button></div>
