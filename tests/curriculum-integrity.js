@@ -117,6 +117,17 @@ n1Ids.forEach((id) => {
   assert.ok(lesson.summary.length >= 3, id + ' 課程總結不足');
   assert.ok(lesson.quiz.every((question) => question && question.q && question.why && question.form && question.form.length), id + ' 每題都必須有題幹、解析與考核分類');
   assert.ok(lesson.quiz.every((question) => ['mc', 'tf', 'listen', 'input', 'match'].includes(question.t)), id + ' 含有未支援的測驗題型');
+  assert.equal(lesson.quiz[0].opts[lesson.quiz[0].a], lesson.forms[0].zh, id + ' 第一題正解必須對應第一組句型翻譯');
+  assert.equal(lesson.quiz[1].opts[lesson.quiz[1].a], lesson.forms[1].zh, id + ' 第二題正解必須對應第二組句型翻譯');
+  assert.equal(lesson.quiz[2].opts[lesson.quiz[2].a], lesson.classes[0][2], id + ' 第三題正解必須對應第一組句型功能');
+  assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
+  assert.deepEqual(Array.from(lesson.quiz[12].pairs, (pair) => Array.from(pair)), Array.from(lesson.classes, (row) => [row[0], row[2]]), id + ' 配對題必須對應本課全部核心句型');
+  assert.equal(lesson.quiz[13].opts[lesson.quiz[13].a], lesson.summary[0], id + ' 總結題正解必須對應本課第一項重點');
+  lesson.forms.forEach((form, index) => {
+    const question = lesson.quiz[10 + index];
+    assert.ok(question.ok.includes(form.c), id + ' 第 ' + (index + 1) + ' 題填空答案必須對應句型標記');
+    assert.ok(question.q.includes(form.c) === false, id + ' 填空題不可直接洩漏答案');
+  });
   lesson.quiz.forEach((question, index) => {
     if (question.t === 'mc' || question.t === 'listen') {
       assert.ok(Array.isArray(question.opts) && question.opts.length >= 2, id + ' 第 ' + (index + 1) + ' 題選項不足');
