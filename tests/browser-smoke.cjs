@@ -67,8 +67,10 @@ async function main() {
   await page.locator('#app').waitFor();
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+  assert.equal(await page.locator('button[data-act="start"][data-id="b01"]').count(), 1, '入門課程應可獨立開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g01"]').count(), 1, 'G01 應可開始');
   assert.equal(await page.locator('button[data-act="start"][data-id="g02"]').count(), 0, '未通過 G01 前 G02 不應解鎖');
+  assert.equal(await page.locator('button[data-act="start"][data-id="n4_01"]').count(), 0, '完成 N5 前 N4 不應解鎖');
 
   // Use isolated browser storage populated only with test data; never read or alter a learner's real device.
   const seed = {
