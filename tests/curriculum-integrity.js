@@ -112,6 +112,7 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.scene.length, 4, id + ' 應有四句情境對話');
   assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
   assert.ok(lesson.wrong.length >= 3, id + ' 常見錯誤示範不足');
+  assert.equal(new Set(lesson.wrong.map((row) => row[0])).size, lesson.wrong.length, id + ' 常見錯誤示範不可重複');
   assert.ok(lesson.classes.length >= 3, id + ' 規則整理不足');
   assert.ok(lesson.summary.length >= 3, id + ' 課程總結不足');
   assert.ok(lesson.quiz.every((question) => question && question.q && question.why && question.form && question.form.length), id + ' 每題都必須有題幹、解析與考核分類');
