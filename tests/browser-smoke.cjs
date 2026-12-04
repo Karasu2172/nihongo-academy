@@ -157,15 +157,15 @@ async function main() {
   await pwaPage.evaluate(() => navigator.serviceWorker.ready);
   const cacheReport = await pwaPage.evaluate(async () => {
     const names = await caches.keys();
-    const cache = await caches.open('nihongo-v17');
+    const cache = await caches.open('nihongo-v19');
     const keys = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return {
-      versionPresent: names.includes('nihongo-v17'),
+      versionPresent: names.includes('nihongo-v19'),
       requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/basics.js', 'js/app.js'],
       cachedAssets: keys
     };
   });
-  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v17 快取');
+  assert.equal(cacheReport.versionPresent, true, 'Service Worker 應建立 nihongo-v19 快取');
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
