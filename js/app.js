@@ -512,12 +512,137 @@ function review(){
   </div>`;
 }
 
-function challenge(){const sc=D.scene;return`<h1>挑戰</h1>
-<div class="card"><h3>片假名速讀</h3><p class="mut">10 題，最佳：${S.best.kata==null?'—':S.best.kata+'/10'}</p><button class="btn full" data-act="kana10" data-s="k">開始</button></div>
-<div class="card"><h3>平假名速讀</h3><p class="mut">最佳：${S.best.hira==null?'—':S.best.hira+'/10'}</p><button class="btn full" data-act="kana10" data-s="h">開始</button></div>
-<div class="card"><h3>聽力挑戰</h3><p class="mut">聽單字選意思，5 題（使用你已學過的單字）。最佳：${S.best.listen==null?'—':S.best.listen+'/5'}</p><button class="btn full" data-act="listen5">開始</button></div>
-<div class="card"><h3>實戰日語：${sc.title}</h3><button class="btn full" data-act="scene">進入情境</button><p class="mut">其餘 14 種情境尚未製作。</p></div>
-<div class="card"><h3>每週 Boss</h3><p class="mut">尚未製作。規劃：無中文理解短文、聽懂日常對話、自我介紹輸出、遊戲對話理解。</p></div>`}
+
+function challenge(){
+  const sc=D.scene;
+  return`
+  <div class="ef-challenge">
+    <header class="ef-challenge-header">
+      <div class="ef-kicker">TRAINING FACILITY / 03</div>
+      <div class="ef-challenge-heading">
+        <div>
+          <h1>實戰訓練</h1>
+          <p>透過測驗與情境演練，檢驗你的日語能力。</p>
+        </div>
+        <div class="ef-challenge-index">03<span>/04</span></div>
+      </div>
+      <div class="ef-challenge-line"></div>
+    </header>
+
+    <section class="ef-challenge-intro">
+      <div class="ef-kicker">AVAILABLE OPERATIONS</div>
+      <h2>訓練項目</h2>
+      <p>選擇一項訓練，開始今天的實戰測試。</p>
+    </section>
+
+    <section class="ef-challenge-list">
+      <article class="ef-challenge-card">
+        <div class="ef-challenge-card-top">
+          <span class="ef-challenge-no">01</span>
+          <span class="ef-challenge-type">KATAKANA / READING</span>
+          <span class="ef-challenge-status">AVAILABLE</span>
+        </div>
+        <div class="ef-challenge-card-body">
+          <div>
+            <h3>片假名速讀</h3>
+            <p>辨識片假名，測試你的反應與熟悉程度。</p>
+          </div>
+          <div class="ef-challenge-best">
+            <span>PERSONAL BEST</span>
+            <strong>${S.best.kata==null?'—':S.best.kata+'/10'}</strong>
+          </div>
+        </div>
+        <div class="ef-challenge-card-bottom">
+          <span>10 QUESTIONS / 10 題</span>
+          <button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button>
+        </div>
+      </article>
+
+      <article class="ef-challenge-card">
+        <div class="ef-challenge-card-top">
+          <span class="ef-challenge-no">02</span>
+          <span class="ef-challenge-type">HIRAGANA / READING</span>
+          <span class="ef-challenge-status">AVAILABLE</span>
+        </div>
+        <div class="ef-challenge-card-body">
+          <div>
+            <h3>平假名速讀</h3>
+            <p>強化平假名辨識，建立閱讀基礎。</p>
+          </div>
+          <div class="ef-challenge-best">
+            <span>PERSONAL BEST</span>
+            <strong>${S.best.hira==null?'—':S.best.hira+'/10'}</strong>
+          </div>
+        </div>
+        <div class="ef-challenge-card-bottom">
+          <span>10 QUESTIONS / 10 題</span>
+          <button class="btn" data-act="kana10" data-s="h">開始訓練 <b>→</b></button>
+        </div>
+      </article>
+
+      <article class="ef-challenge-card">
+        <div class="ef-challenge-card-top">
+          <span class="ef-challenge-no">03</span>
+          <span class="ef-challenge-type">AUDIO / LISTENING</span>
+          <span class="ef-challenge-status">AVAILABLE</span>
+        </div>
+        <div class="ef-challenge-card-body">
+          <div>
+            <h3>聽力挑戰</h3>
+            <p>聆聽已學過的單字，選出正確意思。</p>
+          </div>
+          <div class="ef-challenge-best">
+            <span>PERSONAL BEST</span>
+            <strong>${S.best.listen==null?'—':S.best.listen+'/5'}</strong>
+          </div>
+        </div>
+        <div class="ef-challenge-card-bottom">
+          <span>5 QUESTIONS / 5 題</span>
+          <button class="btn" data-act="listen5">開始訓練 <b>→</b></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="ef-challenge-scene">
+      <div class="ef-kicker">FIELD SIMULATION / 04</div>
+      <div class="ef-challenge-scene-heading">
+        <div>
+          <h2>實戰日語</h2>
+          <p>在模擬情境中運用學過的日語。</p>
+        </div>
+        <span class="ef-challenge-scene-mark">SC.</span>
+      </div>
+      <div class="ef-challenge-scene-panel">
+        <span>ACTIVE SCENARIO</span>
+        <strong>${sc.title}</strong>
+        <button class="btn full" data-act="scene">進入情境 <b>→</b></button>
+      </div>
+      <p class="ef-challenge-note">目前提供 1 種情境，其餘 14 種尚未製作。</p>
+    </section>
+
+    <section class="ef-challenge-boss">
+      <div class="ef-challenge-boss-top">
+        <div class="ef-kicker">WEEKLY SPECIAL OPERATION</div>
+        <span>COMING SOON</span>
+      </div>
+      <div class="ef-challenge-boss-title">
+        <div>
+          <h2>每週 Boss</h2>
+          <p>綜合日語能力特別測試</p>
+        </div>
+        <strong>?</strong>
+      </div>
+      <div class="ef-challenge-boss-list">
+        <span>01 / 閱讀理解</span>
+        <span>02 / 日常聽力</span>
+        <span>03 / 自我介紹</span>
+        <span>04 / 遊戲對話</span>
+      </div>
+      <div class="ef-challenge-boss-foot">UNDER DEVELOPMENT / 尚未開放</div>
+    </section>
+  </div>`;
+}
+
 const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5（尚未開放）',()=>false],['listen','完成第一次聽力挑戰',()=>S.best.listen!=null]];
 function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
 function profile(){const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};let tc=0,tt=0;Object.values(S.stats).forEach(s=>{tc+=s.c;tt+=s.t});
