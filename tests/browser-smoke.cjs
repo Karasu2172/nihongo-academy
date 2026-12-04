@@ -270,7 +270,7 @@ async function main() {
 
   console.log('Browser smoke test: PASS');
   console.log('Viewports: 390 × 844 mobile emulation and 1365 × 900 desktop Chromium (not iPhone Safari)');
-  console.log('Lessons opened and completed: 99');
+  console.log('Lessons opened and completed: 147');
   console.log('Quiz questions answered through UI: ' + totalQuestions);
   console.log('Unlocking, five lesson stages, all quiz types, grading, XP, achievements, LocalStorage persistence, mobile/desktop overflow and PWA offline shell: PASS');
 }
