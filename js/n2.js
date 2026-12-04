@@ -339,14 +339,39 @@ quiz:[
 ]
 }
 ];
-const buildN2Spec=(id,title,topic,goal,vocab,forms,scene,sentences,wrong,classes,summary,quiz)=>({
- id,title,topic,goal,
- vocab:vocab.map((v,i)=>['v_'+id+'_0'+(i+1),...v]),
- forms:forms.map((f,i)=>[...f,'c'+(i+1)]),
- scene:scene.map(x=>[x[0],x[1],x[2]]),
- sentences:sentences.map(x=>[x[0],x[1],x[2],[['前半句','背景／前提','r-time'],['核心部分','句型所表達的重點','r-obj'],['句尾','主要述語','r-verb']]]),
- wrong,classes,summary,quiz
-});
+const splitN2Sentence=(sentence,forms)=>{
+ const candidates=forms.map(f=>String(f[4]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+ for(const token of candidates){
+  const at=sentence.indexOf(token);
+  if(at<0)continue;
+  const parts=[];
+  if(at>0)parts.push([sentence.slice(0,at),'句型前置內容','r-time']);
+  parts.push([token,'本課核心句型','r-obj']);
+  if(at+token.length<sentence.length)parts.push([sentence.slice(at+token.length),'句型後續內容','r-verb']);
+  return parts;
+ }
+ return [[sentence,'完整例句','r-verb']];
+};
+const makeN2Listen=(id,forms,index)=>{
+ const options=forms.map(f=>f[3]).filter((value,i,all)=>value&&all.indexOf(value)===i);
+ const correct=forms[index][3];
+ const shift=(Number(id.slice(-2))+index)%options.length;
+ const rotated=options.slice(shift).concat(options.slice(0,shift));
+ return ['listen',forms[index][2],rotated,rotated.indexOf(correct),'聽取本課句型例句，確認假名讀音與中文語意。'];
+};
+const buildN2Spec=(id,title,topic,goal,vocab,forms,scene,sentences,wrong,classes,summary,quiz)=>{
+ const normalizedQuiz=quiz.map(row=>row.slice());
+ normalizedQuiz[8]=makeN2Listen(id,forms,0);
+ normalizedQuiz[9]=makeN2Listen(id,forms,1);
+ return {
+  id,title,topic,goal,
+  vocab:vocab.map((v,i)=>['v_'+id+'_0'+(i+1),...v]),
+  forms:forms.map((f,i)=>[...f,'c'+(i+1)]),
+  scene:scene.map(x=>[x[0],x[1],x[2]]),
+  sentences:sentences.map(x=>[x[0],x[1],x[2],splitN2Sentence(x[0],forms)]),
+  wrong,classes,summary,quiz:normalizedQuiz
+ };
+};
 specs.push(
 buildN2Spec('n2_13','N2 文法 13：～に先立って／～に先駆けて','事前準備與領先實施',
 ['用に先立って表達重要行動前先完成的準備','用に先駆けて表達比其他人或團體更早採取行動','辨識正式書面語境中的時間先後關係'],
@@ -401,7 +426,17 @@ const listen=(say,opts,a,why)=>({t:'listen',q:'聽音，選出正確意思',say,
 const input=(q,ok,why)=>({t:'input',q,ok,why,form:['活用應用'],skill:'output'});
 const match=(q,pairs,why)=>({t:'match',q,pairs,why,form:['活用應用'],skill:'vocab',tag:'vocab'});
 specs.forEach(s=>{
- const quiz=s.quiz;
+ const quiz=s.quiz.map((row,index)=>{
+  const copy=row.slice();
+  if((copy[0]==='mc'||copy[0]==='listen')&&Array.isArray(copy[2])&&Number.isInteger(copy[3])&&copy[3]>=0&&copy[3]<copy[2].length&&copy[2].length>1){
+   const options=copy[2].slice();
+   const correct=options[copy[3]];
+   const shift=(Number(s.id.slice(-2))+index)%options.length;
+   copy[2]=options.slice(shift).concat(options.slice(0,shift));
+   copy[3]=copy[2].indexOf(correct);
+  }
+  return copy;
+ });
  const vocab=s.vocab.map(v=>v[0]);
  s.vocab.forEach(v=>{if(!D.vocab.some(x=>x.id===v[0]))D.vocab.push({id:v[0],jp:v[1],kana:v[2],ro:'',zh:v[3],cat:v[4],ex:v[5],exzh:v[6]});});
  const [m1,m2,m3,m4,t1,t2,t3,t4,l1,l2,i1,i2,ma,sum]=quiz;
