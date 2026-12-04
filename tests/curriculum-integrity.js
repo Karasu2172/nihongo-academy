@@ -173,6 +173,7 @@ n2Ids.forEach((id) => {
   assert.equal(lesson.vocab.length, 5, id + ' 應有五個專屬單字');
   assert.ok(lesson.quiz.every(q => q.q && q.why), id + ' 題目需有題幹與解析');
   assert.ok(lesson.wrong.every((row) => row[0] !== row[1]), id + ' 錯誤示範不可把正確句子標成錯誤');
+  assert.equal(lesson.wrongTitle, '易混淆用法辨析', id + ' 應以易混淆用法辨析呈現語用對比與真正錯誤');
 });
 const generatedN2Ids = n2Ids.slice(12);
 generatedN2Ids.forEach((id) => {

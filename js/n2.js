@@ -524,7 +524,7 @@ specs.forEach(s=>{
  ];
  const forms=s.forms.map(f=>({k:f[0],jp:f[1],kana:f[2],ro:'',zh:f[3],how:f[4],c:f[5]}));
  const sentences=s.sentences.map(x=>({jp:x[0],kana:x[1],ro:'',zh:x[2],parts:x[3]}));
- D.lessons[s.id]={id:s.id,title:s.title,goals:s.goal,prereq:['完成 N3 全部課程；熟悉普通形、名詞修飾與常見複合句型。'],vocab,sceneTitle:'N2 實務語境：'+s.topic,scene:s.scene.map(x=>({jp:x[0],kana:x[1],zh:x[2]})),formTitle:s.topic,formNote:s.note,forms,sentences,wrong:s.wrong,tblTitle:'核心句型辨析',classes:s.classes,classNote:s.note,timeNote:'本課為 N2 進階文法。請先確認接續形式，再依語境判斷語意焦點與語體。',extra:[],summary:s.summary,quiz:q};
+ D.lessons[s.id]={id:s.id,title:s.title,goals:s.goal,prereq:['完成 N3 全部課程；熟悉普通形、名詞修飾與常見複合句型。'],vocab,sceneTitle:'N2 實務語境：'+s.topic,scene:s.scene.map(x=>({jp:x[0],kana:x[1],zh:x[2]})),formTitle:s.topic,formNote:s.note,forms,sentences,wrong:s.wrong,wrongTitle:'易混淆用法辨析',tblTitle:'核心句型辨析',classes:s.classes,classNote:s.note,timeNote:'本課為 N2 進階文法。請先確認接續形式，再依語境判斷語意焦點與語體。',extra:[],summary:s.summary,quiz:q};
 });
 D.orderN2=specs.map(s=>s.id);
 const n2Section=D.curriculum.find(s=>s.name==='JLPT N2');
