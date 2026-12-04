@@ -162,12 +162,12 @@ generatedN3Lessons.forEach((lesson) => {
     assert.equal(question.t, 'listen', lesson.id + ' 聽力題型索引錯誤');
     assert.equal(question.say, lesson.forms[formIndex].kana, lesson.id + ' 聽力音檔文字必須對應本課假名');
     assert.equal(question.opts[question.a], lesson.forms[formIndex].zh, lesson.id + ' 聽力正解必須對應例句翻譯');
-    const input = lesson.quiz[6 + formIndex];
+    const input = lesson.quiz[10 + formIndex];
     assert.equal(input.t, 'input', lesson.id + ' 造句題型索引錯誤');
     assert.ok(input.ok.includes(lesson.forms[formIndex].jp), lesson.id + ' 造句題可接受答案必須包含本課示範句');
   });
   assert.equal(
-    JSON.stringify(lesson.quiz[10].pairs),
+    JSON.stringify(lesson.quiz[12].pairs),
     JSON.stringify(lesson.forms.map((form, index) => [form.k, lesson.classes[index][2]])),
     lesson.id + ' 配對題必須完整對應四組文法功能'
   );
