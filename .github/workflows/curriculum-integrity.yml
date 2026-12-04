@@ -21,3 +21,11 @@ jobs:
           node-version: 20
       - name: Validate curriculum data and quizzes
         run: node tests/curriculum-integrity.js
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local web server
+        run: python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/nihongo-http.log 2>&1 &
+      - name: Run browser smoke test
+        run: node tests/browser-smoke.cjs
