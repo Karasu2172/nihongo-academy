@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+'use strict';
+
+// Browser-independent integrity checks for Nihongo Academy lesson data.
+// Run from the repository root: node tests/curriculum-integrity.js
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const sandbox = {};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+
+[
+  'js/data.js',
+  'js/n5b.js',
+  'js/n5c.js',
+  'js/n5d.js',
+  'js/basics.js'
+].forEach((file) => {
+  const source = fs.readFileSync(path.join(root, file), 'utf8');
+  vm.runInContext(source, sandbox, { filename: file });
+});
+
+const D = sandbox.DATA;
+assert.ok(D && D.lessons && D.curriculum, 'DATA、lessons 或 curriculum 未正確載入');
+
+const lessonIds = Object.keys(D.lessons);
+const beginnerIds = Array.from({ length: 15 }, (_, i) => 'b' + String(i + 1).padStart(2, '0'));
+const n5Ids = Array.from({ length: 22 }, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
+
+assert.equal(lessonIds.length, 37, '課程總數應為 37 堂');
+assert.deepEqual(Array.from(D.order), n5Ids, 'N5 D.order 必須維持 G01～G22');
+beginnerIds.forEach((id) => assert.ok(D.lessons[id], '缺少入門課程 ' + id));
+n5Ids.forEach((id) => assert.ok(D.lessons[id], '缺少 N5 課程 ' + id));
+
+const curriculumIds = [];
+D.curriculum.forEach((section) => {
+  assert.ok(Array.isArray(section.units), '課程區段缺少 units：' + section.name);
+  section.units.forEach((unit) => {
+    assert.ok(Array.isArray(unit.lessons), '課程單元缺少 lessons：' + unit.name);
+    unit.lessons.forEach((item) => {
+      if (typeof item === 'string') return;
+      assert.ok(item && item.id && D.lessons[item.id], '課程目錄引用不存在的課程');
+      curriculumIds.push(item.id);
+    });
+  });
+});
+assert.equal(new Set(curriculumIds).size, curriculumIds.length, '課程目錄有重複課程');
+assert.deepEqual(
+  [...curriculumIds].sort(),
+  [...lessonIds].sort(),
+  '課程目錄與實際課程資料不一致'
+);
+
+const vocabIds = new Set(D.vocab.map((item) => item.id));
+const supportedTypes = new Set(['mc', 'listen', 'tf', 'multi', 'input', 'order', 'match']);
+const questionCounts = { beginner: 0, n5: 0, total: 0 };
+
+function normalize(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .replace(/[\\s、。，．,.！？!?　]/g, '')
+    .toLowerCase();
+}
+
+function sameMultiset(a, b) {
+  if (a.length !== b.length) return false;
+  const counts = new Map();
+  a.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+  for (const value of b) {
+    const count = counts.get(value) || 0;
+    if (!count) return false;
+    counts.set(value, count - 1);
+  }
+  return [...counts.values()].every((count) => count === 0);
+}
+
+for (const lesson of Object.values(D.lessons)) {
+  assert.ok(Array.isArray(lesson.quiz) && lesson.quiz.length > 0, lesson.id + ' 缺少測驗');
+  assert.ok(Array.isArray(lesson.vocab), lesson.id + ' 缺少 vocab 陣列');
+  lesson.vocab.forEach((id) => assert.ok(vocabIds.has(id), lesson.id + ' 引用不存在的單字：' + id));
+  (lesson.sentences || []).forEach((sentence, i) => {
+    assert.ok(sentence.jp && sentence.kana && sentence.zh, lesson.id + ' 例句 ' + (i + 1) + ' 缺少日文、假名或翻譯');
+  });
+
+  const categories = new Map();
+  lesson.quiz.forEach((q, index) => {
+    const label = lesson.id + ' 第 ' + (index + 1) + ' 題';
+    assert.ok(supportedTypes.has(q.t), label + ' 使用不支援的題型：' + q.t);
+    assert.ok(q.q && q.why, label + ' 缺少題幹或解析');
+    assert.ok(Array.isArray(q.form) && q.form.length, label + ' 缺少考核分類');
+    q.form.forEach((category) => categories.set(category, (categories.get(category) || 0) + 1));
+
+    if (q.t === 'mc' || q.t === 'listen') {
+      assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' 缺少選項');
+      q.opts.forEach((option) => assert.ok(typeof option === 'string' && option.trim(), label + ' 有空白選項'));
+      assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length, label + ' 答案索引無效');
+      const normalizedOptions = q.opts.map(normalize);
+      assert.equal(new Set(normalizedOptions).size, normalizedOptions.length, label + ' 有重複選項');
+    } else if (q.t === 'tf') {
+      assert.equal(typeof q.a, 'boolean', label + ' 是非題答案必須是 boolean');
+    } else if (q.t === 'multi') {
+      assert.ok(Array.isArray(q.opts) && q.opts.length >= 2, label + ' 多選題缺少選項');
+      assert.ok(Array.isArray(q.a) && q.a.length > 0, label + ' 多選題缺少答案');
+      assert.equal(new Set(q.a).size, q.a.length, label + ' 多選答案索引重複');
+      q.a.forEach((answer) => assert.ok(Number.isInteger(answer) && answer >= 0 && answer < q.opts.length, label + ' 多選答案索引無效'));
+    } else if (q.t === 'input') {
+      assert.ok(Array.isArray(q.ok) && q.ok.length > 0, label + ' 缺少可接受答案');
+      q.ok.forEach((answer) => assert.ok(typeof answer === 'string' && normalize(answer), label + ' 有空白可接受答案'));
+      const normalized = q.ok.map(normalize);
+      assert.equal(new Set(normalized).size, normalized.length, label + ' 有正規化後重複的可接受答案');
+    } else if (q.t === 'order') {
+      assert.ok(Array.isArray(q.tiles) && Array.isArray(q.a), label + ' 排列題資料格式錯誤');
+      assert.ok(q.tiles.every((tile) => typeof tile === 'string' && tile.trim()), label + ' 排列題有空白字塊');
+      assert.ok(sameMultiset(q.tiles, q.a), label + ' 正解與可用字塊不一致');
+      (q.alts || []).forEach((alt) => assert.ok(sameMultiset(q.tiles, alt), label + ' 合理替代答案與字塊不一致'));
+    } else if (q.t === 'match') {
+      assert.ok(Array.isArray(q.pairs) && q.pairs.length >= 2, label + ' 配對題資料不足');
+      q.pairs.forEach((pair) => {
+        assert.ok(Array.isArray(pair) && pair.length === 2, label + ' 配對項目格式錯誤');
+        pair.forEach((value) => assert.ok(typeof value === 'string' && value.trim(), label + ' 配對項目為空'));
+      });
+    }
+  });
+
+  categories.forEach((count, category) => {
+    assert.ok(count >= 2, lesson.id + ' 考核分類「' + category + '」少於兩題');
+  });
+
+  questionCounts.total += lesson.quiz.length;
+  if (lesson.id.startsWith('b')) questionCounts.beginner += lesson.quiz.length;
+  if (lesson.id.startsWith('g')) questionCounts.n5 += lesson.quiz.length;
+}
+
+assert.equal(questionCounts.beginner, 150, '入門測驗題數應為 150 題');
+assert.equal(questionCounts.n5, 302, 'N5 測驗題數應為 302 題');
+assert.equal(questionCounts.total, 452, '總測驗題數應為 452 題');
+
+console.log('Nihongo Academy curriculum integrity: PASS');
+console.log('Lessons: 37 (beginner 15, N5 22)');
+console.log('Quiz items: 452 (beginner 150, N5 302)');
+console.log('All course references, vocabulary links, question structures, answer keys, explanations and category minimums: PASS');
