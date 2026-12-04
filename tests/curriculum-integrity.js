@@ -114,6 +114,23 @@ n1Ids.forEach((id) => {
   assert.ok(lesson.wrong.length >= 3, id + ' 常見錯誤示範不足');
   assert.ok(lesson.classes.length >= 3, id + ' 規則整理不足');
   assert.ok(lesson.summary.length >= 3, id + ' 課程總結不足');
+  assert.ok(lesson.quiz.every((question) => question && question.q && question.why && question.form && question.form.length), id + ' 每題都必須有題幹、解析與考核分類');
+  assert.ok(lesson.quiz.every((question) => ['mc', 'tf', 'listen', 'input', 'match'].includes(question.t)), id + ' 含有未支援的測驗題型');
+  lesson.quiz.forEach((question, index) => {
+    if (question.t === 'mc' || question.t === 'listen') {
+      assert.ok(Array.isArray(question.opts) && question.opts.length >= 2, id + ' 第 ' + (index + 1) + ' 題選項不足');
+      assert.equal(new Set(question.opts).size, question.opts.length, id + ' 第 ' + (index + 1) + ' 題不可有重複選項');
+      assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, id + ' 第 ' + (index + 1) + ' 題正解索引無效');
+    }
+    if (question.t === 'input') {
+      assert.ok(Array.isArray(question.ok) && question.ok.length > 0, id + ' 第 ' + (index + 1) + ' 題缺少可接受答案');
+      assert.ok(question.q.includes('＿＿'), id + ' 第 ' + (index + 1) + ' 題必須明確顯示填空位置');
+    }
+    if (question.t === 'match') {
+      assert.ok(Array.isArray(question.pairs) && question.pairs.length >= 3, id + ' 配對題資料不足');
+      assert.equal(new Set(question.pairs.map((pair) => pair[1])).size, question.pairs.length, id + ' 配對題右側答案不可重複');
+    }
+  });
   const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
   lesson.scene.forEach((line, index) => assert.ok(noKanji(line.kana), id + ' 情境 ' + (index + 1) + ' 假名欄不可混入漢字'));
   lesson.forms.forEach((form, index) => assert.ok(noKanji(form.kana), id + ' 文法例句 ' + (index + 1) + ' 假名欄不可混入漢字'));
