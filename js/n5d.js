@@ -18,8 +18,10 @@ const mk=(s)=>{
   qs.push(inp(p[5],p[6],p[7],p[0]));
  });
  const v=s.vocab.slice(0,4);
- qs.push(mc('「'+v[0].jp+'」的意思是？',v.map(x=>x.zh),0,'「'+v[0].jp+'」是「'+v[0].zh+'」。',s.practice[0][0],'vocab'));
- qs.push(listen(s.scene[0].kana,[s.scene[0].zh,s.scene[1].zh,s.scene[2].zh,s.scene[3].zh],0,'先抓住句中的主題詞與句尾，再確認整句意思。',s.practice[1][0]));
+ // n5d 的 vocab 與 scene 使用陣列欄位：[id, jp, kana, zh, ...]、[jp, kana, zh]。
+ // 依實際資料結構取值，避免自動題目產生 undefined 題幹與選項。
+ qs.push(mc('「'+v[0][1]+'」的意思是？',v.map(x=>x[3]),0,'「'+v[0][1]+'」是「'+v[0][3]+'」。',s.practice[0][0],'vocab'));
+ qs.push(listen(s.scene[0][1],s.scene.map(x=>x[2]),0,'先抓住句中的主題詞與句尾，再確認整句意思。',s.practice[1][0]));
  qs.push(order(s.orderQ,s.orderTiles,s.orderTiles,s.orderWhy,s.practice[2][0],s.orderAlts));
  qs.push(match(s.matchQ,s.match,s.matchWhy,s.practice[3][0]));
  if(s.mock)s.mock.forEach((q,i)=>{q.form=[s.practice[i%4][0]];qs.push(q)});
