@@ -98,6 +98,8 @@ n3Ids.slice(4).forEach((id) => {
     assert.ok(vocabId.startsWith('v_' + id + '_'), id + ' 不可引用其他課程的通用單字：' + vocabId);
     assert.ok(!reviewedN3Vocab.has(vocabId), id + ' 的單字 ID 不可與其他 N3 課程重複：' + vocabId);
     reviewedN3Vocab.add(vocabId);
+    const word = D.vocab.find((item) => item.id === vocabId);
+    assert.ok(word && !/[\\u3400-\\u9fff]/.test(word.kana), id + ' 單字假名欄不可混入漢字：' + vocabId);
   });
   assert.equal(lesson.wrongTitle, '易混淆觀念', id + ' 的概念辨析不可誤標為錯誤句');
   assert.ok(lesson.forms.every((form) => !/[\\u3400-\\u9fff]/.test(form.kana)), id + ' 文法例句的假名欄不可混入漢字');
@@ -114,6 +116,9 @@ assert.ok(moraQuestion, '入門 B03 缺少促音拍數題');
 assert.equal(moraQuestion.opts[moraQuestion.a], '三拍', 'きって必須計為三拍（き・っ・て）');
 assert.ok(D.lessons.n4_36.forms.some((form) => form.jp.includes('買う→買われる')), 'N4-36 必須教到う結尾動詞的受身形');
 assert.ok(D.lessons.n4_37.forms.some((form) => form.jp.includes('買う→買わせる')), 'N4-37 必須教到う結尾動詞的使役形');
+
+const n3EighteenAppearance = D.lessons.n3_18.forms.find((form) => form.k === '樣態辨析');
+assert.ok(n3EighteenAppearance && n3EighteenAppearance.kana === 'このけーきはおいしそうです', 'N3-18 樣態そうだ例句必須提供正確假名讀音');
 
 const teFormTrueFalse = D.lessons.g06.quiz.find((q) => q.t === 'tf' && q.q === '「行って」是動詞「行く」的て形。');
 assert.ok(teFormTrueFalse && teFormTrueFalse.a === true, 'N5 G06 て形是非題必須是明確敘述句');
