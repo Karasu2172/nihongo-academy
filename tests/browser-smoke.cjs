@@ -189,7 +189,7 @@ async function main() {
     await page.locator('button[data-act="resdone"]').click();
   }
 
-  assert.equal(totalQuestions, 1312, '應實際走完全部 1312 題');
+  assert.equal(totalQuestions, 1352, '應實際走完全部 1352 題');
 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(Object.keys(stored.done).filter((id) => id.startsWith('b')).length, 15, '入門課程應全部完成');
