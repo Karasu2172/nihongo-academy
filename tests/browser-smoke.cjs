@@ -102,7 +102,7 @@ async function main() {
   await page.locator('#app').waitFor();
 
   const navCount = await page.locator('#nav button').count();
-  assert.equal(navCount, 5, '底部導覽應有五個分頁');
+  assert.equal(navCount, 6, '底部導覽應有六個分頁');
 
   // Listening and scenario practice must work without prior course completion.
   await page.locator('button[data-act="tab"][data-t="challenge"]').click();
@@ -152,7 +152,8 @@ async function main() {
 
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
-  assert.equal(await page.locator('.ef-course-item').count(), 79, '課程列表應有 79 堂實際課程');
+  assert.equal(await page.locator('.ef-course-item:not(.is-planned)').count(), 79, '課程列表應有 79 堂實際課程');
+  assert.equal(await page.locator('.ef-course-item.is-planned').count(), 20, 'N3 後續課程應保留 20 個規劃項目');
 
   let totalQuestions = 0;
   for (const id of allIds) {
