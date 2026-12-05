@@ -293,6 +293,8 @@ const advancedVocabIds = new Set();
 [...n2Ids, ...n1Ids].forEach((id) => {
   const lesson = D.lessons[id];
   assert.equal(lesson.classes.length, 4, id + ' 應有四組核心句型功能辨析');
+  assert.ok(lesson.summary.length >= 3, id + ' 課程總結至少需要三項');
+  assert.ok(lesson.wrong.length >= 2, id + ' 至少需要兩組易混淆用法辨析');
   assert.equal(new Set(lesson.classes.map((row) => row[2])).size, 4, id + ' 四組核心句型功能說明不可重複，避免選擇題出現多個相同答案');
   assert.equal(new Set(lesson.vocab).size, 5, id + ' 五個專屬單字 ID 不可重複');
   lesson.vocab.forEach((vocabId) => {
@@ -330,6 +332,12 @@ const advancedVocabIds = new Set();
   assert.ok(lesson.quiz.slice(4, 8).some((question) => question.a === true), id + ' 是非題至少需要一題正確敘述');
   assert.ok(lesson.quiz.slice(4, 8).some((question) => question.a === false), id + ' 是非題至少需要一題錯誤敘述');
   const pairs = lesson.quiz[12].pairs;
+  assert.deepEqual(Array.from(pairs, (pair) => Array.from(pair)), Array.from(lesson.classes, (row) => [row[0], row[2]]), id + ' 配對題必須逐組對應本課核心句型與功能');
+  [0, 1].forEach((index) => {
+    const inputQuestion = lesson.quiz[10 + index];
+    assert.ok(Array.isArray(inputQuestion.ok) && inputQuestion.ok.length > 0, id + ' 填空題必須有可接受答案');
+    inputQuestion.ok.forEach((answer) => assert.ok(lesson.forms.some((form) => form.jp.includes(answer)), id + ' 填空答案必須出現在本課例句中：' + answer));
+  });
   assert.equal(new Set(pairs.map((pair) => pair[0])).size, pairs.length, id + ' 配對題左側句型不可重複');
   assert.equal(new Set(pairs.map((pair) => pair[1])).size, pairs.length, id + ' 配對題右側功能不可重複');
   assert.equal(lesson.quiz[13].opts.length, 4, id + ' 總結題必須提供四個選項');
