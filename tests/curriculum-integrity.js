@@ -154,6 +154,8 @@ n1Ids.forEach((id) => {
   lesson.sentences.forEach((sentence, index) => {
     assert.ok(noKanji(sentence.kana), id + ' 句子 ' + (index + 1) + ' 假名欄不可混入漢字');
     assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 例句拆解必須完整對應原句');
+    assert.ok(sentence.parts.some((part) => part[1] === '本課核心句型'), id + ' 例句拆解必須明確標示實際出現的核心句型');
+    assert.ok(sentence.parts.every((part) => part[0].length > 0), id + ' 例句拆解不可產生空白片段');
   });
   [0, 1].forEach((formIndex) => {
     const question = lesson.quiz[8 + formIndex];
