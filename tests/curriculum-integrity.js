@@ -243,6 +243,10 @@ n2AdvancedInputChecks.forEach(([id, expected]) => {
 });
 generatedN2Ids.slice(8).forEach((id) => {
   const lesson = D.lessons[id];
+  [0, 1, 2, 3, 8, 9].forEach((index) => {
+    assert.equal(lesson.quiz[index].opts.length, 4, id + ' 自動生成選擇題與聽辨題必須提供四個選項');
+  });
+  const lesson = D.lessons[id];
   [0, 1].forEach((index) => {
     assert.equal(lesson.quiz[index].opts[lesson.quiz[index].a], lesson.forms[index].zh,
       id + ' 第 ' + (index + 1) + ' 題正解必須對應相同句型的中文例句');

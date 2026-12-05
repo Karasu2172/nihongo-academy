@@ -361,7 +361,9 @@ const makeN2Listen=(id,forms,index)=>{
 };
 const makeN2Quiz=(forms,classes,summary)=>{
  const translations=forms.map(f=>f[2]);
+ const translationOptions=[translations[0],translations[1],'兩個句型皆表示原因與結果。','兩個句型皆表示單純的過去時間。'];
  const grammarFunctions=classes.map(c=>c[2]);
+ const grammarFunctionOptions=[grammarFunctions[0],grammarFunctions[1],'表示原因與結果的固定句型。','表示單純時間先後的句型。'];
  const tokenAt=index=>String(forms[index][3]||'').split('＋').pop().split('（')[0].split('(')[0].split('；')[0].split('/')[0].trim();
  const fill=index=>{
   const token=tokenAt(index);
@@ -369,10 +371,10 @@ const makeN2Quiz=(forms,classes,summary)=>{
   return ['input','補上句型：'+(token&&example.includes(token)?example.replace(token,'＿＿'):example),[token],'依本課例句與接續形式填入核心句型。'];
  };
  return [
-  ['mc','選出例句的正確意思：「'+forms[0][0]+'」',translations,0,'此題檢查第一組核心句型的語意。'],
-  ['mc','選出例句的正確意思：「'+forms[1][0]+'」',translations,1,'此題檢查第二組核心句型的語意。'],
-  ['mc','「'+classes[0][0]+'」最接近哪個功能？',grammarFunctions,0,'依本課第一個句型的功能說明判斷。'],
-  ['mc','「'+classes[1][0]+'」最接近哪個功能？',grammarFunctions,1,'依本課第二個句型的功能說明判斷。'],
+  ['mc','選出例句的正確意思：「'+forms[0][0]+'」',translationOptions,0,'此題檢查第一組核心句型的語意。'],
+  ['mc','選出例句的正確意思：「'+forms[1][0]+'」',translationOptions,1,'此題檢查第二組核心句型的語意。'],
+  ['mc','「'+classes[0][0]+'」最接近哪個功能？',grammarFunctionOptions,0,'依本課第一個句型的功能說明判斷。'],
+  ['mc','「'+classes[1][0]+'」最接近哪個功能？',grammarFunctionOptions,1,'依本課第二個句型的功能說明判斷。'],
   ['tf','「'+forms[0][0]+'」可用來表達「'+forms[0][3]+'」。',true,'例句與中文意思相互對應。'],
   ['tf','「'+forms[1][0]+'」可用來表達「'+forms[1][3]+'」。',true,'例句與中文意思相互對應。'],
   ['tf','「'+classes[0][0]+'」的核心功能是「'+classes[1][2]+'」。',false,'本課兩個句型的語意焦點不同。'],
