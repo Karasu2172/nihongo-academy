@@ -110,3 +110,18 @@ Added a CSS-only responsive pass across the six primary screens:
 - Preserved safe-area padding already used by the app shell and navigation; no markup or navigation behavior was changed.
 
 Source-level checks confirm balanced CSS braces and the presence of the new responsive rules. Actual viewport rendering, touch interaction, and iPhone Safari testing are still required before declaring device QA complete.
+
+
+## Phase 2.6 — Accessibility and state consistency
+
+Added a CSS-only state and accessibility refinement:
+
+- Selected quiz options now use dark foreground on signal yellow and a visible check mark, so selection is not conveyed by color alone.
+- Correct/incorrect feedback receives stronger typographic emphasis and a structural cue.
+- Disabled controls use a consistent non-interactive treatment while remaining more legible than the former low-opacity treatment.
+- Completed, available, locked, and planned curriculum rows have clearer visual differentiation; locked rows no longer rely on opacity alone.
+- Active grammar filters and unlocked achievements use consistent semantic state cues.
+- Added styling hooks for `aria-invalid`, `aria-pressed`, `prefers-contrast: more`, and `forced-colors: active`.
+- Preserved all existing state generation and validation logic; no JavaScript, lesson content, quiz answers, XP, unlock calculations, or stored data was changed.
+
+Validation is source-level only: CSS structure and selector presence were checked after re-fetching the branch. This stylesheet pass does not add missing ARIA attributes to existing markup, and screen-reader/manual keyboard/device testing remains outstanding.
