@@ -357,7 +357,7 @@ function course(){
 
         return `
           <div class="ef-course-item ${done?'is-done':''} ${!open?'is-locked':''}">
-            <span class="ef-course-item-mark">${done?'✓':open?'○':'🔒'}</span>
+            <span class="ef-course-item-mark ${done?'is-done':open?'is-open':'is-locked'}" aria-label="${done?'已完成':open?'可學習':'未解鎖'}">${done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.8"/></svg>':open?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v8m-4-4h8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'}</span>
             <span class="ef-course-item-name">${esc(item.title)}</span>
             ${
               open
