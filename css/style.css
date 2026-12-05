@@ -5718,7 +5718,7 @@ button.opt:focus-visible,
   flex-wrap: wrap;
 }
 
-.ef-challenge-card-type {
+.ef-challenge-type {
   min-width: 0;
   overflow-wrap: anywhere;
 }
