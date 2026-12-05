@@ -261,3 +261,10 @@ Phase 3 起以 N5～N1 五級架構為長期目標：先建立文法知識圖譜
 - 針對首頁學習狀態、進度面板、課程摘要與情境面板重新隔離裝飾層，並降低情境斜線裝飾強度，避免干擾文字及進度。
 - Service Worker 快取版本更新至 nihongo-v124。
 - 不更動課程、題庫、評分、解鎖、XP、複習排程或 LocalStorage schema。
+
+
+### UI 2.3 follow-up — Home status diagonal removal
+
+- 定位到首頁「學習狀態」面板的黃色斜線來源：.ef-hero 背景的 118 度線性漸層，而非進度條本身。
+- 移除橫跨整張狀態卡的黃色斜線，保留低對比點陣與角落識別，避免與環形進度、時間數字及文字交疊。
+- Service Worker 快取版本更新至 nihongo-v125。
