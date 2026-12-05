@@ -5369,3 +5369,111 @@ button.opt.sel, .opt.sel {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================================
+   UI 2.4 — PHASE 2 / SHARED COMPONENT PRIMITIVES
+   Shared visual contracts; page-specific layouts remain local.
+========================================================= */
+
+/* Panels */
+.card,
+.ef-record-panel,
+.ef-chart-panel,
+.ef-review-stat,
+.ef-mission-panel,
+.ef-review-main,
+.ef-course-overview,
+.ef-profile-identity,
+.ef-challenge-boss,
+.ef-challenge-scene-panel {
+  color: var(--na-color-text);
+  border-color: var(--na-color-border);
+}
+
+/* Compact metadata labels */
+.tag,
+.qtype,
+.chip,
+.ef-kicker,
+.gg-kicker,
+.ef-profile-code,
+.ef-section-index {
+  font-family: var(--na-font-mono);
+  font-size: var(--na-type-micro);
+  font-weight: 750;
+  letter-spacing: .09em;
+  line-height: 1.45;
+}
+
+/* Status surfaces share geometry, not semantic color */
+.ef-status,
+.ef-course-item-status,
+.ef-challenge-status,
+.ef-review-progress-foot {
+  border-radius: var(--na-radius-control);
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--na-space-2);
+}
+
+.ef-status i {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* Progress indicators use one track/fill contract */
+.ef-progress-track,
+.ef-review-track,
+.ef-profile-progress,
+.ef-profile-skill-track {
+  background: var(--na-color-surface-inset);
+  border: 1px solid var(--na-color-border);
+  border-radius: var(--na-radius-control);
+}
+
+.ef-progress-track i,
+.ef-review-track i,
+.ef-profile-progress-fill,
+.ef-profile-skill-track i {
+  background: var(--na-color-accent);
+  border-radius: 1px;
+}
+
+/* Keyboard and touch interaction */
+.btn,
+button.opt,
+.ghost,
+.na-icon-button,
+.ef-learning .top .na-pause-button {
+  min-height: 42px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible,
+button.opt:focus-visible,
+.ghost:focus-visible,
+.na-icon-button:focus-visible {
+  outline: 2px solid var(--na-color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .tag,
+  .qtype,
+  .chip {
+    font-size: 10px;
+  }
+
+  .btn,
+  button.opt,
+  .ghost {
+    min-height: 44px;
+  }
+}
