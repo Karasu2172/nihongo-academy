@@ -4891,7 +4891,6 @@ input::placeholder,textarea::placeholder { color:#89928e; opacity:1; }
 .ef-course-group summary{min-height:76px;cursor:pointer;transition:background .2s,border-color .2s}.ef-course-group summary:hover{background:rgba(255,255,255,.035)}
 .ef-course-group[open]>.ef-course-group-content{animation:na-expand .32s cubic-bezier(.18,.72,.22,1) both;transform-origin:top}
 @keyframes na-expand{from{opacity:0;transform:translateY(-7px);clip-path:inset(0 0 100%)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
-.ef-progress-track,.ef-review-track,.ef-profile-progress,.ef-profile-skill-track{position:relative;isolation:isolate;overflow:hidden;border-radius:2px}
 .ef-hero::after,.ef-course-overview::after,.ef-review-main::after,.ef-profile-identity::after,.ef-challenge-boss::after{pointer-events:none;z-index:0}
 .ef-hero>*,.ef-course-overview>*,.ef-review-main>*,.ef-profile-identity>*,.ef-challenge-boss>*{position:relative;z-index:1}
 .ef-kicker,.ef-muted,.mut,.ro,.ef-hero-sub,.ef-course-item-status,.ef-review-progress-foot,.ef-profile-note,.ef-challenge-note{color:#b7bdc1!important}
@@ -4903,7 +4902,6 @@ input,select,textarea,.gg-search input{color:#f5f6f7!important}input::placeholde
 .btn{position:relative;isolation:isolate;overflow:hidden;border-radius:10px!important}.btn::before{inset:3px!important;border-radius:inherit!important}
 .btn:not(:disabled)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s cubic-bezier(.18,.72,.22,1)}
 .btn:hover:not(:disabled)::after{transform:translateX(130%)}.btn:active:not(:disabled){transform:translateY(1px) scale(.985)}
-.btn.ghost,.ghost,button.opt{border-radius:8px!important}
 .na-sound-icon{width:17px;height:17px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.spk{display:grid;place-items:center}.spk .na-sound-icon{width:20px;height:20px}
 .ef-home,.ef-course,.gg-page,.ef-review,.ef-challenge,.ef-profile,.ef-learning,.ef-assessment,.ef-results,.ef-field-screen{animation:na-screen-in .48s cubic-bezier(.18,.72,.22,1) both}
 @keyframes na-screen-in{from{opacity:0;transform:translate3d(0,12px,0);filter:blur(2px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
@@ -5012,7 +5010,6 @@ input,select,textarea,.gg-search input{color:#f5f6f7!important}input::placeholde
 .btn,.btn::before,.btn::after{border-radius:inherit}
 .btn{border-radius:8px!important}
 .btn::before{border-radius:5px!important}
-.btn.ghost,.ghost,button.opt{border-radius:5px!important}
 .btn:focus-visible,.ghost:focus-visible,button.opt:focus-visible{outline-offset:4px}
 button{touch-action:manipulation}
 .ef-home,.ef-course,.gg-page,.ef-review,.ef-challenge,.ef-profile,.ef-learning,.ef-assessment,.ef-results,.ef-field-screen,#app.ef-view-enter{
