@@ -289,6 +289,53 @@ n2AdvancedInputChecks.forEach(([id, expected]) => {
     assert.ok(question.ok.includes(pattern), id + ' 填空答案必須對應本課句型 ' + pattern);
   });
 });
+const advancedVocabIds = new Set();
+[...n2Ids, ...n1Ids].forEach((id) => {
+  const lesson = D.lessons[id];
+  assert.equal(lesson.classes.length, 4, id + ' 應有四組核心句型功能辨析');
+  assert.equal(new Set(lesson.classes.map((row) => row[2])).size, 4, id + ' 四組核心句型功能說明不可重複，避免選擇題出現多個相同答案');
+  assert.equal(new Set(lesson.forms.map((form) => form.k)).size, 4, id + ' 四組核心句型名稱不可重複');
+  assert.equal(new Set(lesson.vocab).size, 5, id + ' 五個專屬單字 ID 不可重複');
+  lesson.vocab.forEach((vocabId) => {
+    assert.ok(vocabId.startsWith('v_' + id + '_'), id + ' 必須使用本課專屬單字 ID：' + vocabId);
+    assert.ok(!advancedVocabIds.has(vocabId), id + ' 單字 ID 不可跨課重複：' + vocabId);
+    advancedVocabIds.add(vocabId);
+    const word = D.vocab.find((item) => item.id === vocabId);
+    assert.ok(word && word.jp && word.kana && word.zh, id + ' 單字必須連結完整詞彙資料：' + vocabId);
+    assert.ok(!Array.from(word.kana).some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff), id + ' 單字假名不可混入漢字：' + vocabId);
+  });
+  const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
+  lesson.scene.forEach((line, index) => assert.ok(noKanji(line.kana), id + ' 情境假名不可混入漢字：' + (index + 1)));
+  lesson.forms.forEach((form, index) => assert.ok(noKanji(form.kana), id + ' 文法例句假名不可混入漢字：' + (index + 1)));
+  lesson.sentences.forEach((sentence, index) => {
+    assert.ok(noKanji(sentence.kana), id + ' 拆解例句假名不可混入漢字：' + (index + 1));
+    assert.ok(Array.isArray(sentence.parts) && sentence.parts.length > 0, id + ' 每句都必須有拆解片段：' + (index + 1));
+    assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 拆解片段必須逐字還原原句：' + (index + 1));
+    assert.ok(sentence.parts.every((part) => part[0].length > 0 && part[1]), id + ' 拆解片段不可空白或缺少語法標籤：' + (index + 1));
+  });
+  assert.equal(lesson.quiz.length, 14, id + ' 必須完整提供 14 題測驗');
+  lesson.quiz.forEach((question, index) => {
+    assert.ok(question.q && question.why && Array.isArray(question.form) && question.form.length, id + ' 第 ' + (index + 1) + ' 題缺少題幹、解析或考核分類');
+    if (question.t === 'mc' || question.t === 'listen') {
+      assert.ok(Array.isArray(question.opts) && question.opts.length === 4, id + ' 第 ' + (index + 1) + ' 題必須有四個選項');
+      assert.equal(new Set(question.opts).size, 4, id + ' 第 ' + (index + 1) + ' 題選項不可重複');
+      assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, id + ' 第 ' + (index + 1) + ' 題正解索引無效');
+    }
+  });
+  assert.deepEqual(lesson.quiz.slice(0, 4).map((question) => question.t), ['mc', 'mc', 'mc', 'mc'], id + ' 前四題必須為句意與功能選擇題');
+  assert.deepEqual(lesson.quiz.slice(4, 8).map((question) => question.t), ['tf', 'tf', 'tf', 'tf'], id + ' 第五至八題必須為是非辨析');
+  assert.deepEqual(lesson.quiz.slice(8, 10).map((question) => question.t), ['listen', 'listen'], id + ' 第九、十題必須為聽辨題');
+  assert.deepEqual(lesson.quiz.slice(10, 12).map((question) => question.t), ['input', 'input'], id + ' 第十一、十二題必須為句型填空');
+  assert.equal(lesson.quiz[12].t, 'match', id + ' 第十三題必須為句型配對');
+  assert.equal(lesson.quiz[13].t, 'mc', id + ' 第十四題必須為課程總結選擇題');
+  assert.ok(lesson.quiz.slice(4, 8).some((question) => question.a === true), id + ' 是非題至少需要一題正確敘述');
+  assert.ok(lesson.quiz.slice(4, 8).some((question) => question.a === false), id + ' 是非題至少需要一題錯誤敘述');
+  const pairs = lesson.quiz[12].pairs;
+  assert.equal(new Set(pairs.map((pair) => pair[0])).size, pairs.length, id + ' 配對題左側句型不可重複');
+  assert.equal(new Set(pairs.map((pair) => pair[1])).size, pairs.length, id + ' 配對題右側功能不可重複');
+  assert.equal(lesson.quiz[13].opts.length, 4, id + ' 總結題必須提供四個選項');
+  assert.equal(new Set(lesson.quiz[13].opts).size, 4, id + ' 總結題四個選項不可重複');
+});
 generatedN2Ids.slice(8).forEach((id) => {
   const lesson = D.lessons[id];
   [0, 1, 2, 3, 8, 9].forEach((index) => {
