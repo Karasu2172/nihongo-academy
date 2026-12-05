@@ -828,7 +828,7 @@ review:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 9a7 7 0 0 1 11.5-2L20 12M4
 challenge:'<path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-5"/>',
 profile:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/>'
 };
-function render(keep){const a=$('#app');a.innerHTML=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();
+function render(keep){const a=$('#app');let view=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();if(V.type==='kana')view='<div class="ef-field-screen ef-kana-screen">'+view+'</div>';if(V.type==='sceneList'||V.type==='scene')view='<div class="ef-field-screen ef-simulation-screen">'+view+'</div>';a.innerHTML=view;
 const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep)window.scrollTo(0,0)}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
