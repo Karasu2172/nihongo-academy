@@ -266,7 +266,7 @@ async function main() {
     return {
       version,
       versionPresent: names.includes(version),
-      requiredAssets: ['index.html', 'js/data.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/n3.js', 'js/n3b.js', 'js/n2.js', 'js/n1.js', 'js/basics.js', 'js/practice.js', 'js/app.js'],
+      requiredAssets: ['index.html', 'css/style.css', 'manifest.json', 'js/data.js', 'js/n5b.js', 'js/n5c.js', 'js/n5d.js', 'js/n4.js', 'js/n4b.js', 'js/n4c.js', 'js/n4d.js', 'js/n4e.js', 'js/n4f.js', 'js/n4g.js', 'js/n4h.js', 'js/n3.js', 'js/n3b.js', 'js/n2.js', 'js/n1.js', 'js/basics.js', 'js/practice.js', 'js/grammar.js', 'js/app.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'],
       cachedAssets: keys
     };
   });
