@@ -14,15 +14,18 @@ const split=(sentence,forms)=>{
 const makeQuiz=(s)=>{
  const zh=s.forms.map(f=>f[3]),func=s.classes.map(c=>c[2]);
  const fill=i=>input('補上句型：'+s.forms[i][1].replace(s.forms[i][5],'＿＿'),[s.forms[i][5]],'依句型固定接續填入核心表現。');
+ const rotate=(Array.from(s.id).reduce((sum,char)=>sum+char.codePointAt(0),0)%2)===0;
+ const meaningForFirst=rotate?1:0,meaningForSecond=rotate?1:0;
+ const functionForFirst=rotate?0:1,functionForSecond=rotate?1:0;
  return [
   mc('選出例句的正確意思：「'+s.forms[0][1]+'」',zh,0,'第一組核心句型的語意。'),
   mc('選出例句的正確意思：「'+s.forms[1][1]+'」',zh,1,'第二組核心句型的語意。'),
   mc('「'+s.classes[0][0]+'」的核心功能？',func,0,'依第一個句型的功能說明判斷。'),
   mc('「'+s.classes[1][0]+'」的核心功能？',func,1,'依第二個句型的功能說明判斷。'),
-  tf('「'+s.forms[0][1]+'」可用來表達「'+s.forms[0][3]+'」。',true,'例句與翻譯相互對應。'),
-  tf('「'+s.forms[1][1]+'」可用來表達「'+s.forms[1][3]+'」。',true,'例句與翻譯相互對應。'),
-  tf('「'+s.classes[0][0]+'」的功能是「'+s.classes[1][2]+'」。',false,'兩個核心句型的語意焦點不同。'),
-  tf('「'+s.classes[1][0]+'」的功能是「'+s.classes[0][2]+'」。',false,'兩個核心句型的語意焦點不同。'),
+  tf('「'+s.forms[0][1]+'」可用來表達「'+zh[meaningForFirst]+'」。',meaningForFirst===0,meaningForFirst===0?'此敘述符合第一組核心句型的語意。':'此敘述混用了第二組句型的翻譯，與第一組句型不符。'),
+  tf('「'+s.forms[1][1]+'」可用來表達「'+zh[meaningForSecond]+'」。',meaningForSecond===1,meaningForSecond===1?'此敘述符合第二組核心句型的語意。':'此敘述混用了第一組句型的翻譯，與第二組句型不符。'),
+  tf('「'+s.classes[0][0]+'」的功能是「'+func[functionForFirst]+'」。',functionForFirst===0,functionForFirst===0?'此敘述符合第一個句型的功能。':'此敘述將第一個句型與第二個句型的功能對調。'),
+  tf('「'+s.classes[1][0]+'」的功能是「'+func[functionForSecond]+'」。',functionForSecond===1,functionForSecond===1?'此敘述符合第二個句型的功能。':'此敘述將第二個句型與第一個句型的功能對調。'),
   listen(s.forms[0][2],zh,0,'聽辨第一組核心句型。'),
   listen(s.forms[1][2],zh,1,'聽辨第二組核心句型。'),
   fill(0),fill(1),
