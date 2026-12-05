@@ -45,10 +45,10 @@ function enterQ(){const q=Q.qs[Q.i];Q.cur=null;Q.perm=null;if(['mc','listen','mu
 function ready(){const q=Q.qs[Q.i],c=Q.cur;return q.t=='multi'?c.length>0:q.t=='order'?c.length==q.tiles.length:q.t=='match'?c.every(x=>x):q.t=='input'?!!(c&&c.trim()):c!==null}
 function quizV(){const q=Q.qs[Q.i],n=Q.qs.length,c=Q.cur;
 let h=`<div class="top"><button class="ghost" data-act="qquit">✕</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="mut">${Q.i+1}/${n}</span></div><div class="card"><span class="qtype">${TN[q.t]}</span><h2>${esc(q.q)}</h2>`;
-if(q.say)h+=`<button class="btn" data-say="${q.say}">🔊 播放（可重複）</button>`;
+if(q.say)h+=`<button class="btn" data-say="${q.say}">${soundIcon} 播放（可重複）</button>`;
 if(q.t=='mc'||q.t=='listen')h+=Q.perm.map(i=>`<button class="opt ${c===i?'sel':''}" data-act="pick" data-k="${i}">${esc(q.opts[i])}</button>`).join('');
-if(q.t=='multi')h+=Q.perm.map(i=>`<button class="opt ${c.includes(i)?'sel':''}" data-act="pick" data-k="${i}">${c.includes(i)?'☑':'☐'} ${esc(q.opts[i])}</button>`).join('');
-if(q.t=='tf')h+=[true,false].map(b=>`<button class="opt ${c===b?'sel':''}" data-act="pick" data-k="${b}">${b?'⭕ 正確':'❌ 錯誤'}</button>`).join('');
+if(q.t=='multi')h+=Q.perm.map(i=>`<button class="opt ${c.includes(i)?'sel':''}" data-act="pick" data-k="${i}">${c.includes(i)?'已選':'選取'} ${esc(q.opts[i])}</button>`).join('');
+if(q.t=='tf')h+=[true,false].map(b=>`<button class="opt ${c===b?'sel':''}" data-act="pick" data-k="${b}">${b?'正確':'錯誤'}</button>`).join('');
 if(q.t=='input')h+=`<input type="text" id="qi" value="${esc(c||'')}" autocomplete="off" autocapitalize="off" placeholder="輸入答案">`;
 if(q.t=='order')h+=`<div class="ans">${c.map((t,i)=>`<button class="opt tile" data-act="untile" data-i="${i}">${esc(t)}</button>`).join('')}</div><div>${Q.pool.filter(t=>!c.includes(t)).map(t=>`<button class="opt tile" data-act="tile" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
 if(q.t=='match')h+=q.pairs.map((p,i)=>`<div class="row" style="margin:8px 0"><b style="min-width:70px;font-size:20px">${esc(p[0])}</b><select data-m="${i}"><option value="">選擇…</option>${Q.perm.map(r=>`<option ${c[i]===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>`).join('');
@@ -66,7 +66,9 @@ const tm=()=>{const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%6
 const vl=z=>z.vocab.map(id=>D.vocab.find(v=>v.id===id));
 const unlocked=id=>{const key=String(id),isN1=key.startsWith('n1_'),isN2=key.startsWith('n2_'),isN3=key.startsWith('n3_'),isN4=key.startsWith('n4_');const order=isN1?(D.orderN1||[]):isN2?(D.orderN2||[]):isN3?(D.orderN3||[]):isN4?(D.orderN4||[]):D.order;const i=order.indexOf(id);if(i<0)return true;if(i===0&&isN4)return D.order.every(x=>!!S.done[x]);if(i===0&&isN3)return (D.orderN4||[]).every(x=>!!S.done[x]);if(i===0&&isN2)return (D.orderN3||[]).every(x=>!!S.done[x]);if(i===0&&isN1)return (D.orderN2||[]).every(x=>!!S.done[x]);return i===0||!!S.done[order[i-1]]};
 const learned=()=>D.vocab.filter(v=>S.srs[v.id]);
-const sbtn=t=>`<button class="spk" data-say="${t}">🔊</button>`;
+const soundIcon='<svg class="na-sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>';
+const pageIndex=n=>'<span class="na-page-index"><b>'+String(n).padStart(2,'0')+'</b><i>/</i><span>06</span></span>';
+const sbtn=t=>`<button class="spk" data-say="${t}" aria-label="播放日語發音">${soundIcon}</button>`;
 function lessonV(){const z=D.lessons[L.id],st=L.stage,N=['情境輸入','單字與聽音','文法教學','跟讀與輸出','測驗與總結'],M=[8,6,6,6,4];
 let h=`<div class="top"><button class="ghost" data-act="pause">⏸ 暫停</button><b>${esc(z.title.split('：')[0])}</b><span id="tm" class="mut">${tm()}</span></div><div class="steps">${N.map((n,i)=>`<button class="step ${i==st?'on':''} ${i<L.max?'ok':''}" data-act="stage" data-i="${i}" ${i>L.max?'disabled':''}><s>${i+1}</s>${n}<small>${M[i]} 分</small></button>`).join('')}</div>`;
 h+=[s0,s1,s2,s3,s4][st](z);
@@ -75,7 +77,7 @@ const s0=z=>`<div class="card"><h3>${z.sceneTitle}</h3><p class="mut">先聽、�
 <div class="card"><h3>${z.formTitle}</h3><div class="f2">${z.forms.map(f=>`<div class="fc ${f.c}"><span class="mut">${f.k}</span><div class="jp">${f.jp}</div><div class="kana">${f.kana}</div><div class="ro">${f.ro?esc(f.ro)+'・':''}${esc(f.zh)}</div><div class="mut">${f.how}</div>${sbtn(f.kana)}</div>`).join('')}</div><p class="mut">${z.formNote}</p></div>`;
 const s1=z=>`<div class="card"><h3>單字與聽音</h3><p class="mut">先想意思，再點卡片翻面。已翻 <b id="fc">${L.flip.length}</b>/${z.vocab.length}</p><div class="vgrid">${vl(z).map((v,i)=>`<div class="vc ${L.flip.includes(i)?'on':''}" data-act="flip" data-i="${i}"><div class="f"><div class="jp">${v.jp}</div><div class="mut">點一下看答案</div></div><div class="b"><b>${v.zh}</b><div class="kana">${v.kana}</div><div class="ro">${v.ro?esc(v.ro)+'・':''}${esc(v.cat)}</div><div class="exs">${v.ex}<br>${v.exzh}</div></div>${sbtn(v.kana)}</div>`).join('')}</div></div>`;
 const s2=z=>`<div class="card"><h3>句子結構</h3>${z.sentences.map(s=>`<div style="margin:10px 0 16px"><div class="row">${sbtn(s.kana)}<div>${s.parts.map(p=>`<span class="chip ${p[2]}">${p[0]}<small>${p[1]}</small></span>`).join('')}</div></div><div class="kana">${s.kana}</div>${s.ro?`<div class="ro">${esc(s.ro)}</div>`:''}<div>${s.zh}</div></div>`).join('')}${z.reading?`<div class="card"><h3>${esc(z.reading.title)}</h3><div class="jp" style="line-height:1.9">${esc(z.reading.jp)}</div><div class="kana" style="line-height:1.9;margin-top:8px">${esc(z.reading.kana)}</div><p class="mut" style="margin-top:10px">${esc(z.reading.zh)}</p></div>`:'' }<p class="mut">${z.timeNote}</p></div>
-<div class="card"><h3>${esc(z.wrongTitle||'❌ 常見錯誤')}</h3>${z.wrong.map(w=>`<p><span class="bad">✗ ${w[0]}</span> → <span class="good">✓ ${w[1]}</span><br><span class="mut">${w[2]}</span></p>`).join('')}</div>
+<div class="card"><h3>${esc(z.wrongTitle||'常見錯誤')}</h3>${z.wrong.map(w=>`<p><span class="bad">錯誤：${w[0]}</span> → <span class="good">正確：${w[1]}</span><br><span class="mut">${w[2]}</span></p>`).join('')}</div>
 <div class="card"><h3>${z.tblTitle}</h3><table>${z.classes.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}<br><span class="mut">${c[2]}</span></td></tr>`).join('')}</table><p class="mut">${z.classNote}</p></div>${(z.extra||[]).map(x=>`<div class="card"><h3>${x[0]}</h3><table>${x[1].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<br><span class="mut">${r[2]}</span></td></tr>`).join('')}</table>${x[2]?`<p class="mut">${x[2]}</p>`:''}</div>`).join('')}`;
 const s3=z=>`<div class="card"><h3>跟讀與輸出</h3><p class="mut">1 聽原音 → 2 看日文 → 3 隱藏中文再聽 → 4 出聲跟讀 → 5 自我評估。本 App 無法評分發音，以你的自我評估為準。</p>${z.sentences.map((s,i)=>{const r=S.shadow[z.id+i];return`<div class="card"><div class="row">${sbtn(s.kana)}<div class="jp">${s.jp}</div></div><div class="zh ${L.sz[i]?'':'hid'}">${s.zh}</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="szh" data-i="${i}">${L.sz[i]?'隱藏':'顯示'}中文</button><button class="btn sm" data-act="rate" data-i="${i}" data-v="ok">✅ 我跟讀了</button><button class="btn ghost sm" data-act="rate" data-i="${i}" data-v="redo">🔁 要重練</button></div><div class="mut">${r=='ok'?'已標記：可以':r=='redo'?'已標記：需要重練':'尚未自評'}</div></div>`}).join('')}</div>`;
 const s4=z=>{const r=S.results[z.id],types=String(z.id).startsWith('b')?'混合題型（單選與輸入）':'混合題型（含聽力、輸入、排列）';return`<div class="card"><h3>測驗與總結</h3><p>${z.quiz.length} 題・${types}。先全部作答，再統一批改。</p>${r?`<p class="mut">上次：${r.c}/${r.t}　${r.pass?'✅ 已通過':'未通過'}</p>`:''}<button class="btn full" data-act="startq">開始測驗</button></div><div class="card"><h3>本堂重點</h3>${z.summary.map(s=>`<p>・${s}</p>`).join('')}</div>`};
@@ -186,10 +188,7 @@ function home(){
         <div class="ef-kicker">EDUCATION SYSTEM / JAPANESE LEARNING PROGRAM</div>
         <div class="ef-brand">日本語學院</div>
       </div>
-      <div class="ef-header-mark">
-        <span>NA</span>
-        <small>01</small>
-      </div>
+      <div class="ef-header-mark">${pageIndex(1)}</div>
     </header>
 
     <section class="ef-hero">
@@ -331,6 +330,7 @@ function course(){
   let actual=0,completed=0,planned=0;
 
   const groups=D.curriculum.map((section,si)=>{
+    const levelMark=section.name.includes('入門')?'N0':(section.name.match(/N[1-5]/)||[])[0]||'N1+';
     let sectionActual=0,sectionDone=0;
 
     const units=section.units.map((unit,ui)=>{
@@ -379,9 +379,9 @@ function course(){
       : 0;
 
     return `
-      <details class="ef-course-group" ${si===0?'open':''}>
+      <details class="ef-course-group">
         <summary>
-          <span class="ef-course-group-no">${String(si+1).padStart(2,'0')}</span>
+          <span class="ef-course-group-no">${levelMark}</span>
           <span class="ef-course-group-info">
             <b>${esc(section.name)}</b>
             <small>${sectionActual?`${sectionDone} / ${sectionActual} 堂完成`:'課程內容規劃中'}</small>
@@ -464,7 +464,7 @@ function review(){
           <h1>複習中心</h1>
           <p>整理記憶，穩定累積你的日語能力。</p>
         </div>
-        <div class="ef-review-index">02<span>/04</span></div>
+        <div class="ef-review-index">${pageIndex(4)}</div>
       </div>
       <div class="ef-review-line"></div>
     </header>
@@ -592,7 +592,7 @@ function challenge(){
   const cleared=scenes.filter(s=>p.scenes[s.id]&&p.scenes[s.id].completed).length;
   const best=p.listening.best;
   return '<div class="ef-challenge">'+
-    '<header class="ef-challenge-header"><div class="ef-kicker">TRAINING FACILITY / 03</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">03<span>/04</span></div></div><div class="ef-challenge-line"></div></header>'+
+    '<header class="ef-challenge-header"><div class="ef-kicker">TRAINING FACILITY / 03</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">${pageIndex(5)}</div></div><div class="ef-challenge-line"></div></header>'+
     '<section class="ef-challenge-intro"><div class="ef-kicker">AVAILABLE OPERATIONS</div><h2>訓練項目</h2><p>選擇一項訓練，開始今天的實戰測試。</p></section>'+
     '<section class="ef-challenge-list">'+
     '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">01</span><span class="ef-challenge-type">KATAKANA / READING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>片假名速讀</h3><p>辨識片假名，測試你的反應與熟悉程度。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(S.best.kata==null?'—':S.best.kata+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button></div></article>'+
@@ -604,7 +604,7 @@ function challenge(){
     '</div>';
 }
 const ACH=[['first','第一次完成課程',()=>Object.keys(S.done).length>0],['t30','單日學習滿 30 分鐘',()=>Object.values(S.days).some(d=>d.sec>=1800)],['s3','連續學習 3 天',()=>streak()>=3],['s7','連續學習 7 天',()=>streak()>=7],['w100','掌握 100 個單字',()=>mastered()>=100],['n5','完成 N5 全部課程',()=>D.order.length>0&&D.order.every(id=>!!S.done[id])],['listen','完成第一次聽力挑戰',()=>S.best.listen10!=null||S.best.listen!=null]];
-function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('🏆 成就：'+a[1])}});if(n)save()}
+function checkAch(){let n=0;ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=today();n++;toast('成就解鎖：'+a[1])}});if(n)save()}
 function profile(){
 const SK={vocab:'詞彙',kanji:'漢字',grammar:'文法',reading:'閱讀',listen:'聽力',output:'輸出'};
 let tc=0,tt=0;
@@ -622,7 +622,7 @@ return`<div class="ef-profile">
         <h1>個人檔案</h1>
         <p>學習紀錄、能力分析與系統設定</p>
       </div>
-      <div class="ef-profile-index">05<span> / 05</span></div>
+      <div class="ef-profile-index">${pageIndex(6)}</div>
     </div>
     <div class="ef-profile-line"></div>
   </header>
@@ -794,7 +794,7 @@ function grammar(){
   }else{
     body='<section class="gg-results"><div class="gg-results-head"><div><h2>知識節點</h2><p>'+filtered.length+' / '+all.length+' 個已建立節點</p></div><span>INDEX / '+String(filtered.length).padStart(2,'0')+'</span></div>'+(cards?'<div class="gg-node-list">'+cards+'</div>':'<div class="gg-empty">找不到符合條件的文法節點。</div>')+'</section>';
   }
-  return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div><strong>05<span> LEVELS</span></strong></div><div class="gg-line"></div></header>'+
+  return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div>${pageIndex(3)}</div><div class="gg-line"></div></header>'+
     '<section class="gg-overview"><div><span>ACTIVE NODES</span><b>'+all.length+'</b></div><div><span>LEVELS PLANNED</span><b>5 / 5</b></div><div><span>COURSE LINKS</span><b>'+all.length+'</b></div></section>'+
     '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3、N2 與 N1 均已開放完整 24 堂課程；各級教材可依解鎖順序逐步學習。</p></section>'+
     '<section class="gg-search"><label for="gg-search-input">搜尋文法、句型或學習目標</label><input id="gg-search-input" type="search" value="'+esc(GRAMMAR_QUERY)+'" placeholder="例如：可能形、條件、推測"></section>'+body+
@@ -828,8 +828,9 @@ review:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 9a7 7 0 0 1 11.5-2L20 12M4
 challenge:'<path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-5"/>',
 profile:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/>'
 };
-function render(keep){const a=$('#app');let view=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();if(V.type==='kana')view='<div class="ef-field-screen ef-kana-screen">'+view+'</div>';if(V.type==='sceneList'||V.type==='scene')view='<div class="ef-field-screen ef-simulation-screen">'+view+'</div>';a.innerHTML=view;a.classList.remove('ef-view-enter');if(!keep){void a.offsetWidth;a.classList.add('ef-view-enter')}
-const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep)window.scrollTo(0,0)}
+let lastRenderKey='';
+function render(keep){const a=$('#app');const renderKey=V.type==='tab'?'tab:'+V.tab:V.type;const sameView=renderKey===lastRenderKey;const previousY=window.scrollY;let view=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();if(V.type==='kana')view='<div class="ef-field-screen ef-kana-screen">'+view+'</div>';if(V.type==='sceneList'||V.type==='scene')view='<div class="ef-field-screen ef-simulation-screen">'+view+'</div>';a.innerHTML=view;a.classList.remove('ef-view-enter');if(!keep){void a.offsetWidth;a.classList.add('ef-view-enter')}
+const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep){if(sameView)window.scrollTo({top:previousY,behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'})}lastRenderKey=renderKey}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
 function kana10(s){const pool=sh(D.kana.filter(c=>c.h!='を')).slice(0,10);const qs=pool.map((c,i)=>{const o=sh([c,...sh(D.kana.filter(x=>x!==c&&x.r!==c.r)).slice(0,3)]);const rev=i%2;return rev?{t:'mc',q:'哪一個是「'+c.r+'」？',opts:o.map(x=>x[s]),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}:{t:'mc',q:'「'+c[s]+'」怎麼念？',opts:o.map(x=>x.r),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}});
