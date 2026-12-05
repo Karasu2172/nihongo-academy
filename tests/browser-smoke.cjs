@@ -240,6 +240,27 @@ async function main() {
   assert.equal(retakeState.xp, xpBeforeRetake, '重考已完成課程不可重複發放 XP');
   assert.ok(retakeState.srs['q:n1_24:0'] && retakeState.srs['q:n1_24:0'].due, '重考答錯的題目必須加入間隔複習');
 
+  // Isolate the missed question to make the review-session assertion deterministic.
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('nihongo-academy-v1'));
+    state.srs = { 'q:n1_24:0': state.srs['q:n1_24:0'] };
+    localStorage.setItem('nihongo-academy-v1', JSON.stringify(state));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('button[data-act="tab"][data-t="review"]').click();
+  assert.ok((await page.locator('#app').innerText()).includes('複習中心'), '複習分頁應正常開啟');
+  await page.locator('button[data-act="review"]').click();
+  await answerQuestion(page, 'n1_24', 0);
+  assert.ok((await page.locator('#app').innerText()).includes('100%'), '複習題應能正常批改');
+  await page.locator('button[data-act="resdone"]').click();
+  const reviewedState = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
+  const reviewedQuestion = reviewedState.srs['q:n1_24:0'];
+  assert.equal(reviewedQuestion.n, 1, '複習答對後應增加記憶練習次數');
+  assert.equal(reviewedQuestion.box, 1, '複習答對後應提升一級記憶盒');
+  assert.ok(reviewedQuestion.due > new Date().toISOString().slice(0, 10), '複習答對後下次到期日應延後');
+  assert.equal(Object.values(reviewedState.rev).reduce((sum, value) => sum + value, 0), 1, '完成複習後應保存複習紀錄');
+  assert.equal(reviewedState.xp, xpBeforeRetake + 10, '完成每日複習應只發放一次 10 XP');
+
   assert.equal(totalQuestions, expectedQuestions, '代表性課程的測驗題數應全部實際完成');
 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
