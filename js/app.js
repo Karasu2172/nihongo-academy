@@ -52,14 +52,14 @@ if(q.t=='tf')h+=[true,false].map(b=>`<button class="opt ${c===b?'sel':''}" data-
 if(q.t=='input')h+=`<input type="text" id="qi" value="${esc(c||'')}" autocomplete="off" autocapitalize="off" placeholder="輸入答案">`;
 if(q.t=='order')h+=`<div class="ans">${c.map((t,i)=>`<button class="opt tile" data-act="untile" data-i="${i}">${esc(t)}</button>`).join('')}</div><div>${Q.pool.filter(t=>!c.includes(t)).map(t=>`<button class="opt tile" data-act="tile" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
 if(q.t=='match')h+=q.pairs.map((p,i)=>`<div class="row" style="margin:8px 0"><b style="min-width:70px;font-size:20px">${esc(p[0])}</b><select data-m="${i}"><option value="">選擇…</option>${Q.perm.map(r=>`<option ${c[i]===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>`).join('');
-h+=`<p class="mut">先全部作答，完成後統一批改並說明原因。</p></div><button class="btn full" id="qn" data-act="qnext" ${ready()?'':'disabled'}>${Q.i==n-1?'完成並批改':'下一題'}</button>`;return h}
+h+=`<p class="mut">先全部作答，完成後統一批改並說明原因。</p></div><button class="btn full" id="qn" data-act="qnext" ${ready()?'':'disabled'}>${Q.i==n-1?'完成並批改':'下一題'}</button>`;return '<div class="ef-assessment">'+h+'</div>'}
 function finishQuiz(){const res=Q.qs.map((q,i)=>({q,a:Q.ans[i],ok:grade(q,Q.ans[i]),i}));
 res.forEach(r=>{const s=r.q.skill||'grammar',st=S.stats[s]||(S.stats[s]={c:0,t:0});st.t++;if(r.ok)st.c++;else{const k=r.q.tag||s;S.errs[k]=(S.errs[k]||0)+1}});
 act();const extra=Q.onEnd?Q.onEnd(res):'';checkAch();save();V={type:'result',res,title:Q.title,extra,done:Q.done};Q=null;render()}
 function resultV(){const r=V.res,c=r.filter(x=>x.ok).length,w=r.filter(x=>!x.ok);
 let h=`<h1>${esc(V.title)}</h1><div class="card row sp"><div><b style="font-size:34px">${Math.round(c/r.length*100)}%</b><div class="mut">答對 ${c} / ${r.length}</div></div><div class="mut">${w.length?'下方是錯題與原因':'全部答對！'}</div></div>${V.extra||''}`;
 w.forEach(x=>{h+=`<div class="card"><span class="tag">${TN[x.q.t]}</span><p><b>${esc(x.q.q)}</b></p><p class="bad">你的答案：${esc(ansText(x.q,x.a))}</p><p class="good">正確答案：${esc(corrText(x.q))}</p><p class="mut">原因：${esc(x.q.why||'')}</p></div>`});
-return h+`<button class="btn full" data-act="resdone">完成</button>`}
+return '<div class="ef-results">'+h+`<button class="btn full" data-act="resdone">完成</button></div>`}
 // ---- 課程
 function startLesson(id,resume){const l=S.last&&resume?S.last:null;L={id,stage:l?l.stage:0,max:l?l.max:0,elapsed:l?l.elapsed:0,zh:false,flip:l?l.flip:[],sz:{}};V={type:'lesson'};render()}
 const tm=()=>{const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');return f(L.elapsed)+' / 30:00'};
@@ -70,7 +70,7 @@ const sbtn=t=>`<button class="spk" data-say="${t}">🔊</button>`;
 function lessonV(){const z=D.lessons[L.id],st=L.stage,N=['情境輸入','單字與聽音','文法教學','跟讀與輸出','測驗與總結'],M=[8,6,6,6,4];
 let h=`<div class="top"><button class="ghost" data-act="pause">⏸ 暫停</button><b>${esc(z.title.split('：')[0])}</b><span id="tm" class="mut">${tm()}</span></div><div class="steps">${N.map((n,i)=>`<button class="step ${i==st?'on':''} ${i<L.max?'ok':''}" data-act="stage" data-i="${i}" ${i>L.max?'disabled':''}><s>${i+1}</s>${n}<small>${M[i]} 分</small></button>`).join('')}</div>`;
 h+=[s0,s1,s2,s3,s4][st](z);
-return h+`<div class="foot">${st>0?'<button class="btn ghost" data-act="prev">← 上一階段</button>':''}${st<4?'<button class="btn" data-act="next">下一階段 →</button>':''}</div>`}
+return '<div class="ef-learning">'+h+`<div class="foot">${st>0?'<button class="btn ghost" data-act="prev">← 上一階段</button>':''}${st<4?'<button class="btn" data-act="next">下一階段 →</button>':''}</div></div>`}
 const s0=z=>`<div class="card"><h3>${z.sceneTitle}</h3><p class="mut">先聽、先猜，再看中文。</p>${z.scene.map((l,i)=>`<div class="bub ${i%2?'b':'a'}">${sbtn(l.kana)}<div><div class="jp">${esc(l.jp)}</div><div class="kana">${l.kana}</div><div class="zh ${L.zh?'':'hid'}">${l.zh}</div></div></div>`).join('')}<button class="btn ghost sm" data-act="zh">${L.zh?'隱藏':'顯示'}中文</button></div>
 <div class="card"><h3>${z.formTitle}</h3><div class="f2">${z.forms.map(f=>`<div class="fc ${f.c}"><span class="mut">${f.k}</span><div class="jp">${f.jp}</div><div class="kana">${f.kana}</div><div class="ro">${f.ro?esc(f.ro)+'・':''}${esc(f.zh)}</div><div class="mut">${f.how}</div>${sbtn(f.kana)}</div>`).join('')}</div><p class="mut">${z.formNote}</p></div>`;
 const s1=z=>`<div class="card"><h3>單字與聽音</h3><p class="mut">先想意思，再點卡片翻面。已翻 <b id="fc">${L.flip.length}</b>/${z.vocab.length}</p><div class="vgrid">${vl(z).map((v,i)=>`<div class="vc ${L.flip.includes(i)?'on':''}" data-act="flip" data-i="${i}"><div class="f"><div class="jp">${v.jp}</div><div class="mut">點一下看答案</div></div><div class="b"><b>${v.zh}</b><div class="kana">${v.kana}</div><div class="ro">${v.ro?esc(v.ro)+'・':''}${esc(v.cat)}</div><div class="exs">${v.ex}<br>${v.exzh}</div></div>${sbtn(v.kana)}</div>`).join('')}</div></div>`;
