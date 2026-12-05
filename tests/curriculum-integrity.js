@@ -137,12 +137,17 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[7].a, lesson.quiz[7].q.endsWith('「' + lesson.classes[1][2] + '」。'), id + ' 第八題是非答案必須與第二組句型功能一致');
   assert.deepEqual(Array.from(lesson.quiz[12].pairs, (pair) => Array.from(pair)), Array.from(lesson.classes, (row) => [row[0], row[2]]), id + ' 配對題必須對應本課全部核心句型');
   assert.equal(lesson.quiz[13].opts[lesson.quiz[13].a], lesson.summary[0], id + ' 總結題正解必須對應本課第一項重點');
+  assert.ok(lesson.quiz[13].q.includes(lesson.forms[0].k), id + ' 總結題必須明確指定第一個核心句型');
+  assert.equal(lesson.quiz[13].opts.length, 4, id + ' 總結題必須提供四個選項');
+  assert.equal(new Set(lesson.quiz[13].opts).size, 4, id + ' 總結題選項不可重複');
   lesson.forms.slice(0, 2).forEach((form, index) => {
     const question = lesson.quiz[10 + index];
     assert.ok(Array.isArray(question.ok) && question.ok.length > 0, id + ' 第 ' + (index + 1) + ' 題必須有有效填空答案');
     assert.ok(question.q.includes('＿＿'), id + ' 填空題必須保留空格');
     assert.ok(form.jp.includes(question.ok[0]), id + ' 第 ' + (index + 1) + ' 題填空答案必須存在於原始例句');
     assert.equal(question.q, '補上句型：' + form.jp.replace(question.ok[0], '＿＿'), id + ' 填空位置必須精確對應原始例句');
+    assert.ok(question.why.includes(form.k), id + ' 填空解析必須指出考查的核心句型');
+    assert.equal(question.ok.length, 1, id + ' 自動填空題答案必須明確且唯一');
   });
   lesson.quiz.forEach((question, index) => {
     if (question.t === 'mc' || question.t === 'listen') {
@@ -157,6 +162,8 @@ n1Ids.forEach((id) => {
     if (question.t === 'match') {
       assert.ok(Array.isArray(question.pairs) && question.pairs.length >= 3, id + ' 配對題資料不足');
       assert.equal(new Set(question.pairs.map((pair) => pair[1])).size, question.pairs.length, id + ' 配對題右側答案不可重複');
+    assert.equal(new Set(question.pairs.map((pair) => pair[0])).size, question.pairs.length, id + ' 配對題左側句型不可重複');
+    assert.deepEqual(Array.from(question.pairs, (pair) => Array.from(pair)), Array.from(lesson.classes, (row) => [row[0], row[2]]), id + ' 配對題必須逐組對應本課句型與功能');
     }
   });
   const noKanji = (value) => !Array.from(value || '').some((char) => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
