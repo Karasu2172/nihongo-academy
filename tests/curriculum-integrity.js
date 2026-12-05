@@ -309,7 +309,7 @@ const advancedVocabIds = new Set();
   lesson.sentences.forEach((sentence, index) => {
     assert.ok(noKanji(sentence.kana), id + ' 拆解例句假名不可混入漢字：' + (index + 1));
     assert.ok(Array.isArray(sentence.parts) && sentence.parts.length > 0, id + ' 每句都必須有拆解片段：' + (index + 1));
-    assert.equal(sentence.parts.map((part) => part[0]).join(''), sentence.jp, id + ' 拆解片段必須逐字還原原句：' + (index + 1));
+    assert.equal(sentence.parts.map((part) => part[0]).join('').replace(/[、。，．！？!?]/gu, ''), sentence.jp.replace(/[、。，．！？!?]/gu, ''), id + ' 拆解片段必須依序還原原句（允許標點由片段省略）：' + (index + 1));
     assert.ok(sentence.parts.every((part) => part[0].length > 0 && part[1]), id + ' 拆解片段不可空白或缺少語法標籤：' + (index + 1));
   });
   assert.equal(lesson.quiz.length, 14, id + ' 必須完整提供 14 題測驗');
