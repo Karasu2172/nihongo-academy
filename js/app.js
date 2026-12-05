@@ -828,7 +828,7 @@ review:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 9a7 7 0 0 1 11.5-2L20 12M4
 challenge:'<path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-5"/>',
 profile:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/>'
 };
-function render(keep){const a=$('#app');let view=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();if(V.type==='kana')view='<div class="ef-field-screen ef-kana-screen">'+view+'</div>';if(V.type==='sceneList'||V.type==='scene')view='<div class="ef-field-screen ef-simulation-screen">'+view+'</div>';a.innerHTML=view;
+function render(keep){const a=$('#app');let view=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();if(V.type==='kana')view='<div class="ef-field-screen ef-kana-screen">'+view+'</div>';if(V.type==='sceneList'||V.type==='scene')view='<div class="ef-field-screen ef-simulation-screen">'+view+'</div>';a.innerHTML=view;a.classList.remove('ef-view-enter');if(!keep){void a.offsetWidth;a.classList.add('ef-view-enter')}
 const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep)window.scrollTo(0,0)}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
@@ -854,7 +854,7 @@ document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.m!=
 if(e.target.id=='imp'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importText(r.result);e.target.value=''};r.readAsText(f)}});
 function importText(t){try{const o=JSON.parse(t);if(o.v!==1||typeof o.xp!=='number')throw 0;if(!confirm('匯入會覆蓋目前的學習資料，確定？'))return;S=Object.assign(blank(),o);save();toast('匯入成功');V={type:'tab',tab:'profile'};render()}catch(x){toast('匯入失敗：內容格式不正確')}}
 function init(){S=load();checkAch();setInterval(()=>{if(document.hidden)return;if(V.type=='lesson'||V.type=='quiz'||V.type=='scene'||V.type=='kana'){const d=day();d.sec++;if(L&&(V.type=='lesson'||(Q&&Q.lessonCtx)))L.elapsed++;if(d.sec==1800)award('daily:'+today(),20,'完成每日目標');if(V.type=='lesson'&&$('#tm'))$('#tm').textContent=tm();if(d.sec%10==0){if(L&&V.type=='lesson'){}save()}}},1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});render();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});render();setTimeout(()=>{document.documentElement.classList.add('ef-ready');const boot=$('#ef-boot');if(boot){boot.classList.add('out');setTimeout(()=>boot.remove(),520)}},720);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))}
 if(typeof document!=='undefined'&&document.getElementById('app'))init();
 })();
