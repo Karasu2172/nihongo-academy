@@ -62,3 +62,14 @@ Migrated the shared yellow metadata/answer label surfaces to canonical design to
 - `.ef-learning .chip` and its small annotation: now use the canonical ink/accent/border tokens.
 
 Only exact, uniquely matched declarations were changed. No status indicator colors, progress values, disabled states, or page-specific semantic states were remapped.
+
+
+## Phase 2.3 — Legacy theme alias bridge
+
+The canonical token root now also owns the legacy industrial theme aliases:
+
+- Accent, accent-hover, and accent-pressed aliases resolve to the canonical accent tokens.
+- Legacy yellow foreground ink resolves to the canonical dark ink token.
+- Legacy primary, secondary, and muted text aliases resolve to canonical text tokens.
+
+This avoids a risky mass replacement across older page rules: existing selectors keep their names and cascade order, while their shared palette values now inherit from one source of truth.
