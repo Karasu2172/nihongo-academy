@@ -124,6 +124,15 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[1].opts[lesson.quiz[1].a], lesson.forms[1].zh, id + ' 第二題正解必須對應第二組句型翻譯');
   assert.equal(lesson.quiz[2].opts[lesson.quiz[2].a], lesson.classes[0][2], id + ' 第三題正解必須對應第一組句型功能');
   assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
+  if (id === 'n1_03') {
+    assert.equal(lesson.classes[1][1], '複数の要素を主語にして、共に結果へ作用する', 'N1-03「が相まって」必須明確說明多個因素作為主語的構造');
+    assert.equal(lesson.classes[1][2], '將多個因素作為主語，說明它們共同促成結果', 'N1-03「が相まって」中文功能必須與「と相まって」區分');
+    assert.notEqual(lesson.classes[0][2], lesson.classes[1][2], 'N1-03 前兩組句型功能不可使用相同解釋');
+  }
+  assert.equal(lesson.quiz[8].say, lesson.forms[0].kana, id + ' 第一題聽辨必須播放第一組句型的完整假名例句');
+  assert.equal(lesson.quiz[9].say, lesson.forms[1].kana, id + ' 第二題聽辨必須播放第二組句型的完整假名例句');
+  assert.equal(lesson.quiz[8].opts[lesson.quiz[8].a], lesson.forms[0].zh, id + ' 第一題聽辨正解必須對應實際播放例句');
+  assert.equal(lesson.quiz[9].opts[lesson.quiz[9].a], lesson.forms[1].zh, id + ' 第二題聽辨正解必須對應實際播放例句');
   assert.equal(new Set([0, 1, 2, 3, 8, 9].map((index) => lesson.quiz[index].a)).size, 4, id + ' 六題選擇與聽辨題的正解位置必須涵蓋四個選項');
   [0, 1, 2, 3, 8, 9].forEach((index) => {
     assert.equal(lesson.quiz[index].opts.length, 4, id + ' 第 ' + (index + 1) + ' 題必須提供四個辨析選項');
@@ -145,6 +154,7 @@ n1Ids.forEach((id) => {
     assert.ok(Array.isArray(question.ok) && question.ok.length > 0, id + ' 第 ' + (index + 1) + ' 題必須有有效填空答案');
     assert.ok(question.q.includes('＿＿'), id + ' 填空題必須保留空格');
     assert.ok(form.jp.includes(question.ok[0]), id + ' 第 ' + (index + 1) + ' 題填空答案必須存在於原始例句');
+    assert.equal(form.jp.split(question.ok[0]).length - 1, 1, id + ' 第 ' + (index + 1) + ' 題填空句型必須在例句中唯一出現');
     assert.equal(question.q, '補上句型：' + form.jp.replace(question.ok[0], '＿＿'), id + ' 填空位置必須精確對應原始例句');
     assert.ok(question.why.includes(form.k), id + ' 填空解析必須指出考查的核心句型');
     assert.equal(question.ok.length, 1, id + ' 自動填空題答案必須明確且唯一');
