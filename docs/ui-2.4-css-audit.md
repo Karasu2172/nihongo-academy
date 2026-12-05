@@ -135,6 +135,6 @@ Reviewed the consolidated stylesheet and its integration points in `index.html` 
 - Found two byte-identical rule bodies. Removed only the later duplicate global `prefers-reduced-motion` rule; retained the repeated `.na-page-index b` declaration because it belongs to distinct media-query contexts.
 - Rechecked the Phase 2.6 state layer against the app's actual quiz and course state classes. No JavaScript or markup behavior was modified.
 - Kept the original single stylesheet entry in `index.html`; no asset or service-worker cache change was required.
-- Source validation after re-fetch: balanced CSS braces, phase blocks present, no remaining byte-identical rule bodies detected by the same conservative scan.
+- Source validation after re-fetch: balanced CSS braces and phase blocks present. One identical `.na-page-index b` declaration remains in two distinct media-query contexts; both are retained because each is part of a separate responsive rule set.
 
 Regression limitation: this was a source-level cascade and integration review. No rendered browser screenshots, real keyboard-only session, screen-reader pass, or physical iPhone/desktop visual test was performed. GitHub Actions results are reported separately and are not treated as passed until completed.
