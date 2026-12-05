@@ -331,6 +331,8 @@ const advancedVocabIds = new Set();
       assert.equal(new Set(question.opts).size, 4, id + ' 第 ' + (index + 1) + ' 題選項不可重複');
       assert.ok(Number.isInteger(question.a) && question.a >= 0 && question.a < question.opts.length, id + ' 第 ' + (index + 1) + ' 題正解索引無效');
     }
+    if (question.t === 'tf') assert.equal(typeof question.a, 'boolean', id + ' 第 ' + (index + 1) + ' 題是非答案必須為布林值');
+    if (question.t === 'listen') assert.ok(question.say && noKanji(question.say), id + ' 第 ' + (index + 1) + ' 題聽辨必須提供純假名播放文字');
   });
   assert.deepEqual(lesson.quiz.slice(0, 4).map((question) => question.t), ['mc', 'mc', 'mc', 'mc'], id + ' 前四題必須為句意與功能選擇題');
   assert.deepEqual(lesson.quiz.slice(4, 8).map((question) => question.t), ['tf', 'tf', 'tf', 'tf'], id + ' 第五至八題必須為是非辨析');
