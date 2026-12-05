@@ -124,6 +124,10 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[1].opts[lesson.quiz[1].a], lesson.forms[1].zh, id + ' 第二題正解必須對應第二組句型翻譯');
   assert.equal(lesson.quiz[2].opts[lesson.quiz[2].a], lesson.classes[0][2], id + ' 第三題正解必須對應第一組句型功能');
   assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
+  [0, 1, 2, 3, 8, 9].forEach((index) => {
+    assert.equal(lesson.quiz[index].opts.length, 4, id + ' 第 ' + (index + 1) + ' 題必須提供四個辨析選項');
+    assert.equal(new Set(lesson.quiz[index].opts).size, 4, id + ' 第 ' + (index + 1) + ' 題四個選項不可重複');
+  });
   assert.notEqual(lesson.quiz[4].a, lesson.quiz[5].a, id + ' 兩題句意是非題必須各有一題正確與錯誤');
   assert.notEqual(lesson.quiz[6].a, lesson.quiz[7].a, id + ' 兩題句型功能是非題必須各有一題正確與錯誤');
   assert.equal(lesson.quiz[4].a, lesson.quiz[4].q.endsWith('「' + lesson.forms[0].zh + '」。'), id + ' 第五題是非答案必須與句型語意一致');
@@ -175,6 +179,11 @@ n1Ids.forEach((id) => {
     assert.ok(question.q.includes('＿＿') && question.ok.length, id + ' 句型填空題缺少空格或答案');
   });
 });
+const n1ChoiceAnswerPositions = new Set(n1Ids.flatMap((id) => [0, 1, 2, 3, 8, 9].map((index) => D.lessons[id].quiz[index].a)));
+assert.ok(n1ChoiceAnswerPositions.size >= 3, 'N1 選擇題與聽辨題的正解位置必須分散，避免固定答案位置');
+assert.ok(n1Ids.some((id) => D.lessons[id].quiz[0].a > 0), 'N1 第一組句意選擇題不可全部固定第一個選項為正解');
+assert.ok(n1Ids.some((id) => D.lessons[id].quiz[8].a > 0), 'N1 聽辨題不可全部固定第一個選項為正解');
+
 n2Ids.forEach((id) => {
   const lesson = D.lessons[id];
   assert.equal(lesson.quiz.length, 14, id + ' 應有 14 題完整測驗');
