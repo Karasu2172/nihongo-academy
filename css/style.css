@@ -4258,3 +4258,311 @@ input[type=range] { accent-color: var(--ef-yellow); }
   .ef-course-item-name { flex: 1 1 calc(100% - 40px); }
   .ef-course-item .btn { margin-left: 32px; }
 }
+
+
+/* =========================================================
+   PHASE 4 — LEARNING / ASSESSMENT / RESULTS
+   Training bay, knowledge modules and tactical evaluation.
+========================================================= */
+.ef-learning, .ef-assessment, .ef-results {
+  position: relative;
+  isolation: isolate;
+  color: var(--ef-ink);
+}
+.ef-learning::before, .ef-assessment::before, .ef-results::before {
+  content: "TRAINING DIVISION  /  NIHONGO ACADEMY";
+  display: block;
+  padding: 5px 0 9px;
+  margin-bottom: 12px;
+  color: #626966;
+  border-bottom: 1px solid rgba(35,39,39,.25);
+  font: 800 9px var(--ef-font-display);
+  letter-spacing: .17em;
+}
+.ef-learning .top, .ef-assessment .top {
+  position: relative;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  color: #F0F1ED;
+  background: linear-gradient(110deg,#252A2B,#343A3A);
+  border: 1px solid rgba(20,23,24,.65);
+  border-bottom: 3px solid var(--ef-yellow);
+  box-shadow: 0 7px 18px rgba(31,34,34,.14);
+}
+.ef-learning .top b, .ef-assessment .top b {
+  flex: 1;
+  overflow: hidden;
+  color: #F2F3EF;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ef-learning .top .mut, .ef-assessment .top .mut {
+  color: #BBC1BC;
+  font: 800 10px var(--ef-font-display);
+  letter-spacing: .06em;
+}
+.ef-learning .steps {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 4px;
+  margin: 12px 0 18px;
+  padding: 5px;
+  background: rgba(42,47,47,.94);
+  border: 1px solid rgba(31,35,35,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+.ef-learning .step {
+  position: relative;
+  min-width: 0;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 6px;
+  color: #C3C8C3;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 1px;
+  font-size: 9px;
+  line-height: 1.25;
+}
+.ef-learning .step s {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  color: #24251F;
+  background: #929995;
+  text-decoration: none;
+  font: 900 9px var(--ef-font-display);
+  transform: rotate(45deg);
+}
+.ef-learning .step s::first-line { transform: rotate(-45deg); }
+.ef-learning .step small { color: #858D88; font-size: 8px; }
+.ef-learning .step.on {
+  color: #24251F;
+  background: linear-gradient(135deg,#F5E000,#E6D400);
+  border-color: #292C2D;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.2);
+  font-weight: 900;
+}
+.ef-learning .step.on s { color: #F5E000; background: #252929; }
+.ef-learning .step.on small { color: #575A4B; }
+.ef-learning .step.ok { border-bottom: 2px solid #B8E34C; }
+
+/* Content modules */
+.ef-learning > .card, .ef-learning .card,
+.ef-assessment > .card, .ef-results > .card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(15px,3vw,24px);
+  color: #E9EBE6;
+  background:
+    linear-gradient(130deg,rgba(255,255,255,.075),transparent 45%),
+    #303637;
+  border: 1px solid rgba(29,33,34,.55);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.075), 0 8px 22px rgba(31,35,35,.12);
+}
+.ef-learning .card + .card, .ef-learning > .card + .card { margin-top: 12px; }
+.ef-learning .card h3, .ef-assessment .card h3, .ef-results .card h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  color: #F1F2EE;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+  font-size: 16px;
+  font-weight: 850;
+}
+.ef-learning .card h3::before, .ef-assessment .card h3::before, .ef-results .card h3::before {
+  content: "";
+  width: 4px;
+  height: 17px;
+  flex: 0 0 4px;
+  background: var(--ef-yellow);
+}
+.ef-learning .mut, .ef-assessment .mut, .ef-results .mut { color: #AEB6B0; }
+.ef-learning .jp, .ef-assessment .jp, .ef-results .jp {
+  color: #F5F5F0;
+  font-family: var(--ef-font-jp, "Noto Sans JP", sans-serif);
+  font-size: clamp(19px,4vw,25px);
+  line-height: 1.65;
+}
+.ef-learning .kana { color: #D6DAD4; }
+.ef-learning .ro { color: #B7BEB8; }
+.ef-learning .zh { color: #E6E8E2; }
+.ef-learning .bub {
+  margin: 9px 0;
+  padding: 13px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.13);
+  border-left: 3px solid var(--ef-yellow);
+  border-radius: 1px;
+}
+.ef-learning .bub.b { border-left-color: #8EB6C0; }
+.ef-learning .fc {
+  color: #E9EBE6;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 1px;
+}
+.ef-learning .fc .mut { color: #AEB6B0; }
+.ef-learning .chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 3px;
+  padding: 7px 9px;
+  color: #272A27;
+  background: var(--ef-yellow);
+  border: 1px solid rgba(0,0,0,.35);
+  border-radius: 1px;
+  font-weight: 800;
+}
+.ef-learning .chip small { color: #555744; font-size: 9px; }
+.ef-learning .bad, .ef-results .bad { color: #FF9B91; }
+.ef-learning .good, .ef-results .good { color: #BCE66A; }
+.ef-learning table { width: 100%; border-collapse: collapse; color: #E7EAE4; }
+.ef-learning table td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.12); vertical-align: top; }
+.ef-learning table td:first-child { width: 28%; color: var(--ef-yellow); }
+
+/* Vocabulary flip cards — operator data tiles */
+.ef-learning .vgrid { gap: 9px; }
+.ef-learning .vc {
+  position: relative;
+  min-height: 138px;
+  padding: 13px;
+  color: #EDF0EA;
+  background: linear-gradient(145deg,rgba(255,255,255,.08),transparent 55%),#252A2B;
+  border: 1px solid rgba(255,255,255,.17);
+  border-top: 2px solid #777F7A;
+  border-radius: 1px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.ef-learning .vc.on {
+  background: linear-gradient(145deg,rgba(245,224,0,.13),transparent 60%),#303637;
+  border-color: var(--ef-yellow);
+  border-top-color: var(--ef-yellow);
+}
+.ef-learning .vc .f, .ef-learning .vc .b { color: #E9EBE6; }
+.ef-learning .vc .b { margin-top: 8px; }
+.ef-learning .vc .b b { color: var(--ef-yellow); font-size: 16px; }
+.ef-learning .vc .exs { margin-top: 9px; padding-top: 8px; color: #C3C9C2; border-top: 1px solid rgba(255,255,255,.12); font-size: 11px; line-height: 1.6; }
+
+/* Listen / shadowing controls */
+.ef-learning .spk {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  color: var(--ef-yellow);
+  background: rgba(245,224,0,.08);
+  border: 1px solid rgba(245,224,0,.45);
+  border-radius: 1px;
+}
+.ef-learning .spk:hover { color: #252820; background: var(--ef-yellow); }
+.ef-learning .card .btn { min-height: 38px; }
+
+/* Assessment terminal */
+.ef-assessment .top .bar {
+  max-width: 340px;
+  height: 5px;
+  flex: 1;
+  background: rgba(255,255,255,.18);
+  border: 0;
+  border-radius: 0;
+}
+.ef-assessment .top .bar i { background: var(--ef-yellow); }
+.ef-assessment > .card h2 {
+  margin: 13px 0 18px;
+  color: #F3F4EF;
+  font-size: clamp(20px,4.5vw,29px);
+  line-height: 1.45;
+}
+.ef-assessment .qtype {
+  display: inline-block;
+  padding: 5px 8px;
+  color: #24251F;
+  background: var(--ef-yellow);
+  border: 1px solid #171A1A;
+  font: 900 9px var(--ef-font-display);
+  letter-spacing: .12em;
+}
+.ef-assessment .opt {
+  position: relative;
+  min-height: 48px;
+  margin: 5px 0;
+  padding: 11px 13px;
+  color: #E8EAE5;
+  text-align: left;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 1px;
+}
+.ef-assessment .opt.sel {
+  color: #252820;
+  background: var(--ef-yellow);
+  border-color: #171A1A;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.22);
+  font-weight: 850;
+}
+.ef-assessment input, .ef-assessment select {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  color: #F0F1ED;
+  background: #202526;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 1px;
+}
+.ef-assessment .ans {
+  min-height: 54px;
+  margin: 12px 0;
+  padding: 8px;
+  background: rgba(245,224,0,.06);
+  border: 1px dashed rgba(245,224,0,.55);
+}
+.ef-assessment .tile { display: inline-flex; width: auto; margin: 3px; }
+.ef-assessment > .btn { width: 100%; margin-top: 12px; }
+
+/* Results / after-action report */
+.ef-results > h1 {
+  margin: 8px 0 18px;
+  color: #252929;
+  font: 900 clamp(28px,6vw,44px)/1.1 var(--ef-font-display);
+  letter-spacing: -.05em;
+}
+.ef-results > .card.row {
+  align-items: center;
+  min-height: 128px;
+  background:
+    linear-gradient(115deg,transparent 0 72%,rgba(245,224,0,.95) 72.1% 73%,transparent 73.1%),
+    #292E2F;
+  border-bottom: 3px solid var(--ef-yellow);
+}
+.ef-results > .card.row b { color: var(--ef-yellow); font: 900 42px var(--ef-font-display); }
+.ef-results .tag { display: inline-block; margin-bottom: 8px; }
+.ef-results .card p { line-height: 1.65; }
+.ef-results > .btn { width: 100%; margin-top: 14px; }
+
+@media(max-width:600px) {
+  .ef-learning .steps { gap: 2px; padding: 3px; }
+  .ef-learning .step { min-height: 66px; padding: 5px 3px; font-size: 8px; }
+  .ef-learning .step small { font-size: 7px; }
+  .ef-learning .vgrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ef-learning .top { gap: 7px; padding: 7px; }
+  .ef-learning .top b { font-size: 11px; }
+  .ef-assessment .top { gap: 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ef-learning .vc, .ef-assessment .opt { transition: none; }
+}
