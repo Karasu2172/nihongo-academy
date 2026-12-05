@@ -51,3 +51,14 @@ Added a shared primitive layer at the end of `css/style.css`:
 - Mobile controls receive a 44px minimum height.
 
 This layer intentionally does not rename selectors, alter DOM structure, change state classes, or remove historical rules. It centralizes shared contracts without flattening page-specific visual identities.
+
+
+## Phase 2.3 — Semantic color migration (first batch)
+
+Migrated the shared yellow metadata/answer label surfaces to canonical design tokens:
+
+- `.tag, .qtype`: dark foreground, accent fill, and border now use `--na-ink`, `--na-color-accent`, and `--na-color-border-strong`.
+- `.ef-assessment .qtype`: same semantic token contract; retains its assessment-specific typography and sizing.
+- `.ef-learning .chip` and its small annotation: now use the canonical ink/accent/border tokens.
+
+Only exact, uniquely matched declarations were changed. No status indicator colors, progress values, disabled states, or page-specific semantic states were remapped.
