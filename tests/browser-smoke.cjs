@@ -16,7 +16,7 @@ const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStar
 const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
 const n2Ids = Array.from({ length: 24 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
 const n1Ids = Array.from({ length: 24 }, (_, i) => 'n1_' + String(i + 1).padStart(2, '0'));
-const smokeIds = ['b01', 'g01', 'g23', 'n4_37', 'n3_24', 'n2_24', 'n1_24'];
+const smokeIds = ['g23', 'n4_37', 'n3_24', 'n2_24', 'n1_24'];
 
 async function clickTile(page, token) {
   await page.evaluate((value) => {
