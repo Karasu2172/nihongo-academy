@@ -5870,3 +5870,179 @@ button.opt:focus-visible,
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   UI 2.4 — PHASE 2.6 / ACCESSIBILITY & STATE CONSISTENCY
+   State cues remain semantic; no learning-state logic is changed.
+========================================================= */
+
+/* Selected answers: dark ink on signal yellow improves contrast. */
+button.opt.sel,
+.opt.sel,
+button.opt[aria-pressed="true"],
+button[aria-pressed="true"] {
+  color: var(--na-ink, #171B1D);
+  background: var(--na-color-accent, #F5DF00);
+  border-color: var(--na-color-accent, #F5DF00);
+  font-weight: 800;
+}
+
+button.opt.sel::before {
+  content: "✓";
+  display: inline-block;
+  margin-inline-end: 8px;
+  font-weight: 900;
+}
+
+button.opt:not(:disabled):hover {
+  border-color: var(--na-color-accent, #F5DF00);
+}
+
+button.opt:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Correct / incorrect feedback must not rely on color alone. */
+.good {
+  color: var(--na-color-success, #B8E34C);
+  font-weight: 750;
+}
+
+.bad {
+  color: var(--na-color-danger, #FF7B72);
+  font-weight: 750;
+}
+
+.ef-results .good,
+.ef-results .bad {
+  display: inline-block;
+  padding: 2px 5px;
+  border-inline-start: 2px solid currentColor;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+/* Disabled controls remain legible while clearly non-interactive. */
+button:disabled,
+button[aria-disabled="true"],
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: .58;
+  filter: grayscale(.35);
+  cursor: not-allowed;
+}
+
+button:disabled:focus-visible,
+button[aria-disabled="true"]:focus-visible {
+  outline-style: dashed;
+}
+
+/* Course progression: distinguish completed, available and locked rows. */
+.ef-course-item.is-done {
+  border-inline-start: 3px solid var(--na-color-success, #B8E34C);
+  background: color-mix(in srgb, var(--na-color-success, #B8E34C) 5%, transparent);
+}
+
+.ef-course-item.is-done .ef-course-item-status {
+  color: var(--na-color-success, #B8E34C);
+  font-weight: 750;
+}
+
+.ef-course-item.is-locked {
+  opacity: 1;
+  border-style: dashed;
+  border-color: var(--na-color-border, rgba(255,255,255,.18));
+  background: rgba(255,255,255,.025);
+}
+
+.ef-course-item.is-locked .ef-course-item-name,
+.ef-course-item.is-locked .ef-course-item-status,
+.ef-course-item.is-locked .ef-course-item-mark {
+  color: var(--na-color-text-muted, #AEB8B5);
+}
+
+.ef-course-item.is-planned .ef-course-item-status {
+  color: var(--na-color-text-muted, #AEB8B5);
+}
+
+/* Active grammar filters and completed profile achievements share clear state cues. */
+.gg-level.active {
+  color: var(--na-ink, #171B1D);
+  background: var(--na-color-accent, #F5DF00);
+  border-color: var(--na-color-accent, #F5DF00);
+}
+
+.gg-level.active strong,
+.gg-level.active span {
+  color: var(--na-ink, #171B1D);
+}
+
+.gg-node:focus-visible,
+.gg-level:focus-visible,
+.ef-profile-setting :focus-visible {
+  outline: 2px solid var(--na-color-accent, #F5DF00);
+  outline-offset: 3px;
+}
+
+.ef-profile-achievement.unlocked {
+  border-inline-start: 3px solid var(--na-color-success, #B8E34C);
+}
+
+.ef-profile-achievement.unlocked > b {
+  color: var(--na-color-success, #B8E34C);
+}
+
+/* Inputs expose invalid/focus states without changing validation behavior. */
+.ef-home input[aria-invalid="true"],
+.ef-course input[aria-invalid="true"],
+.gg-page input[aria-invalid="true"],
+.ef-review input[aria-invalid="true"],
+.ef-challenge input[aria-invalid="true"],
+.ef-profile input[aria-invalid="true"],
+.ef-home select[aria-invalid="true"],
+.ef-course select[aria-invalid="true"],
+.gg-page select[aria-invalid="true"],
+.ef-review select[aria-invalid="true"],
+.ef-challenge select[aria-invalid="true"],
+.ef-profile select[aria-invalid="true"] {
+  border-color: var(--na-color-danger, #FF7B72);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--na-color-danger, #FF7B72) 28%, transparent);
+}
+
+@media (prefers-contrast: more) {
+  .ef-course-item.is-locked,
+  .ef-profile-achievement,
+  .gg-node,
+  button.opt {
+    border-width: 2px;
+  }
+
+  .ef-course-item.is-locked .ef-course-item-name,
+  .ef-course-item.is-locked .ef-course-item-status {
+    color: var(--na-color-text, #F2F4F1);
+  }
+}
+
+@media (forced-colors: active) {
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  button.opt.sel,
+  .opt.sel,
+  .gg-level.active {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .ef-course-item.is-done,
+  .ef-profile-achievement.unlocked {
+    border-inline-start-color: Highlight;
+  }
+}
