@@ -283,6 +283,10 @@ assert.ok(D.lessons.n2_04.wrong.some((row) => row[0] === '肉が嫌いわけで�
 assert.ok(D.lessons.n2_05.wrong.some((row) => row[0] === '天気を応じて傘を持つ。' && row[1] === '天気に応じて傘を持つ。'), 'N2-05 に応じて必須使用助詞に');
 assert.ok(D.lessons.n2_06.wrong.some((row) => row[0] === '経験を基づいて小説を書いた。' && row[1] === '経験をもとに小説を書いた。'), 'N2-06 基づく與もとに不可混用助詞');
 assert.ok(D.lessons.n2_06.wrong.some((row) => row[0] === '資料に基づくて判断した。' && row[1] === '資料に基づいて判断した。'), 'N2-06 基づく的て形必須為基づいて');
+assert.ok(D.lessons.n2_04.wrong[2][2].includes('本身是正確句型'), 'N2-04 語意辨析必須說明わけがない本身文法正確但語意較強');
+assert.ok(D.lessons.n2_05.wrong[1][2].includes('原句本身可成立'), 'N2-05 必須區分原句文法正確與指定修飾目標的差別');
+assert.ok(D.lessons.n2_15.wrong[1][2].includes('本身正確'), 'N2-15 にすぎない須標示為語意差異而非文法錯誤');
+assert.ok(D.lessons.n2_16.wrong[2][2].includes('原句文法可成立'), 'N2-16 第一人稱用法辨析須標示語境自然度而非文法錯誤');
 
 
 const n2AdvancedInputChecks = [
