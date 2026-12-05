@@ -37,3 +37,17 @@ The following are intentional cascade candidates and were not merged blindly:
 ## Verification limits
 
 This is a source-level audit and safe cleanup. No browser-rendered screenshot or interactive device test was available during this pass; visual QA remains pending. The existing curriculum-integrity workflow is separate and must not be represented as passed unless GitHub Actions reports success.
+
+
+## Phase 2 shared component layer
+
+Added a shared primitive layer at the end of `css/style.css`:
+
+- Panels share semantic foreground and border tokens while retaining their individual layouts and decorative treatments.
+- Compact metadata labels share mono typography, sizing, and tracking.
+- Status surfaces share geometry and numeric alignment, but their semantic colors remain owned by the existing status rules.
+- Progress components share a track/fill contract using canonical surface and accent tokens.
+- Buttons, options, ghost controls, and icon controls share minimum touch-target sizing and focus-visible treatment.
+- Mobile controls receive a 44px minimum height.
+
+This layer intentionally does not rename selectors, alter DOM structure, change state classes, or remove historical rules. It centralizes shared contracts without flattening page-specific visual identities.
