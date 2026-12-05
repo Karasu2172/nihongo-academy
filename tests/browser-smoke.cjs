@@ -225,6 +225,8 @@ async function main() {
     }
   }
 
+  console.log('Browser checkpoint: progression lessons and quiz types completed');
+
   // Retake one completed N1 lesson with a single intentional error:
   // the missed item must enter SRS, while one-time XP rewards must not be duplicated.
   const xpBeforeRetake = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')).xp);
@@ -241,6 +243,8 @@ async function main() {
   assert.equal(retakeState.xp, xpBeforeRetake, '重考已完成課程不可重複發放 XP');
   assert.ok(retakeState.srs['q:n1_24:0'] && retakeState.srs['q:n1_24:0'].due, '重考答錯的題目必須加入間隔複習');
 
+  console.log('Browser checkpoint: retake XP idempotence and wrong-answer capture verified');
+
   // Isolate the missed question to make the review-session assertion deterministic.
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('nihongo-academy-v1'));
@@ -255,6 +259,7 @@ async function main() {
   assert.ok((await page.locator('#app').innerText()).includes('100%'), '複習題應能正常批改');
   await page.locator('button[data-act="resdone"]').click();
   const reviewedState = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
+  console.log('Browser checkpoint: spaced-repetition review completed');
   const reviewedQuestion = reviewedState.srs['q:n1_24:0'];
   assert.equal(reviewedQuestion.n, 1, '複習答對後應增加記憶練習次數');
   assert.equal(reviewedQuestion.box, 1, '複習答對後應提升一級記憶盒');
@@ -297,12 +302,15 @@ async function main() {
     serviceWorkers: 'allow'
   });
   const pwaPage = await pwaContext.newPage();
+  pwaPage.setDefaultTimeout(10000);
+  pwaPage.setDefaultNavigationTimeout(15000);
   pwaPage.on('pageerror', (error) => errors.push(error.message));
   await pwaPage.goto(BASE, { waitUntil: 'networkidle' });
   await pwaPage.evaluate(async () => Promise.race([
     navigator.serviceWorker.ready.then(() => true),
     new Promise((_, reject) => setTimeout(() => reject(new Error('Service Worker readiness timed out after 15 seconds')), 15000))
   ]));
+  console.log('Browser checkpoint: Service Worker activated');
   const cacheReport = await pwaPage.evaluate(async () => {
     const workerSource = await fetch('service-worker.js').then((response) => response.text());
     const version = workerSource.match(/const V=['"](nihongo-[^'"]+)['"]/)?.[1];
@@ -321,6 +329,7 @@ async function main() {
   for (const asset of cacheReport.requiredAssets) {
     assert.ok(cacheReport.cachedAssets.some((url) => url.endsWith('/' + asset)), '離線快取缺少 ' + asset);
   }
+  console.log('Browser checkpoint: required offline assets are cached');
   await pwaContext.setOffline(true);
   await pwaPage.reload({ waitUntil: 'domcontentloaded' });
   assert.ok((await pwaPage.locator('#app').innerText()).includes('日本語學院'), '離線重新載入後應顯示 App');
@@ -339,6 +348,7 @@ async function main() {
   await pwaPage.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
   await pwaPage.locator('button[data-act="start"][data-id="n1_01"]').click();
   assert.ok((await pwaPage.locator('#app').innerText()).includes('N1 文法 01'), '完全離線時仍應能開啟 N1 正式課程');
+  console.log('Browser checkpoint: N1 lesson opened while offline');
   await pwaContext.close();
   await browser.close();
 
