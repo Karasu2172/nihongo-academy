@@ -126,10 +126,10 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
   assert.notEqual(lesson.quiz[4].a, lesson.quiz[5].a, id + ' 兩題句意是非題必須各有一題正確與錯誤');
   assert.notEqual(lesson.quiz[6].a, lesson.quiz[7].a, id + ' 兩題句型功能是非題必須各有一題正確與錯誤');
-  assert.equal(lesson.quiz[4].a, lesson.quiz[4].q.includes(lesson.forms[0].zh), id + ' 第五題是非答案必須與句型語意一致');
-  assert.equal(lesson.quiz[5].a, lesson.quiz[5].q.includes(lesson.forms[1].zh), id + ' 第六題是非答案必須與句型語意一致');
-  assert.equal(lesson.quiz[6].a, lesson.quiz[6].q.includes(lesson.classes[0][2]), id + ' 第七題是非答案必須與第一組句型功能一致');
-  assert.equal(lesson.quiz[7].a, lesson.quiz[7].q.includes(lesson.classes[1][2]), id + ' 第八題是非答案必須與第二組句型功能一致');
+  assert.equal(lesson.quiz[4].a, lesson.quiz[4].q.endsWith('「' + lesson.forms[0].zh + '」。'), id + ' 第五題是非答案必須與句型語意一致');
+  assert.equal(lesson.quiz[5].a, lesson.quiz[5].q.endsWith('「' + lesson.forms[1].zh + '」。'), id + ' 第六題是非答案必須與句型語意一致');
+  assert.equal(lesson.quiz[6].a, lesson.quiz[6].q.endsWith('「' + lesson.classes[0][2] + '」。'), id + ' 第七題是非答案必須與第一組句型功能一致');
+  assert.equal(lesson.quiz[7].a, lesson.quiz[7].q.endsWith('「' + lesson.classes[1][2] + '」。'), id + ' 第八題是非答案必須與第二組句型功能一致');
   assert.deepEqual(Array.from(lesson.quiz[12].pairs, (pair) => Array.from(pair)), Array.from(lesson.classes, (row) => [row[0], row[2]]), id + ' 配對題必須對應本課全部核心句型');
   assert.equal(lesson.quiz[13].opts[lesson.quiz[13].a], lesson.summary[0], id + ' 總結題正解必須對應本課第一項重點');
   lesson.forms.slice(0, 2).forEach((form, index) => {
