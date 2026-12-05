@@ -5637,3 +5637,236 @@ button.opt:focus-visible,
     scroll-behavior: auto;
   }
 }
+
+
+/* =========================================================
+   UI 2.4 — PHASE 2.5 / RESPONSIVE & INTERACTION HARDENING
+   Narrow viewport protection, touch targets and safe-area fit.
+========================================================= */
+
+/* Prevent flex/grid children from forcing horizontal overflow. */
+.ef-home *,
+.ef-course *,
+.gg-page *,
+.ef-review *,
+.ef-challenge *,
+.ef-profile * {
+  min-width: 0;
+}
+
+.ef-home img,
+.ef-course img,
+.gg-page img,
+.ef-review img,
+.ef-challenge img,
+.ef-profile img,
+.ef-home svg,
+.ef-course svg,
+.gg-page svg,
+.ef-review svg,
+.ef-challenge svg,
+.ef-profile svg {
+  max-width: 100%;
+}
+
+.ef-home :where(h1,h2,h3,p),
+.ef-course :where(h1,h2,h3,p),
+.gg-page :where(h1,h2,h3,p),
+.ef-review :where(h1,h2,h3,p),
+.ef-challenge :where(h1,h2,h3,p),
+.ef-profile :where(h1,h2,h3,p) {
+  overflow-wrap: anywhere;
+}
+
+/* Six-tab navigation must remain evenly sized on compact iPhones. */
+#nav {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+#nav button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 2px;
+}
+
+#nav button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Course rows and challenge cards can wrap instead of compressing controls. */
+.ef-course-item {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ef-course-item-name {
+  flex: 1 1 120px;
+}
+
+.ef-course-item-status {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.ef-challenge-card-top {
+  flex-wrap: wrap;
+}
+
+.ef-challenge-card-type {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ef-challenge-card-body {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ef-challenge-card-body > div {
+  min-width: 0;
+}
+
+.ef-challenge-card-bottom {
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ef-challenge-card-bottom > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Interactive controls remain usable without hover and meet touch sizing. */
+.ef-home button,
+.ef-course button,
+.gg-page button,
+.ef-review button,
+.ef-challenge button,
+.ef-profile button,
+.ef-home summary,
+.ef-course summary,
+.gg-page summary,
+.ef-review summary,
+.ef-challenge summary,
+.ef-profile summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ef-home button:focus-visible,
+.ef-course button:focus-visible,
+.gg-page button:focus-visible,
+.ef-review button:focus-visible,
+.ef-challenge button:focus-visible,
+.ef-profile button:focus-visible,
+.ef-home summary:focus-visible,
+.ef-course summary:focus-visible,
+.gg-page summary:focus-visible,
+.ef-review summary:focus-visible,
+.ef-challenge summary:focus-visible,
+.ef-profile summary:focus-visible {
+  outline: 2px solid var(--na-color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  #app {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #nav {
+    gap: 1px;
+  }
+
+  #nav button {
+    min-height: 48px;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  #nav button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .ef-review-heading,
+  .ef-challenge-heading,
+  .ef-profile-heading,
+  .gg-heading {
+    align-items: flex-start;
+  }
+
+  .ef-review-heading > div:first-child,
+  .ef-challenge-heading > div:first-child,
+  .ef-profile-heading > div:first-child,
+  .gg-heading > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ef-course-item .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .ef-challenge-card-bottom .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  #app {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  #nav button span {
+    font-size: 8px;
+  }
+
+  .ef-challenge-card-top {
+    column-gap: 5px;
+  }
+
+  .ef-challenge-status {
+    flex: 1 0 100%;
+    text-align: end;
+  }
+
+  .ef-profile-metrics,
+  .ef-review-stats,
+  .gg-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 320px) {
+  #nav button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  #nav button span {
+    font-size: 7px;
+  }
+
+  .na-page-index {
+    min-width: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav button,
+  .ef-course-item,
+  .ef-challenge-card {
+    transition: none !important;
+  }
+}
