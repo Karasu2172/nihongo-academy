@@ -5486,3 +5486,154 @@ button.opt:focus-visible,
     min-height: 44px;
   }
 }
+
+
+/* =========================================================
+   UI 2.4 — PHASE 2.4 / SIX-SCREEN CONSISTENCY REFINEMENT
+   Shared rhythm and hierarchy; preserve each screen's identity.
+========================================================= */
+
+/* A consistent page frame without changing each screen's layout model. */
+.ef-home,
+.ef-course,
+.gg-page,
+.ef-review,
+.ef-challenge,
+.ef-profile {
+  --na-page-gutter: clamp(14px, 2.4vw, 24px);
+  color: var(--na-color-text);
+}
+
+/* Header rhythm: common baseline, local heading treatments stay intact. */
+.ef-home .ef-header,
+.ef-course .ef-page-header,
+.gg-page .gg-header,
+.ef-review .ef-review-header,
+.ef-challenge .ef-challenge-header,
+.ef-profile .ef-profile-header {
+  margin-bottom: var(--na-space-6);
+}
+
+.ef-home .ef-kicker,
+.ef-course .ef-kicker,
+.gg-page .gg-kicker,
+.ef-review .ef-kicker,
+.ef-challenge .ef-kicker,
+.ef-profile .ef-profile-code {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ef-course .ef-page-header,
+.gg-page .gg-heading,
+.ef-review .ef-review-heading,
+.ef-challenge .ef-challenge-heading,
+.ef-profile .ef-profile-heading {
+  min-width: 0;
+}
+
+.ef-course .ef-page-header p,
+.gg-page .gg-heading p,
+.ef-review .ef-review-heading p,
+.ef-challenge .ef-challenge-heading p,
+.ef-profile .ef-profile-heading p {
+  max-width: 58ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Common section rhythm and panel boundary; backgrounds remain component-owned. */
+.ef-home > section,
+.ef-course > section,
+.gg-page > section,
+.ef-review > section,
+.ef-challenge > section,
+.ef-profile > section {
+  min-width: 0;
+  scroll-margin-top: 20px;
+}
+
+.ef-home > section + section,
+.ef-course > section + section,
+.gg-page > section + section,
+.ef-review > section + section,
+.ef-challenge > section + section,
+.ef-profile > section + section {
+  margin-top: var(--na-space-4);
+}
+
+.ef-home .ef-section-heading,
+.ef-course .ef-section-heading,
+.gg-page .gg-section-title,
+.ef-review .ef-section-heading,
+.ef-challenge .ef-section-heading,
+.ef-profile .ef-section-heading {
+  min-width: 0;
+}
+
+/* Shared keyboard/mouse feedback, without overriding selected/locked semantics. */
+.ef-home a:focus-visible,
+.ef-course a:focus-visible,
+.gg-page a:focus-visible,
+.ef-review a:focus-visible,
+.ef-challenge a:focus-visible,
+.ef-profile a:focus-visible {
+  outline: 2px solid var(--na-color-accent);
+  outline-offset: 3px;
+}
+
+.ef-home .ef-record-panel,
+.ef-course .ef-course-overview,
+.gg-page .gg-search,
+.ef-review .ef-review-stat,
+.ef-challenge .ef-challenge-card,
+.ef-profile .ef-profile-identity {
+  border-color: var(--na-color-border);
+}
+
+/* Page identities: distinct signal placement, shared material language. */
+.ef-home .ef-hero { border-top: 2px solid var(--na-color-accent); }
+.ef-course .ef-course-overview { border-left: 2px solid var(--na-color-info); }
+.gg-page .gg-search { border-left: 2px solid var(--na-color-accent); }
+.ef-review .ef-review-main { border-left-color: var(--na-color-success); }
+.ef-challenge .ef-challenge-boss { border-top-color: var(--na-color-warning); }
+.ef-profile .ef-profile-identity { border-bottom-color: var(--na-color-info); }
+
+@media (max-width: 600px) {
+  .ef-home .ef-header,
+  .ef-course .ef-page-header,
+  .gg-page .gg-header,
+  .ef-review .ef-review-header,
+  .ef-challenge .ef-challenge-header,
+  .ef-profile .ef-profile-header {
+    margin-bottom: var(--na-space-5);
+  }
+
+  .ef-home > section + section,
+  .ef-course > section + section,
+  .gg-page > section + section,
+  .ef-review > section + section,
+  .ef-challenge > section + section,
+  .ef-profile > section + section {
+    margin-top: var(--na-space-3);
+  }
+
+  .ef-course .ef-page-header p,
+  .gg-page .gg-heading p,
+  .ef-review .ef-review-heading p,
+  .ef-challenge .ef-challenge-heading p,
+  .ef-profile .ef-profile-heading p {
+    max-width: 42ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-home > section,
+  .ef-course > section,
+  .gg-page > section,
+  .ef-review > section,
+  .ef-challenge > section,
+  .ef-profile > section {
+    scroll-behavior: auto;
+  }
+}
