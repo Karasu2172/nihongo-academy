@@ -214,7 +214,7 @@ assert.equal(n2Thirteen.quiz[1].opts[n2Thirteen.quiz[1].a], '他社に先駆け�
 assert.ok(!n2Thirteen.quiz[1].opts.includes('他社に先立ってサービスを始めた。'), 'N2-13 第二題不可把語意相近的「に先立って」當成唯一錯誤干擾項');
 
 assert.ok(D.lessons.n2_19.wrong.some((row) => row[0] === '一年に通して気温が高い。' && row[1] === '一年を通して気温が高い。'), 'N2-19 不可把「を通じて／を通して」的可互換用法標成錯誤，應檢查真正的助詞錯誤');
-assert.ok(D.lessons.n2_19.wrong.some((row) => row[0] === '友人に通じて仕事を紹介してもらった。' && row[1] === '友人を通じて仕事を紹介してもらった。'), 'N2-19 媒介用法應檢查を助詞，不可將兩種正確形式互相標錯');
+assert.ok(D.lessons.n2_19.wrong.some((row) => row[0] === 'インターネットに通じて情報を得る。' && row[1] === 'インターネットを通じて情報を得る。'), 'N2-19 媒介用法應檢查を助詞，不可將兩種正確形式互相標錯');
 
 const n2AdvancedInputChecks = [
   ['n2_21', ['にかけては', 'に関しては']],
