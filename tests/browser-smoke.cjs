@@ -321,6 +321,21 @@ async function main() {
   await pwaContext.setOffline(true);
   await pwaPage.reload({ waitUntil: 'domcontentloaded' });
   assert.ok((await pwaPage.locator('#app').innerText()).includes('日本語學院'), '離線重新載入後應顯示 App');
+  await pwaPage.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('nihongo-academy-v1')) || { v: 1, done: {} };
+    state.done = Object.fromEntries([
+      ...window.DATA.order,
+      ...window.DATA.orderN4,
+      ...window.DATA.orderN3,
+      ...window.DATA.orderN2
+    ].map((id) => [id, '2026-01-01']));
+    localStorage.setItem('nihongo-academy-v1', JSON.stringify(state));
+  });
+  await pwaPage.reload({ waitUntil: 'domcontentloaded' });
+  await pwaPage.locator('button[data-act="tab"][data-t="course"]').click();
+  await pwaPage.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+  await pwaPage.locator('button[data-act="start"][data-id="n1_01"]').click();
+  assert.ok((await pwaPage.locator('#app').innerText()).includes('N1 文法 01'), '完全離線時仍應能開啟 N1 正式課程');
   await pwaContext.close();
   await browser.close();
 
