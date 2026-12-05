@@ -1,6 +1,6 @@
 # Nihongo Academy — UI 2.4 Design System
 
-Status: Phase 1 foundation committed; visual regression still pending.
+Status: UI 2.4 source-level implementation and integration audit complete; browser/device visual regression and accessibility acceptance remain pending.
 
 ## Product visual direction
 Original industrial learning terminal inspired by the broad visual language of tactical science-fiction interfaces. Do not copy game assets, logos, or proprietary UI.
