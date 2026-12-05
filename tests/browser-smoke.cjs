@@ -16,7 +16,7 @@ const n4Ids = Array.from({ length: 37 }, (_, i) => 'n4_' + String(i + 1).padStar
 const n3Ids = Array.from({ length: 24 }, (_, i) => 'n3_' + String(i + 1).padStart(2, '0'));
 const n2Ids = Array.from({ length: 24 }, (_, i) => 'n2_' + String(i + 1).padStart(2, '0'));
 const n1Ids = Array.from({ length: 24 }, (_, i) => 'n1_' + String(i + 1).padStart(2, '0'));
-const smokeIds = ['g23', 'n4_37', 'n3_24', 'n2_24', 'n1_24'];
+const smokeIds = ['b01', 'g01', 'g23', 'n4_37', 'n3_24', 'n2_24', 'n1_24'];
 
 async function clickTile(page, token) {
   await page.evaluate((value) => {
@@ -97,7 +97,7 @@ async function main() {
 
   // Use isolated browser storage populated only with test data; never read or alter a learner's real device.
   const seed = {
-    v: 1, xp: 0, awards: {}, days: {}, done: Object.fromEntries([n5Ids[0], ...n5Ids.slice(1, 22), ...n4Ids.slice(0, 36), ...n3Ids.slice(0, 23), ...n2Ids.slice(0, 23), ...n1Ids.slice(0, 23)].map((id) => [id, '2026-01-01'])),
+    v: 1, xp: 0, awards: {}, days: {}, done: Object.fromEntries([...n5Ids.slice(1, 22), ...n4Ids.slice(0, 36), ...n3Ids.slice(0, 23), ...n2Ids.slice(0, 23), ...n1Ids.slice(0, 23)].map((id) => [id, '2026-01-01'])),
     results: {}, srs: {}, stats: {}, errs: {}, ach: {}, hist: [], last: null,
     rate: 0.85, best: {}, rev: {}, shadow: {}
   };
