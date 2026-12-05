@@ -299,7 +299,10 @@ async function main() {
   const pwaPage = await pwaContext.newPage();
   pwaPage.on('pageerror', (error) => errors.push(error.message));
   await pwaPage.goto(BASE, { waitUntil: 'networkidle' });
-  await pwaPage.evaluate(() => navigator.serviceWorker.ready);
+  await pwaPage.evaluate(async () => Promise.race([
+    navigator.serviceWorker.ready.then(() => true),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Service Worker readiness timed out after 15 seconds')), 15000))
+  ]));
   const cacheReport = await pwaPage.evaluate(async () => {
     const workerSource = await fetch('service-worker.js').then((response) => response.text());
     const version = workerSource.match(/const V=['"](nihongo-[^'"]+)['"]/)?.[1];
