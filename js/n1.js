@@ -21,7 +21,8 @@ const makeQuiz=(s)=>{
  const meaning0=rotateOptions(zh,0,0),meaning1=rotateOptions(zh,1,2);
  const function0=rotateOptions(func,0,1),function1=rotateOptions(func,1,2);
  const listen0=rotateOptions(zh,0,2),listen1=rotateOptions(zh,1,0);
- const fill=i=>input('補上句型：'+s.forms[i][1].replace(s.forms[i][5],'＿＿'),[s.forms[i][5]],'依句型固定接續填入核心表現。');
+ const summaryOptions=rotateOptions([s.summary[0],s.summary[1],s.summary[2],'四個句型在任何語境都可以互相替換。'],0,4);
+ const fill=i=>input('補上句型：'+s.forms[i][1].replace(s.forms[i][5],'＿＿'),[s.forms[i][5]],'本題考查「'+s.forms[i][0]+'」的固定形式；請依題幹中的接續關係填入完整句型。');
  const rotate=(seed%2)===0;
  const meaningForFirst=rotate?1:0,meaningForSecond=rotate?1:0;
  const functionForBoth=rotate?1:0;
@@ -38,7 +39,7 @@ const makeQuiz=(s)=>{
   listen(s.forms[1][2],zh,listen1.answer,'聽辨第二組核心句型。'),
   fill(0),fill(1),
   match(s.classes),
-  mc('本課重點為？',[s.summary[0],'本課只表達原因與結果。','本課只表達過去時間。','兩個句型在所有語境都能互換。'],0,s.summary[0])
+  mc('下列哪一項正確說明第一個核心句型「'+s.forms[0][0]+'」？',summaryOptions.opts,summaryOptions.answer,'本題聚焦第一個核心句型；請區分它與本課其他句型的語意焦點。')
  ];
 };
 const specs=[
