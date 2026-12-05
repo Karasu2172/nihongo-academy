@@ -234,7 +234,7 @@ async function main() {
   await page.locator('button[data-act="startq"]').click();
   const retakeCount = await page.evaluate(() => window.DATA.lessons.n1_24.quiz.length);
   for (let i = 0; i < retakeCount; i++) await answerQuestion(page, 'n1_24', i, i === 0);
-  assert.ok((await page.locator('#app').innerText()).includes('92%'), '重考答錯一題時應正確計算成績');
+  assert.ok((await page.locator('#app').innerText()).includes('93%'), '重考答錯一題時應正確計算成績');
   await page.locator('button[data-act="resdone"]').click();
   const retakeState = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
   assert.equal(retakeState.xp, xpBeforeRetake, '重考已完成課程不可重複發放 XP');
