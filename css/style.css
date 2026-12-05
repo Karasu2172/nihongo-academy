@@ -5199,6 +5199,18 @@ button{touch-action:manipulation}
   --na-muted-strong: #D5D9D5;
   --na-muted-soft: #AEB8B5;
   --na-ink: #171B1D;
+
+  /* Legacy industrial theme aliases now resolve through canonical tokens */
+  --ef-yellow: var(--na-color-accent);
+  --ef-yellow-bright: var(--na-color-accent-hover);
+  --ef-yellow-shadow: var(--na-color-accent-pressed);
+  --ef-yellow-ink: var(--na-ink);
+  --ef-ink: var(--na-color-text);
+  --ef-ink-soft: var(--na-color-text-secondary);
+  --ef-ink-muted: var(--na-color-text-muted);
+  --ef-text-primary: var(--na-color-text);
+  --ef-text-secondary: var(--na-color-text-secondary);
+  --ef-text-muted: var(--na-color-text-muted);
 }
 
 html, body {
