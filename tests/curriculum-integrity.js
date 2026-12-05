@@ -223,6 +223,9 @@ assert.ok(D.lessons.n2_22.wrong.some((row) => row[0] === '彼は学生のみな�
 assert.ok(D.lessons.n2_23.wrong.some((row) => row[0] === '影響は国内をとどまらず海外にも広がった' && row[1] === '影響は国内にとどまらず海外にも広がった'), 'N2-23 にとどまらず必須使用に');
 assert.ok(D.lessons.n2_23.wrong.some((row) => row[0] === 'この問題を都市部に限らず、地方でも起きている。' && row[1] === 'この問題は都市部に限らず、地方でも起きている。'), 'N2-23 主題助詞は不可誤用為を');
 
+assert.ok(D.lessons.n2_24.wrong.some((row) => row[0] === '状況をすると計画を変更すべきだ' && row[1] === '状況からすると計画を変更すべきだ'), 'N2-24 からすると的判斷依據不可省略から');
+assert.ok(D.lessons.n2_24.wrong.some((row) => row[0] === '彼は態度からしで失礼だ' && row[1] === '彼は態度からして失礼だ'), 'N2-24 からして必須保留固定形式');
+
 const n2AdvancedInputChecks = [
   ['n2_21', ['にかけては', 'に関しては']],
   ['n2_22', ['のみならず', 'ばかりか']],
