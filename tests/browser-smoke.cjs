@@ -27,11 +27,11 @@ async function clickTile(page, token) {
   }, token);
 }
 
-async function answerQuestion(page, lessonId, index) {
+async function answerQuestion(page, lessonId, index, forceWrong = false) {
   const q = await page.evaluate(({ id, i }) => window.DATA.lessons[id].quiz[i], { id: lessonId, i: index });
 
   if (q.t === 'mc' || q.t === 'listen') {
-    await page.locator('button[data-act="pick"][data-k="' + q.a + '"]').click();
+    await page.locator('button[data-act="pick"][data-k="' + (forceWrong ? (q.a + 1) % q.opts.length : q.a) + '"]').click();
   } else if (q.t === 'tf') {
     await page.locator('button[data-act="pick"][data-k="' + String(q.a) + '"]').click();
   } else if (q.t === 'multi') {
@@ -224,6 +224,21 @@ async function main() {
         id + ' 完成後必須正確解鎖下一級第一堂：' + nextLevel);
     }
   }
+
+  // Retake one completed N1 lesson with a single intentional error:
+  // the missed item must enter SRS, while one-time XP rewards must not be duplicated.
+  const xpBeforeRetake = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')).xp);
+  await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+  await page.locator('button[data-act="start"][data-id="n1_24"]').click();
+  for (let stage = 0; stage < 4; stage++) await page.locator('button[data-act="next"]').click();
+  await page.locator('button[data-act="startq"]').click();
+  const retakeCount = await page.evaluate(() => window.DATA.lessons.n1_24.quiz.length);
+  for (let i = 0; i < retakeCount; i++) await answerQuestion(page, 'n1_24', i, i === 0);
+  assert.ok((await page.locator('#app').innerText()).includes('92%'), '重考答錯一題時應正確計算成績');
+  await page.locator('button[data-act="resdone"]').click();
+  const retakeState = await page.evaluate(() => JSON.parse(localStorage.getItem('nihongo-academy-v1')));
+  assert.equal(retakeState.xp, xpBeforeRetake, '重考已完成課程不可重複發放 XP');
+  assert.ok(retakeState.srs['q:n1_24:0'] && retakeState.srs['q:n1_24:0'].due, '重考答錯的題目必須加入間隔複習');
 
   assert.equal(totalQuestions, expectedQuestions, '代表性課程的測驗題數應全部實際完成');
 
