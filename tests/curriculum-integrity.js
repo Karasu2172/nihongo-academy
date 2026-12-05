@@ -288,6 +288,10 @@ assert.ok(D.lessons.n2_05.wrong[1][2].includes('原句本身可成立'), 'N2-05 
 assert.ok(D.lessons.n2_15.wrong[1][2].includes('本身正確'), 'N2-15 にすぎない須標示為語意差異而非文法錯誤');
 assert.ok(D.lessons.n2_16.wrong[2][2].includes('原句文法可成立'), 'N2-16 第一人稱用法辨析須標示語境自然度而非文法錯誤');
 assert.equal(D.lessons.n2_22.wrong.length, 3, 'N2-22 必須提供三組彼此不同的錯誤辨析');
+['n2_18', 'n2_19', 'n2_21'].forEach((id) => {
+  assert.equal(D.lessons[id].wrong.length, 3, id + ' 必須提供三組錯誤辨析，不能依賴重複的自動範例');
+  assert.equal(new Set(D.lessons[id].wrong.map((row) => normalizeWrongExample(row[0]))).size, 3, id + ' 自動生成的第三組辨析不可與前兩組重複');
+});
 assert.ok(D.lessons.n2_22.wrong[2][0] !== D.lessons.n2_22.wrong[2][1], 'N2-22 第三組錯誤辨析不得由自動產生器複製正確句');
 
 
