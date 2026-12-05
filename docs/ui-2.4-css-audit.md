@@ -138,3 +138,17 @@ Reviewed the consolidated stylesheet and its integration points in `index.html` 
 - Source validation after re-fetch: balanced CSS braces and phase blocks present. One identical `.na-page-index b` declaration remains in two distinct media-query contexts; both are retained because each is part of a separate responsive rule set.
 
 Regression limitation: this was a source-level cascade and integration review. No rendered browser screenshots, real keyboard-only session, screen-reader pass, or physical iPhone/desktop visual test was performed. GitHub Actions results are reported separately and are not treated as passed until completed.
+
+
+## Phase 2.8 — Final integration and release audit
+
+Final source-level integration review on the `ui-2.0-industrial-orange` branch:
+
+- Confirmed the six primary screen families have matching CSS and application-code hooks: Home, Curriculum, Grammar, Review, Challenge, and Profile.
+- Confirmed `index.html` remains Traditional Chinese (`zh-Hant`) and references exactly one primary stylesheet, `css/style.css`.
+- Confirmed the Service Worker precache list includes the same stylesheet path and the active cache namespace is `nihongo-v126`. No new static asset or URL was introduced in UI 2.4, so no additional cache-version bump was necessary for this consolidation pass.
+- Re-fetched the complete stylesheet and verified balanced braces (0 net difference). The only CSS variable reference without a local declaration is `--ef-font-jp`, which has an explicit font-family fallback in the consuming declaration; it is not a runtime-breaking missing token.
+- Reconfirmed that page/state styling remains CSS-only. No curriculum records, lesson text, assessment answers, scoring, XP, unlock rules, storage schema, or application state logic were changed during UI 2.4.
+- GitHub Actions curriculum-integrity runs associated with the latest CSS and documentation commits were still queued at the time of this audit; they are not recorded as passed.
+
+Release boundary: UI 2.4 is source-level complete. Browser-rendered screenshots, actual iPhone Safari and desktop visual review, touch/keyboard interaction checks, and screen-reader testing remain acceptance tasks. This audit does not certify those unperformed checks.
