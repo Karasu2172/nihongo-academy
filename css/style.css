@@ -3345,3 +3345,267 @@ button:disabled {
 .gg-relations{display:flex;flex-direction:column;gap:7px;margin:17px 0;padding:11px;background:#171717;border-left:2px solid #FFF100;color:#aaa;font-size:9px}
 @media(min-width:620px){.gg-levels{grid-template-columns:repeat(3,minmax(0,1fr))}.gg-node-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gg-detail{padding:20px}.gg-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.gg-heading h1{font-size:22px}.gg-overview>div{padding:9px}.gg-overview b{font-size:20px}.gg-level{padding:9px}}
+
+
+/* =========================================================
+   ENDFIELD VISUAL FOUNDATION / PHASE 1
+   Reference: official Endfield web direction + supplied
+   in-game operator roster and skill-tree screenshots.
+   Original implementation; no proprietary game assets.
+========================================================= */
+:root {
+  /* Neutral industrial canvas */
+  --ef-canvas: #C7C8C6;
+  --ef-canvas-light: #E1E2DF;
+  --ef-canvas-bright: #F0F0ED;
+  --ef-canvas-shadow: #A7A9A7;
+  --ef-graphite: #292B2C;
+  --ef-graphite-deep: #17191A;
+  --ef-graphite-soft: #414445;
+  --ef-steel: #737777;
+  --ef-steel-light: #A4A7A5;
+  --ef-paper: #E8E9E6;
+  --ef-paper-white: #F6F6F2;
+  --ef-ink: #242627;
+  --ef-ink-soft: #505455;
+  --ef-ink-muted: #747978;
+  --ef-yellow: #F5E000;
+  --ef-yellow-bright: #FFE900;
+  --ef-yellow-shadow: #B6A900;
+  --ef-yellow-ink: #25251C;
+  --ef-alert: #D94B43;
+  --ef-success: #9DCE37;
+  --ef-cyan: #49A9C0;
+
+  /* Semantic surfaces */
+  --ef-bg: var(--ef-canvas);
+  --ef-surface: rgba(238,239,236,.78);
+  --ef-surface-solid: var(--ef-paper);
+  --ef-surface-dark: rgba(34,37,38,.92);
+  --ef-surface-strong: var(--ef-graphite);
+  --ef-border: rgba(38,41,42,.22);
+  --ef-border-light: rgba(255,255,255,.58);
+  --ef-border-dark: rgba(20,22,23,.55);
+  --ef-text: var(--ef-ink);
+  --ef-text-secondary: var(--ef-ink-soft);
+  --ef-text-muted: var(--ef-ink-muted);
+  --ef-text-inverse: var(--ef-paper-white);
+  --ef-accent: var(--ef-yellow);
+  --ef-accent-strong: var(--ef-yellow-bright);
+
+  /* Geometry: technical, not rounded consumer-app cards */
+  --ef-cut: 12px;
+  --ef-cut-small: 7px;
+  --ef-radius: 2px;
+  --ef-radius-control: 3px;
+  --ef-line: 1px;
+  --ef-line-strong: 2px;
+  --ef-space-1: 4px;
+  --ef-space-2: 8px;
+  --ef-space-3: 12px;
+  --ef-space-4: 16px;
+  --ef-space-5: 20px;
+  --ef-space-6: 24px;
+  --ef-space-7: 32px;
+  --ef-space-8: 40px;
+
+  /* Type scale */
+  --ef-font-ui: "Arial", "Noto Sans TC", "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+  --ef-font-display: "Arial Narrow", "Roboto Condensed",
+    "Noto Sans TC", sans-serif;
+  --ef-size-micro: 9px;
+  --ef-size-caption: 11px;
+  --ef-size-body: 14px;
+  --ef-size-subhead: 17px;
+  --ef-size-title: 24px;
+  --ef-size-display: clamp(30px, 7vw, 56px);
+  --ef-track-label: .12em;
+  --ef-track-display: -.035em;
+
+  /* Motion tokens */
+  --ef-ease-ui: cubic-bezier(.2,.72,.18,1);
+  --ef-ease-snap: cubic-bezier(.16,1,.3,1);
+  --ef-ease-mechanical: cubic-bezier(.76,0,.24,1);
+  --ef-duration-fast: 140ms;
+  --ef-duration-ui: 260ms;
+  --ef-duration-panel: 420ms;
+  --ef-duration-scene: 680ms;
+
+  /* Layering and shadows */
+  --ef-shadow-panel: 0 8px 24px rgba(27,30,31,.12);
+  --ef-shadow-floating: 0 16px 42px rgba(20,22,23,.2);
+  --ef-shadow-inset: inset 0 1px 0 rgba(255,255,255,.52);
+  --ef-z-content: 1;
+  --ef-z-overlay: 20;
+  --ef-z-dialog: 40;
+  --ef-z-system: 60;
+
+  /* Backwards-compatible aliases for existing screens */
+  --bg: var(--ef-graphite-deep);
+  --bg-deep: #101213;
+  --panel: #252829;
+  --panel-2: #303435;
+  --panel-3: #3B4041;
+  --panel-4: #505556;
+  --yellow: var(--ef-yellow);
+  --yellow-button: var(--ef-yellow);
+  --yellow-hover: var(--ef-yellow-bright);
+  --yellow-pressed: var(--ef-yellow-shadow);
+}
+
+/* Technical surface primitives */
+.ef-surface-light {
+  color: var(--ef-text);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.46), transparent 34%),
+    linear-gradient(135deg, rgba(255,255,255,.32), transparent 52%),
+    var(--ef-surface-solid);
+  border: 1px solid var(--ef-border-light);
+  box-shadow: var(--ef-shadow-inset), var(--ef-shadow-panel);
+}
+.ef-surface-dark {
+  color: var(--ef-text-inverse);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.08), transparent 42%),
+    var(--ef-surface-strong);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+.ef-surface-yellow {
+  color: var(--ef-yellow-ink);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.28), transparent 55%),
+    var(--ef-yellow);
+}
+.ef-cut-corner {
+  clip-path: polygon(0 0, calc(100% - var(--ef-cut)) 0, 100% var(--ef-cut), 100% 100%, var(--ef-cut) 100%, 0 calc(100% - var(--ef-cut)));
+}
+.ef-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, var(--ef-ink), rgba(36,38,39,.08) 78%, transparent);
+}
+.ef-kicker {
+  color: var(--ef-ink-muted);
+  font: 800 var(--ef-size-micro)/1.35 var(--ef-font-display);
+  letter-spacing: var(--ef-track-label);
+  text-transform: uppercase;
+}
+.ef-number {
+  font-family: var(--ef-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ef-track-display);
+}
+.ef-accent-mark {
+  display: inline-block;
+  width: 22px;
+  height: 3px;
+  background: var(--ef-yellow);
+  box-shadow: 0 0 12px rgba(245,224,0,.24);
+}
+
+/* Blueprint / technical drawing background layers */
+.ef-blueprint {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ef-canvas);
+  background-image:
+    linear-gradient(30deg, transparent 49.7%, rgba(40,43,44,.075) 50%, transparent 50.3%),
+    linear-gradient(150deg, transparent 49.7%, rgba(40,43,44,.055) 50%, transparent 50.3%),
+    linear-gradient(rgba(40,43,44,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40,43,44,.045) 1px, transparent 1px);
+  background-size: 180px 180px, 220px 220px, 32px 32px, 32px 32px;
+}
+.ef-blueprint::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .2;
+  background-image: radial-gradient(rgba(30,32,33,.34) .55px, transparent .7px);
+  background-size: 4px 4px;
+  mask-image: linear-gradient(135deg, #000 0%, transparent 68%);
+}
+.ef-orbit-line {
+  position: relative;
+  border: 1px solid rgba(38,41,42,.22);
+  border-radius: 50%;
+}
+.ef-orbit-line::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: 50%;
+  right: -3px;
+  background: var(--ef-yellow);
+  border: 1px solid var(--ef-ink);
+  transform: translateY(-50%);
+}
+
+/* Icon containers: original geometric glyphs can be inserted later */
+.ef-icon-frame {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  color: var(--ef-ink);
+  background: rgba(232,233,230,.52);
+  border: 1px solid rgba(36,38,39,.3);
+  transform: rotate(45deg);
+}
+.ef-icon-frame > * { transform: rotate(-45deg); }
+.ef-icon-frame.is-active {
+  color: var(--ef-yellow-ink);
+  background: var(--ef-yellow);
+  border-color: var(--ef-ink);
+}
+.ef-icon-frame.is-locked {
+  color: var(--ef-ink-muted);
+  background: rgba(74,77,77,.22);
+  opacity: .66;
+}
+
+/* Motion primitives; reduced-motion preference always wins */
+@keyframes ef-panel-enter {
+  from { opacity: 0; transform: translate3d(22px,0,0); clip-path: inset(0 0 0 18%); }
+  to { opacity: 1; transform: translate3d(0,0,0); clip-path: inset(0); }
+}
+@keyframes ef-line-scan {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+@keyframes ef-node-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(245,224,0,0); }
+  50% { box-shadow: 0 0 0 7px rgba(245,224,0,.14); }
+}
+@keyframes ef-loading-sweep {
+  0% { transform: translateX(-130%) skewX(-24deg); }
+  100% { transform: translateX(230%) skewX(-24deg); }
+}
+.ef-motion-enter { animation: ef-panel-enter var(--ef-duration-panel) var(--ef-ease-snap) both; }
+.ef-motion-node { animation: ef-node-pulse 2.4s ease-in-out infinite; }
+.ef-motion-scan { position: relative; overflow: hidden; }
+.ef-motion-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  animation: ef-loading-sweep 1.8s var(--ef-ease-ui) infinite;
+  pointer-events: none;
+}
+:focus-visible {
+  outline: 2px solid var(--ef-yellow-shadow);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
