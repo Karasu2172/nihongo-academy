@@ -226,6 +226,8 @@ assert.ok(D.lessons.n2_23.wrong.some((row) => row[0] === 'この問題を都市�
 assert.ok(D.lessons.n2_24.wrong.some((row) => row[0] === '状況をすると計画を変更すべきだ' && row[1] === '状況からすると計画を変更すべきだ'), 'N2-24 からすると的判斷依據不可省略から');
 assert.ok(D.lessons.n2_24.wrong.some((row) => row[0] === '彼は態度からしで失礼だ' && row[1] === '彼は態度からして失礼だ'), 'N2-24 からして必須保留固定形式');
 
+assert.ok(D.lessons.n2_17.wrong.some((row) => row[0] === '実情を即して法律を説明する。' && row[1] === '実情に即して法律を説明する。'), 'N2-17 に即して必須使用に，不可將可成立的に沿って誤標為錯誤');
+
 const n2AdvancedInputChecks = [
   ['n2_21', ['にかけては', 'に関しては']],
   ['n2_22', ['のみならず', 'ばかりか']],
