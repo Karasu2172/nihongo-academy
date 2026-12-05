@@ -396,10 +396,9 @@ function course(){
 
   return `
     <div class="ef-course">
-      <header class="ef-page-header">
+      <header class="ef-page-header na-standard-header">
         <div class="ef-kicker">ACADEMY DATABASE / CURRICULUM</div>
-        <h1>課程資料庫</h1>
-        <p>從文字、發音到 JLPT，逐步建立完整日語能力。</p>
+        <div class="na-standard-heading"><div><h1>課程資料庫</h1><p>從文字、發音到 JLPT，逐步建立完整日語能力。</p></div>${pageIndex(2)}</div>
       </header>
 
       <section class="ef-course-overview">
