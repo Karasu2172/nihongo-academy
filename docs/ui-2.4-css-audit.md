@@ -96,3 +96,17 @@ Applied a scoped refinement layer for the six primary screens: Home, Curriculum,
 - Added compact-screen spacing adjustments and reduced-motion-safe behavior.
 
 The refinement is CSS-only. It does not change HTML templates, JavaScript, curriculum records, quiz data, XP, unlock rules, learning history, storage schema, or PWA assets. This pass is source-level; visual screenshot/device verification remains pending.
+
+
+## Phase 2.5 — Responsive and interaction hardening
+
+Added a CSS-only responsive pass across the six primary screens:
+
+- Protected flex/grid children and text blocks from forcing horizontal overflow.
+- Kept the six-item bottom navigation evenly distributed at compact widths, with constrained labels and consistent tap height.
+- Allowed course rows and challenge-card metadata/actions to wrap instead of compressing or overflowing.
+- Standardized keyboard focus visibility for buttons and disclosure summaries.
+- Added compact-width refinements at 420px, 360px, and 320px, including two-column metric layouts on the narrowest screens.
+- Preserved safe-area padding already used by the app shell and navigation; no markup or navigation behavior was changed.
+
+Source-level checks confirm balanced CSS braces and the presence of the new responsive rules. Actual viewport rendering, touch interaction, and iPhone Safari testing are still required before declaring device QA complete.
