@@ -5107,3 +5107,265 @@ button{touch-action:manipulation}
 .ef-hero{background:linear-gradient(135deg,rgba(255,255,255,.075),transparent 52%),#292d2e!important}
 .ef-hero::before{right:18px;bottom:8px;left:auto;top:auto;width:auto;height:auto;background:none;color:rgba(245,224,0,.12);font:900 clamp(42px,12vw,88px)/.8 var(--ef-font-display);content:"NA / 01"}
 .ef-hero::after{opacity:.07!important}
+
+
+/* =========================================================
+   UI 2.4 — DESIGN SYSTEM CONSOLIDATION / FOUNDATION
+   Canonical semantic tokens and restrained component language.
+   Keep legacy aliases above for safe incremental migration.
+========================================================= */
+:root {
+  color-scheme: dark;
+
+  /* Canonical palette */
+  --na-color-canvas: #171B1D;
+  --na-color-surface: #242B2D;
+  --na-color-surface-raised: #30383A;
+  --na-color-surface-inset: #111617;
+  --na-color-text: #F2F4F1;
+  --na-color-text-secondary: #D5D9D5;
+  --na-color-text-muted: #AEB8B5;
+  --na-color-text-disabled: #77817E;
+  --na-color-accent: #F5DF00;
+  --na-color-accent-hover: #FFE95A;
+  --na-color-accent-pressed: #C8B700;
+  --na-color-border: rgba(213,217,213,.18);
+  --na-color-border-strong: rgba(213,217,213,.32);
+  --na-color-success: #A9CF65;
+  --na-color-warning: #F0B85B;
+  --na-color-danger: #E47770;
+  --na-color-info: #78B8C7;
+
+  /* Geometry and spacing */
+  --na-radius-panel: 3px;
+  --na-radius-control: 2px;
+  --na-radius-pill: 999px;
+  --na-space-1: 4px;
+  --na-space-2: 8px;
+  --na-space-3: 12px;
+  --na-space-4: 16px;
+  --na-space-5: 20px;
+  --na-space-6: 24px;
+  --na-space-7: 32px;
+  --na-space-8: 40px;
+  --na-border-thin: 1px;
+  --na-border-strong: 2px;
+
+  /* Typography */
+  --na-font-interface: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --na-font-japanese: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --na-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --na-type-micro: 10px;
+  --na-type-caption: 12px;
+  --na-type-body: 14px;
+  --na-type-reading: 16px;
+  --na-type-subhead: 18px;
+  --na-type-heading: 24px;
+
+  /* Motion and elevation */
+  --na-shadow-panel: 0 8px 24px rgba(0,0,0,.22);
+  --na-shadow-floating: 0 14px 34px rgba(0,0,0,.32);
+  --na-motion-fast: 140ms;
+  --na-motion-normal: 220ms;
+  --na-motion-slow: 360ms;
+  --na-ease-standard: cubic-bezier(.2,.72,.18,1);
+
+  /* Legacy aliases: migrate components incrementally */
+  --bg: var(--na-color-canvas);
+  --bg-deep: #111617;
+  --panel: var(--na-color-surface);
+  --panel-2: var(--na-color-surface-raised);
+  --panel-3: #3B4547;
+  --panel-4: #4A5557;
+  --white: var(--na-color-text);
+  --text: var(--na-color-text);
+  --muted: var(--na-color-text-muted);
+  --tertiary: #94A09C;
+  --disabled: #596360;
+  --yellow: var(--na-color-accent);
+  --yellow-button: var(--na-color-accent);
+  --yellow-hover: var(--na-color-accent-hover);
+  --yellow-pressed: var(--na-color-accent-pressed);
+  --line: var(--na-color-border);
+  --line-soft: rgba(213,217,213,.10);
+  --glass: rgba(17,22,23,.94);
+  --glass-soft: rgba(24,31,33,.92);
+  --glass-light: rgba(213,217,213,.08);
+  --radius-xs: var(--na-radius-control);
+  --radius-sm: var(--na-radius-control);
+  --radius-md: var(--na-radius-panel);
+  --radius-lg: var(--na-radius-panel);
+  --radius-pill: var(--na-radius-pill);
+  --na-muted-strong: #D5D9D5;
+  --na-muted-soft: #AEB8B5;
+  --na-ink: #171B1D;
+}
+
+html, body {
+  color: var(--na-color-text);
+  background: var(--na-color-canvas);
+  font-family: var(--na-font-interface);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(213,217,213,.055), transparent 54%),
+    var(--na-color-canvas);
+}
+
+#app {
+  max-width: 1120px;
+}
+
+#app::before {
+  opacity: .055;
+  background-size: 48px 48px;
+}
+
+.card {
+  color: var(--na-color-text);
+  background: var(--na-color-surface);
+  border: var(--na-border-thin) solid var(--na-color-border);
+  border-radius: var(--na-radius-panel);
+  box-shadow: var(--na-shadow-panel);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.card::before {
+  width: 2px;
+  height: 26px;
+  background: var(--na-color-accent);
+}
+
+.card::after {
+  opacity: .35;
+}
+
+h1, h2, h3 {
+  color: var(--na-color-text);
+}
+
+.btn, .btn.ghost, .ghost, button.opt {
+  border-radius: var(--na-radius-control) !important;
+  transition:
+    color var(--na-motion-fast) var(--na-ease-standard),
+    background-color var(--na-motion-fast) var(--na-ease-standard),
+    border-color var(--na-motion-fast) var(--na-ease-standard),
+    transform var(--na-motion-fast) var(--na-ease-standard);
+}
+
+.btn {
+  color: var(--na-ink);
+  background: var(--na-color-accent);
+  border: 1px solid var(--na-color-accent);
+  font-weight: 750;
+}
+
+.btn:hover { background: var(--na-color-accent-hover); }
+.btn:active { background: var(--na-color-accent-pressed); }
+.btn::before { border-radius: 1px !important; }
+.btn.ghost, .ghost, button.opt {
+  color: var(--na-color-text);
+  background: var(--na-color-surface-raised);
+  border: 1px solid var(--na-color-border-strong);
+}
+button.opt.sel, .opt.sel {
+  color: var(--na-ink);
+  background: var(--na-color-accent);
+  border-color: var(--na-color-accent);
+}
+
+#nav {
+  background: rgba(17,22,23,.96);
+  border-top: 1px solid var(--na-color-border);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#nav button { color: var(--na-color-text-muted); }
+#nav button.on { color: var(--na-color-accent); }
+
+.jp {
+  color: var(--na-color-text) !important;
+  font-family: var(--na-font-japanese);
+  font-size: clamp(19px, 2.2vw, 22px);
+  line-height: 1.65;
+  font-weight: 650;
+}
+.jp.big { font-size: clamp(23px, 3vw, 28px); }
+.kana {
+  color: var(--na-color-accent) !important;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.zh, .ro, .mut, .ef-muted, .ef-profile-note, .ef-challenge-note {
+  color: var(--na-color-text-secondary) !important;
+}
+.ro { color: var(--na-color-text-muted) !important; }
+
+.ef-page-header h1, .gg-heading h1, .ef-review-heading h1,
+.ef-challenge-heading h1, .ef-profile-heading h1 {
+  display: inline-block;
+  padding: 0 0 7px !important;
+  color: var(--na-color-text) !important;
+  background: transparent !important;
+  border-bottom: 2px solid var(--na-color-accent);
+  line-height: 1.3 !important;
+  box-decoration-break: initial;
+  -webkit-box-decoration-break: initial;
+}
+.ef-home .ef-section-heading h3, .ef-course .ef-section-heading h3,
+.ef-review h2, .ef-challenge h2, .ef-profile h2, .gg-results-head h2 {
+  color: var(--na-color-text) !important;
+  border-left: 2px solid var(--na-color-accent);
+  padding: 2px 0 2px 10px;
+}
+.ef-kicker, .gg-kicker, .ef-profile-code, .ef-section-index {
+  color: var(--na-color-accent) !important;
+  letter-spacing: .14em !important;
+}
+
+.ef-home .ef-hero { background-color: var(--na-color-surface) !important; }
+.ef-course .ef-course-overview { background-color: var(--na-color-surface) !important; }
+.gg-page .gg-search { border-color: var(--na-color-border-strong); }
+.ef-review .ef-review-main { border-left: 2px solid rgba(245,223,0,.48); }
+.ef-challenge .ef-challenge-boss { border-top: 2px solid var(--na-color-accent); }
+.ef-profile .ef-profile-identity { border-bottom: 2px solid rgba(245,223,0,.42); }
+
+:focus-visible {
+  outline: 2px solid var(--na-color-accent) !important;
+  outline-offset: 3px;
+}
+
+@media (min-width: 760px) {
+  #app { padding-left: 28px; padding-right: 28px; }
+  #nav {
+    left: 50%;
+    right: auto;
+    width: min(720px, calc(100vw - 40px));
+    transform: translateX(-50%);
+    border: 1px solid var(--na-color-border);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+  }
+}
+
+@media (max-width: 600px) {
+  #app {
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+  .jp { line-height: 1.72; }
+  .card { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
