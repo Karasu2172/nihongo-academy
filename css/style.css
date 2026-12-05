@@ -5047,3 +5047,6 @@ button{touch-action:manipulation}
   .ef-home>section,.ef-course>section,.ef-review>section,.ef-challenge>section,.ef-profile>section{animation:none!important}
   .ef-progress-track i,.ef-review-track i,.ef-profile-progress-fill,.ef-profile-skill-track i{transition:none!important}
 }
+
+.na-icon-button{display:grid;place-items:center;width:42px;min-width:42px;padding:8px}
+.na-icon-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
