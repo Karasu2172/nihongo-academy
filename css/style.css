@@ -4909,3 +4909,141 @@ input,select,textarea,.gg-search input{color:#f5f6f7!important}input::placeholde
 @keyframes na-screen-in{from{opacity:0;transform:translate3d(0,12px,0);filter:blur(2px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
 @media(max-width:420px){.ef-header{gap:8px}.ef-brand{font-size:21px}.na-standard-heading{gap:8px}.na-page-index b{font-size:20px}.ef-course-group-no{width:38px!important;min-width:38px!important;height:38px!important}.ef-course-group summary{gap:8px}.ef-course-item{gap:8px}.ef-course-item-name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.ef-home,.ef-course,.gg-page,.ef-review,.ef-challenge,.ef-profile,.ef-learning,.ef-assessment,.ef-results,.ef-field-screen{animation:none!important}.ef-course-group[open]>.ef-course-group-content{animation:none!important}.btn::after{display:none!important}}
+
+
+/* UI 2.2 — editorial consistency, legibility, motion and decoration safety */
+:root{
+  --na-display:clamp(25px,6.2vw,30px);
+  --na-heading:17px;
+  --na-body:14px;
+  --na-caption:12px;
+  --na-micro:10px;
+  --na-motion:cubic-bezier(.22,.68,.18,1);
+}
+.ef-home,.ef-course,.gg-page,.ef-review,.ef-challenge,.ef-profile{
+  width:min(100%,1120px);
+  margin-inline:auto;
+}
+.ef-header,.ef-page-header,.gg-header,.ef-review-header,.ef-challenge-header,.ef-profile-header{
+  margin:0 0 22px;
+  padding:0 0 14px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+.ef-kicker,.gg-kicker,.ef-profile-code,.ef-section-index,.ef-course-section-heading .ef-kicker{
+  color:#c0c8c6!important;
+  font-size:var(--na-micro)!important;
+  font-weight:750;
+  line-height:1.55;
+  letter-spacing:.14em!important;
+}
+.ef-brand{font-size:clamp(21px,5vw,25px);line-height:1.2}
+.ef-page-header h1,.gg-heading h1,.ef-review-heading h1,.ef-challenge-heading h1,.ef-profile-heading h1{
+  font-size:var(--na-display)!important;
+  line-height:1.16!important;
+  letter-spacing:-.025em;
+  margin:5px 0 8px!important;
+}
+.ef-page-header p,.gg-heading p,.ef-review-heading p,.ef-challenge-heading p,.ef-profile-heading p{
+  color:#d0d6d4!important;
+  font-size:var(--na-body)!important;
+  line-height:1.7!important;
+  max-width:58ch;
+}
+.na-page-index{
+  min-width:68px;
+  padding-left:12px;
+  border-left:1px solid rgba(255,241,0,.55);
+}
+.na-page-index b{font-size:23px}
+.ef-review-heading,.ef-challenge-heading,.ef-profile-heading,.gg-heading,.na-standard-heading{
+  align-items:center;
+}
+.ef-review-index,.ef-challenge-index,.ef-profile-index{flex:none}
+.ef-stat-icon{display:grid;place-items:center;width:26px;height:26px;color:var(--ef-yellow)}
+.ef-stat-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:square;stroke-linejoin:miter}
+.ef-stat{min-width:0}
+.ef-stat>span:last-child{color:#d2d8d5;line-height:1.5}
+.ef-course-group-no{
+  color:#202526!important;
+  background:var(--ef-yellow)!important;
+  border:1px solid rgba(32,37,38,.4);
+  font-family:var(--ef-font-display);
+  letter-spacing:.02em;
+}
+.ef-course-group summary{list-style:none}
+.ef-course-group summary::-webkit-details-marker{display:none}
+.ef-course-group summary::marker{content:""}
+.ef-course-group summary:focus-visible{outline:2px solid var(--ef-yellow);outline-offset:3px}
+.ef-course-group-percent{font-variant-numeric:tabular-nums}
+.ef-course-group-content{overflow:hidden}
+.ef-course-item{min-width:0}
+.ef-course-item-name{min-width:0;overflow-wrap:anywhere;line-height:1.55}
+.ef-course-item-status{white-space:nowrap}
+.ef-progress-track,.ef-review-track,.ef-profile-progress,.ef-profile-skill-track{
+  position:relative;z-index:1;isolation:isolate;overflow:hidden;
+}
+.ef-progress-track i,.ef-review-track i,.ef-profile-progress-fill,.ef-profile-skill-track i{position:relative;z-index:1}
+.ef-hero::after,.ef-course-overview::after,.ef-review-main::after,.ef-profile-identity::after,.ef-challenge-boss::after,.ef-challenge-scene-panel::after{
+  z-index:0!important;pointer-events:none!important;
+}
+.ef-hero>* ,.ef-course-overview>* ,.ef-review-main>* ,.ef-profile-identity>* ,.ef-challenge-boss>* ,.ef-challenge-scene-panel>*{
+  position:relative;z-index:1;
+}
+.ef-kana-screen .kg button,.kg button{
+  color:#fff!important;
+  background:#252c2e!important;
+  border-color:rgba(255,255,255,.24)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.45);
+}
+.ef-kana-screen .kg button small,.kg button small{
+  color:#dce2df!important;
+  font-size:11px!important;
+  font-weight:650;
+}
+.jp{color:#fff!important;font-weight:600}
+.kana{color:#fff100!important;font-weight:650}
+.zh,.ro,.mut,.ef-muted,.ef-profile-note,.ef-challenge-note{
+  color:#c5ceca!important;
+}
+.ef-kana-screen .mut,.ef-field-screen>.mut{color:#c5ceca!important}
+.ef-course-overview,.ef-hero,.ef-review-main,.ef-profile-identity,.ef-challenge-boss{
+  isolation:isolate;
+}
+.btn,.btn::before,.btn::after{border-radius:inherit}
+.btn{border-radius:8px!important}
+.btn::before{border-radius:5px!important}
+.btn.ghost,.ghost,button.opt{border-radius:5px!important}
+.btn:focus-visible,.ghost:focus-visible,button.opt:focus-visible{outline-offset:4px}
+button{touch-action:manipulation}
+.ef-home,.ef-course,.gg-page,.ef-review,.ef-challenge,.ef-profile,.ef-learning,.ef-assessment,.ef-results,.ef-field-screen,#app.ef-view-enter{
+  animation-duration:.62s!important;
+  animation-timing-function:var(--na-motion)!important;
+}
+#app.ef-view-enter{animation-name:na-page-reveal!important}
+@keyframes na-page-reveal{
+  0%{opacity:0;transform:translate3d(0,10px,0);filter:blur(1.5px)}
+  55%{opacity:.82}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+.ef-course-group[open]>.ef-course-group-content{animation-duration:.48s!important}
+.btn:not(:disabled)::after{transition-duration:.72s!important}
+.ef-progress-track i,.ef-review-track i,.ef-profile-progress-fill,.ef-profile-skill-track i{
+  transition:width .7s var(--na-motion)!important;
+}
+.ef-home>section,.ef-course>section,.ef-review>section,.ef-challenge>section,.ef-profile>section{
+  animation:na-section-arrive .55s var(--na-motion) both;
+}
+.ef-home>section:nth-of-type(2),.ef-course>section:nth-of-type(2),.ef-review>section:nth-of-type(2),.ef-challenge>section:nth-of-type(2),.ef-profile>section:nth-of-type(2){animation-delay:.045s}
+.ef-home>section:nth-of-type(3),.ef-course>section:nth-of-type(3),.ef-review>section:nth-of-type(3),.ef-challenge>section:nth-of-type(3),.ef-profile>section:nth-of-type(3){animation-delay:.09s}
+@keyframes na-section-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .ef-review-heading,.ef-challenge-heading,.ef-profile-heading,.gg-heading,.na-standard-heading{gap:10px}
+  .na-page-index{min-width:58px;padding-left:8px}
+  .na-page-index b{font-size:20px}
+  .ef-page-header p,.gg-heading p,.ef-review-heading p,.ef-challenge-heading p,.ef-profile-heading p{font-size:13px!important}
+  .ef-course-group-no{width:42px!important;min-width:42px!important;height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .ef-home>section,.ef-course>section,.ef-review>section,.ef-challenge>section,.ef-profile>section{animation:none!important}
+  .ef-progress-track i,.ef-review-track i,.ef-profile-progress-fill,.ef-profile-skill-track i{transition:none!important}
+}
