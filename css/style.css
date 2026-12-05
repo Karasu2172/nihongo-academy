@@ -4723,3 +4723,33 @@ input[type=range] { accent-color: var(--ef-yellow); }
 @media(prefers-reduced-motion:reduce) {
   .ef-field-screen,.ef-kana-screen .kg button { animation:none; transition:none; }
 }
+
+
+/* PHASE 6 — Boot sequence, screen transitions & interaction feedback */
+#ef-boot{position:fixed;z-index:9999;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,7vw,88px);overflow:hidden;color:#f1f2ec;background:radial-gradient(ellipse at 50% 48%,rgba(245,224,0,.075),transparent 42%),linear-gradient(145deg,#303637,#171c1d 58%,#101415);transition:opacity .46s var(--ease-endfield),visibility .46s}
+#ef-boot.out{opacity:0;visibility:hidden;pointer-events:none}
+.ef-boot-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.ef-boot-grid::after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(245,224,0,.22) 35px 36px,transparent 37px 68px);animation:ef-boot-scan 8s linear infinite}
+.ef-boot-brand{position:relative;z-index:1;display:flex;align-items:center;gap:18px;width:min(100%,560px);margin:0 auto 28px}
+.ef-boot-mark{display:grid;place-items:center;width:62px;height:62px;color:#202526;background:var(--yellow);clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%);font:900 34px/1 var(--ef-font-display)}
+.ef-boot-brand strong{display:block;font:900 clamp(17px,4vw,25px)/1.2 var(--ef-font-display);letter-spacing:.12em}
+.ef-boot-brand small{display:block;margin-top:7px;color:#b4bfbb;font:700 9px var(--ef-font-ui);letter-spacing:.2em}
+.ef-boot-track{position:relative;z-index:1;width:min(100%,560px);height:3px;margin:0 auto;overflow:hidden;background:rgba(255,255,255,.18)}
+.ef-boot-track i{display:block;width:36%;height:100%;background:var(--yellow);box-shadow:0 0 16px rgba(245,224,0,.55);animation:ef-boot-progress 1.15s var(--ease-endfield) infinite}
+.ef-boot-foot{position:absolute;right:clamp(24px,7vw,88px);bottom:clamp(24px,5vh,54px);left:clamp(24px,7vw,88px);display:flex;justify-content:space-between;color:#8f9a96;font:700 9px var(--ef-font-ui);letter-spacing:.18em}
+html:not(.ef-ready) body{overflow:hidden}
+html.ef-ready #app{animation:ef-app-reveal .55s var(--ease-endfield) both}
+#app.ef-view-enter{animation:ef-view-enter .34s var(--ease-endfield) both}
+#nav button{transition:color .2s ease,background .2s ease,transform .2s ease,border-color .2s ease}
+#nav button:active{transform:translateY(1px) scale(.96)}
+#nav button.on{animation:ef-nav-active .28s var(--ease-endfield) both}
+button,.btn,[data-act]{-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),.btn:active:not(:disabled){filter:brightness(.94)}
+button:disabled,.btn:disabled{cursor:not-allowed}
+#toast{transition:opacity .2s ease,transform .2s var(--ease-endfield)}
+@keyframes ef-boot-progress{0%{transform:translateX(-115%)}100%{transform:translateX(290%)}}
+@keyframes ef-boot-scan{to{transform:translate3d(8%,8%,0)}}
+@keyframes ef-app-reveal{from{opacity:0}to{opacity:1}}
+@keyframes ef-view-enter{from{opacity:0;transform:translate3d(0,8px,0);clip-path:inset(0 0 8% 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0)}}
+@keyframes ef-nav-active{from{transform:translateY(3px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#ef-boot,.ef-boot-grid::after,.ef-boot-track i,html.ef-ready #app,#app.ef-view-enter,#nav button.on{animation:none!important;transition:none!important}}
