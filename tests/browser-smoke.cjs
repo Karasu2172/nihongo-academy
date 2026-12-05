@@ -97,7 +97,7 @@ async function main() {
 
   // Use isolated browser storage populated only with test data; never read or alter a learner's real device.
   const seed = {
-    v: 1, xp: 0, awards: {}, days: {}, done: Object.fromEntries([...n5Ids.slice(1, 22), ...n4Ids.slice(0, 36), ...n3Ids.slice(0, 23), ...n2Ids.slice(0, 23), ...n1Ids.slice(0, 23)].map((id) => [id, '2026-01-01'])),
+    v: 1, xp: 0, awards: {}, days: {}, done: Object.fromEntries([n5Ids[0], ...n5Ids.slice(1, 22), ...n4Ids.slice(0, 36), ...n3Ids.slice(0, 23), ...n2Ids.slice(0, 23), ...n1Ids.slice(0, 23)].map((id) => [id, '2026-01-01'])),
     results: {}, srs: {}, stats: {}, errs: {}, ach: {}, hist: [], last: null,
     rate: 0.85, best: {}, rev: {}, shadow: {}
   };
