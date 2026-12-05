@@ -1,0 +1,39 @@
+# UI 2.4 — CSS Architecture Audit
+
+Branch: `ui-2.0-industrial-orange`  
+Scope: `css/style.css`  
+Baseline: 857 parsed rule blocks, 685 unique selector strings, 122 selector strings defined more than once.
+
+## Phase 2 policy
+
+Repeated selectors are not automatically duplicates. This stylesheet contains multiple generations of the interface, and later declarations often intentionally override earlier declarations. Removing a block based only on selector repetition can change cascade order, specificity, responsive behavior, or state styling.
+
+## Completed safe cleanup
+
+- Removed one later duplicate `#toast.on` rule. The two blocks had byte-for-byte equivalent declaration bodies (`transform: translate(-50%, 0);`), so the later copy added no behavior.
+- Kept the original rule in place.
+- Did not change HTML, JavaScript, curriculum data, learning state, or service-worker assets.
+
+## High-risk repeated selectors retained
+
+The following are intentional cascade candidates and were not merged blindly:
+
+- Global shell: `html`, `body`, `#app`, `#app::before`
+- Navigation: `#nav`, `#nav button`, `#nav button.on`, `#nav::before`
+- Controls: `.btn`, `.btn::before`, `.btn:hover`, `.btn:active`, `button.opt`
+- Japanese reading: `.jp`, `.jp.big`, `.kana`, `.zh`, `.ro`
+- Course interaction: `.ef-course-group summary`, `.ef-course-group-no`, `.ef-course-item`, `.ef-course-group-content`
+- Screen-specific components: `.ef-hero`, `.ef-course-overview`, `.ef-stat`, `.ef-review-stat`, `.ef-challenge-card`
+- Accessibility and state: `:focus-visible`, `::selection`, disabled controls, active navigation and selected options.
+
+## Next consolidation sequence
+
+1. Map each repeated selector to its owning component and state.
+2. Replace literal palette values in component rules with semantic tokens where the value is genuinely shared.
+3. Consolidate shared button, panel, badge/status, and progress primitives while preserving component modifiers.
+4. Reduce historical override layers only after checking selector specificity and responsive/state interactions.
+5. Run curriculum-integrity checks and verify iPhone/desktop rendering before calling the visual phase complete.
+
+## Verification limits
+
+This is a source-level audit and safe cleanup. No browser-rendered screenshot or interactive device test was available during this pass; visual QA remains pending. The existing curriculum-integrity workflow is separate and must not be represented as passed unless GitHub Actions reports success.
