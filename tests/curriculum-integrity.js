@@ -287,6 +287,8 @@ assert.ok(D.lessons.n2_04.wrong[2][2].includes('本身是正確句型'), 'N2-04 
 assert.ok(D.lessons.n2_05.wrong[1][2].includes('原句本身可成立'), 'N2-05 必須區分原句文法正確與指定修飾目標的差別');
 assert.ok(D.lessons.n2_15.wrong[1][2].includes('本身正確'), 'N2-15 にすぎない須標示為語意差異而非文法錯誤');
 assert.ok(D.lessons.n2_16.wrong[2][2].includes('原句文法可成立'), 'N2-16 第一人稱用法辨析須標示語境自然度而非文法錯誤');
+assert.notEqual(D.lessons.n2_19.classes[0][2], D.lessons.n2_19.classes[1][2], 'N2-19 兩個近義句型必須提供可區分的功能說明');
+assert.ok(D.lessons.n2_19.classes[1][2].includes('可與「を通じて」互換'), 'N2-19 必須保留を通じて與を通して可互換的語意提醒');
 assert.equal(D.lessons.n2_22.wrong.length, 3, 'N2-22 必須提供三組彼此不同的錯誤辨析');
 const normalizeAdvancedWrong = (value) => String(value).normalize('NFKC').replace(/[\s、。，．,.！？!?　]/gu, '');
 ['n2_18', 'n2_19', 'n2_21'].forEach((id) => {
