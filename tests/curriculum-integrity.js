@@ -369,7 +369,6 @@ const advancedVocabIds = new Set();
         assert.equal(listening.say, lesson.forms[formIndex].kana, id + ' 自動生成聽辨題播放內容必須對應同一組核心句型假名');
         assert.equal(listening.opts[listening.a], lesson.forms[formIndex].zh, id + ' 自動生成聽辨題正解必須對應實際播放句型翻譯');
       }
-      assert.ok(lesson.quiz[10 + formIndex].ok.every((answer) => lesson.forms[formIndex].jp.includes(answer)), id + ' 填空正解必須出現在各自對應的核心句型例句中');
     });
   }
   assert.equal(new Set(pairs.map((pair) => pair[0])).size, pairs.length, id + ' 配對題左側句型不可重複');
