@@ -3846,9 +3846,9 @@ input[type=range] { accent-color: var(--ef-yellow); }
 
 /* Shared micro-label and progress language */
 .tag, .qtype {
-  color: #262820;
-  background: var(--ef-yellow);
-  border: 1px solid rgba(35,37,31,.35);
+  color: var(--na-ink);
+  background: var(--na-color-accent);
+  border: 1px solid var(--na-color-border-strong);
   border-radius: 1px;
   font-weight: 800;
   letter-spacing: .06em;
@@ -4421,13 +4421,13 @@ input[type=range] { accent-color: var(--ef-yellow); }
   gap: 3px;
   margin: 3px;
   padding: 7px 9px;
-  color: #272A27;
-  background: var(--ef-yellow);
-  border: 1px solid rgba(0,0,0,.35);
+  color: var(--na-ink);
+  background: var(--na-color-accent);
+  border: 1px solid var(--na-color-border-strong);
   border-radius: 1px;
   font-weight: 800;
 }
-.ef-learning .chip small { color: #555744; font-size: 9px; }
+.ef-learning .chip small { color: var(--na-ink); font-size: 9px; }
 .ef-learning .bad, .ef-results .bad { color: #FF9B91; }
 .ef-learning .good, .ef-results .good { color: #BCE66A; }
 .ef-learning table { width: 100%; border-collapse: collapse; color: #E7EAE4; }
@@ -4490,9 +4490,9 @@ input[type=range] { accent-color: var(--ef-yellow); }
 .ef-assessment .qtype {
   display: inline-block;
   padding: 5px 8px;
-  color: #24251F;
-  background: var(--ef-yellow);
-  border: 1px solid #171A1A;
+  color: var(--na-ink);
+  background: var(--na-color-accent);
+  border: 1px solid var(--na-color-border-strong);
   font: 900 9px var(--ef-font-display);
   letter-spacing: .12em;
 }
