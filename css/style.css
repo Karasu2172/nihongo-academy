@@ -4566,3 +4566,160 @@ input[type=range] { accent-color: var(--ef-yellow); }
 @media(prefers-reduced-motion:reduce) {
   .ef-learning .vc, .ef-assessment .opt { transition: none; }
 }
+
+
+/* PHASE 5 — Field simulation, kana lab & secondary screens */
+.ef-field-screen {
+  width: min(100% - 28px, 1120px);
+  margin: 24px auto 112px;
+  color: var(--ef-ink);
+  animation: ef-screen-arrive .42s cubic-bezier(.2,.75,.25,1) both;
+}
+.ef-field-screen > .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(39,48,49,.16);
+  border-left: 3px solid var(--ef-yellow);
+  box-shadow: 0 8px 24px rgba(25,32,32,.06);
+}
+.ef-field-screen .top .row { display:flex; flex-wrap:wrap; gap:6px; }
+.ef-kana-screen .kg {
+  display: grid;
+  grid-template-columns: repeat(10,minmax(0,1fr));
+  gap: 7px;
+  padding: clamp(12px,2.5vw,24px);
+  background:
+    linear-gradient(135deg,rgba(245,224,0,.08),transparent 42%),
+    #272d2e;
+  border: 1px solid #4a5050;
+  border-top: 3px solid var(--ef-yellow);
+  box-shadow: 0 18px 38px rgba(20,27,28,.16);
+}
+.ef-kana-screen .kg button {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:76px;
+  gap:5px;
+  color:#f4f4ed;
+  background:linear-gradient(145deg,#353c3d,#252b2c);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:2px;
+  font:700 clamp(20px,3vw,30px)/1 var(--ef-font-display);
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.ef-kana-screen .kg button::before {
+  content:"";
+  position:absolute;
+  inset:4px auto 4px 4px;
+  width:2px;
+  background:transparent;
+  transition:background .18s ease;
+}
+.ef-kana-screen .kg button:hover,
+.ef-kana-screen .kg button:focus-visible {
+  transform:translateY(-2px);
+  border-color:var(--ef-yellow);
+  background:#414747;
+  outline:none;
+}
+.ef-kana-screen .kg button:hover::before,
+.ef-kana-screen .kg button:focus-visible::before { background:var(--ef-yellow); }
+.ef-kana-screen .kg button small {
+  color:#aeb6b3;
+  font:600 10px/1 var(--ef-font-ui);
+  letter-spacing:.12em;
+}
+.ef-kana-screen > .mut {
+  margin:12px 2px;
+  color:#596363;
+  font:600 11px var(--ef-font-ui);
+  letter-spacing:.08em;
+}
+.ef-simulation-screen .ef-challenge-header { margin-bottom:22px; }
+.ef-simulation-screen .ef-challenge-card {
+  overflow:hidden;
+  background:#292f30;
+  border:1px solid rgba(35,43,44,.28);
+  box-shadow:0 14px 34px rgba(20,27,28,.10);
+}
+.ef-simulation-screen .bub {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  align-items:start;
+  gap:12px;
+  margin:0;
+  padding:17px clamp(12px,2.5vw,24px);
+  border-top:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(100deg,rgba(255,255,255,.035),transparent 70%);
+}
+.ef-simulation-screen .bub.b { background:rgba(245,224,0,.045); }
+.ef-simulation-screen .bub > button,
+.ef-simulation-screen .bub > .speak {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  color:var(--ef-yellow);
+  background:#1c2223;
+  border:1px solid rgba(245,224,0,.38);
+  border-radius:2px;
+}
+.ef-simulation-screen .bub .jp {
+  margin:5px 0;
+  color:#f3f3ec;
+  font-size:clamp(17px,2.4vw,23px);
+  font-weight:750;
+  line-height:1.65;
+}
+.ef-simulation-screen .bub .kana {
+  color:#c2c9c5;
+  font-size:13px;
+  line-height:1.7;
+}
+.ef-simulation-screen .bub .zh {
+  display:inline-block;
+  margin-top:7px;
+  padding:5px 8px;
+  color:#242a2a;
+  background:var(--ef-yellow);
+  font-size:12px;
+  font-weight:700;
+}
+.ef-simulation-screen .bub .hid { display:none; }
+.ef-simulation-screen .ef-challenge-scene-panel {
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(245,224,0,.38);
+}
+.ef-simulation-screen .ef-challenge-scene-panel::after {
+  content:"";
+  position:absolute;
+  top:0;right:0;
+  width:72px;height:100%;
+  opacity:.16;
+  background:repeating-linear-gradient(135deg,transparent 0 8px,var(--ef-yellow) 8px 10px);
+  pointer-events:none;
+}
+.ef-field-screen .btn:focus-visible,
+.ef-field-screen button:focus-visible {
+  outline:2px solid var(--ef-yellow);
+  outline-offset:3px;
+}
+@media(max-width:760px) {
+  .ef-kana-screen .kg { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; padding:10px; }
+  .ef-kana-screen .kg button { min-height:62px; }
+  .ef-field-screen { width:calc(100% - 20px); margin-top:12px; }
+  .ef-field-screen > .top { align-items:flex-start; flex-direction:column; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ef-field-screen,.ef-kana-screen .kg button { animation:none; transition:none; }
+}
