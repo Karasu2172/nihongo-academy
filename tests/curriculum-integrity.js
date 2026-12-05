@@ -273,6 +273,15 @@ assert.ok(D.lessons.n2_24.wrong.some((row) => row[0] === '状況をすると計�
 assert.ok(D.lessons.n2_24.wrong.some((row) => row[0] === '彼は態度からしで失礼だ' && row[1] === '彼は態度からして失礼だ'), 'N2-24 からして必須保留固定形式');
 
 assert.ok(D.lessons.n2_17.wrong.some((row) => row[0] === '実情を即して法律を説明する。' && row[1] === '実情に即して法律を説明する。'), 'N2-17 に即して必須使用に，不可將可成立的に沿って誤標為錯誤');
+assert.ok(D.lessons.n2_02.wrong.some((row) => row[0] === '人口の増加に伴いして、住宅が不足している。' && row[1] === '人口の増加に伴い、住宅が不足している。'), 'N2-02 に伴い不可重複接續して');
+assert.ok(D.lessons.n2_02.wrong.some((row) => row[0] === '人口の増加に伴う、住宅が不足している。' && row[1] === '人口の増加に伴って、住宅が不足している。'), 'N2-02 に伴う連體形式不可直接接述語');
+assert.ok(D.lessons.n2_03.wrong.some((row) => row[0] === '契約を関して、必要書類を送ります。' && row[1] === '契約に関して、必要書類を送ります。'), 'N2-03 に関して必須使用助詞に');
+assert.ok(D.lessons.n2_03.wrong.some((row) => row[0] === '環境問題にめぐって議論が続いている。' && row[1] === '環境問題をめぐって議論が続いている。'), 'N2-03 をめぐって必須使用助詞を');
+assert.ok(D.lessons.n2_04.wrong.some((row) => row[0] === '肉が嫌いわけではない。' && row[1] === '肉が嫌いなわけではない。'), 'N2-04 な形容詞嫌い接續わけではない必須保留な');
+assert.ok(D.lessons.n2_05.wrong.some((row) => row[0] === '天気を応じて傘を持つ。' && row[1] === '天気に応じて傘を持つ。'), 'N2-05 に応じて必須使用助詞に');
+assert.ok(D.lessons.n2_06.wrong.some((row) => row[0] === '経験を基づいて小説を書いた。' && row[1] === '経験をもとに小説を書いた。'), 'N2-06 基づく與もとに不可混用助詞');
+assert.ok(D.lessons.n2_06.wrong.some((row) => row[0] === '資料に基づくて判断した。' && row[1] === '資料に基づいて判断した。'), 'N2-06 基づく的て形必須為基づいて');
+
 
 const n2AdvancedInputChecks = [
   ['n2_21', ['にかけては', 'に関しては']],
