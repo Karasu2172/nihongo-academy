@@ -124,6 +124,14 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[1].opts[lesson.quiz[1].a], lesson.forms[1].zh, id + ' 第二題正解必須對應第二組句型翻譯');
   assert.equal(lesson.quiz[2].opts[lesson.quiz[2].a], lesson.classes[0][2], id + ' 第三題正解必須對應第一組句型功能');
   assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
+  if (id === 'n1_07') {
+    assert.equal(lesson.classes[1][1], '過去のある時点で、感情を抑えられなかったことを述べる', 'N1-07 過去形必須明確標示時間範圍');
+    assert.notEqual(lesson.classes[0][1], lesson.classes[1][1], 'N1-07 現在／一般表現與過去表現必須區分');
+  }
+  if (id === 'n1_08') {
+    assert.equal(lesson.classes[1][1], '「ずにはおかない」とほぼ同じ意味を持つ別形式', 'N1-08 必須將「ないではおかない」標示為近義變體，而非虛構語意差異');
+    assert.equal(lesson.classes[1][2], '「ないではおかない」是另一種形式，語意與「ずにはおかない」幾乎相同', 'N1-08 中文說明必須如實呈現近義變體關係');
+  }
   if (id === 'n1_03') {
     assert.equal(lesson.classes[1][1], '複数の要素を主語にして、共に結果へ作用する', 'N1-03「が相まって」必須明確說明多個因素作為主語的構造');
     assert.equal(lesson.classes[1][2], '將多個因素作為主語，說明它們共同促成結果', 'N1-03「が相まって」中文功能必須與「と相まって」區分');
