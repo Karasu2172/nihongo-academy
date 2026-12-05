@@ -591,7 +591,7 @@ function challenge(){
   const cleared=scenes.filter(s=>p.scenes[s.id]&&p.scenes[s.id].completed).length;
   const best=p.listening.best;
   return '<div class="ef-challenge">'+
-    '<header class="ef-challenge-header"><div class="ef-kicker">TRAINING FACILITY / 03</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">${pageIndex(5)}</div></div><div class="ef-challenge-line"></div></header>'+
+    '<header class="ef-challenge-header"><div class="ef-kicker">TRAINING FACILITY / 03</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">'+pageIndex(5)+'</div></div><div class="ef-challenge-line"></div></header>'+
     '<section class="ef-challenge-intro"><div class="ef-kicker">AVAILABLE OPERATIONS</div><h2>訓練項目</h2><p>選擇一項訓練，開始今天的實戰測試。</p></section>'+
     '<section class="ef-challenge-list">'+
     '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">01</span><span class="ef-challenge-type">KATAKANA / READING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>片假名速讀</h3><p>辨識片假名，測試你的反應與熟悉程度。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(S.best.kata==null?'—':S.best.kata+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button></div></article>'+
@@ -793,7 +793,7 @@ function grammar(){
   }else{
     body='<section class="gg-results"><div class="gg-results-head"><div><h2>知識節點</h2><p>'+filtered.length+' / '+all.length+' 個已建立節點</p></div><span>INDEX / '+String(filtered.length).padStart(2,'0')+'</span></div>'+(cards?'<div class="gg-node-list">'+cards+'</div>':'<div class="gg-empty">找不到符合條件的文法節點。</div>')+'</section>';
   }
-  return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div>${pageIndex(3)}</div><div class="gg-line"></div></header>'+
+  return '<div class="gg-page"><header class="gg-header"><div class="gg-kicker">KNOWLEDGE NETWORK / ACADEMIC SYSTEM</div><div class="gg-heading"><div><h1>文法知識圖譜</h1><p>以文法概念為節點，連結課程、先備知識與後續學習。</p></div>'+pageIndex(3)+'</div><div class="gg-line"></div></header>'+
     '<section class="gg-overview"><div><span>ACTIVE NODES</span><b>'+all.length+'</b></div><div><span>LEVELS PLANNED</span><b>5 / 5</b></div><div><span>COURSE LINKS</span><b>'+all.length+'</b></div></section>'+
     '<section class="gg-level-section"><div class="gg-section-title"><span>01 / LEVEL SELECT</span><b>學習級別</b></div><div class="gg-levels"><button class="gg-level '+(GRAMMAR_FILTER==='all'?'active':'')+'" data-act="grammarLevel" data-level="all"><strong>全部</strong><span>'+all.length+' 個節點</span></button>'+levelCards+'</div><p class="gg-note">N3、N2 與 N1 均已開放完整 24 堂課程；各級教材可依解鎖順序逐步學習。</p></section>'+
     '<section class="gg-search"><label for="gg-search-input">搜尋文法、句型或學習目標</label><input id="gg-search-input" type="search" value="'+esc(GRAMMAR_QUERY)+'" placeholder="例如：可能形、條件、推測"></section>'+body+
