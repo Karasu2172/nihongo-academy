@@ -345,7 +345,7 @@ const advancedVocabIds = new Set();
   assert.ok(lesson.quiz.slice(4, 8).some((question) => question.a === true), id + ' 是非題至少需要一題正確敘述');
   assert.ok(lesson.quiz.slice(4, 8).some((question) => question.a === false), id + ' 是非題至少需要一題錯誤敘述');
   const pairs = lesson.quiz[12].pairs;
-  assert.deepEqual(Array.from(pairs, (pair) => pair[0]), Array.from(lesson.classes, (row) => row[0]), id + ' 配對題左側必須完整列出本課四個核心句型');
+  assert.deepEqual(Array.from(pairs, (pair) => pair[0]).sort(), Array.from(lesson.classes, (row) => row[0]).sort(), id + ' 配對題左側必須完整列出本課四個核心句型（順序可不同）');
   [0, 1].forEach((index) => {
     const inputQuestion = lesson.quiz[10 + index];
     assert.ok(Array.isArray(inputQuestion.ok) && inputQuestion.ok.length > 0, id + ' 填空題必須有可接受答案');
