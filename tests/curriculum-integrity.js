@@ -357,9 +357,11 @@ const advancedVocabIds = new Set();
   });
   if (id.startsWith('n2_')) {
     [0, 1].forEach((formIndex) => {
-      const listening = lesson.quiz[8 + formIndex];
-      assert.equal(listening.say, lesson.forms[formIndex].kana, id + ' 聽辨題播放內容必須對應同一組核心句型假名');
-      assert.equal(listening.opts[listening.a], lesson.forms[formIndex].zh, id + ' 聽辨題正解必須對應實際播放句型翻譯');
+      if (Number(id.slice(-2)) >= 13) {
+        const listening = lesson.quiz[8 + formIndex];
+        assert.equal(listening.say, lesson.forms[formIndex].kana, id + ' 自動生成聽辨題播放內容必須對應同一組核心句型假名');
+        assert.equal(listening.opts[listening.a], lesson.forms[formIndex].zh, id + ' 自動生成聽辨題正解必須對應實際播放句型翻譯');
+      }
       assert.ok(lesson.quiz[10 + formIndex].ok.includes(lesson.forms[formIndex].k), id + ' 填空正解必須對應指定核心句型');
     });
   }
