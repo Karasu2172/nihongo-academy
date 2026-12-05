@@ -18,9 +18,9 @@ const makeQuiz=(s)=>{
   const shift=(seed+offset)%values.length;
   return {opts:values.map((_,i)=>values[(i-shift+values.length)%values.length]),answer:(correctIndex+shift)%values.length};
  };
- const meaning0=rotateOptions(zh,0,0),meaning1=rotateOptions(zh,1,1);
- const function0=rotateOptions(func,0,2),function1=rotateOptions(func,1,3);
- const listen0=rotateOptions(zh,0,2),listen1=rotateOptions(zh,1,3);
+ const meaning0=rotateOptions(zh,0,0),meaning1=rotateOptions(zh,1,2);
+ const function0=rotateOptions(func,0,1),function1=rotateOptions(func,1,2);
+ const listen0=rotateOptions(zh,0,2),listen1=rotateOptions(zh,1,0);
  const fill=i=>input('補上句型：'+s.forms[i][1].replace(s.forms[i][5],'＿＿'),[s.forms[i][5]],'依句型固定接續填入核心表現。');
  const rotate=(seed%2)===0;
  const meaningForFirst=rotate?1:0,meaningForSecond=rotate?1:0;
