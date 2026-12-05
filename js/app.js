@@ -819,9 +819,17 @@ function sceneV(){
     '<section class="ef-challenge-scene"><div class="ef-kicker">COMPREHENSION CHECK</div><div class="ef-challenge-scene-heading"><div><h2>對話理解測驗</h2><p>完成 '+s.quiz.length+' 題，檢查是否理解對話內容。</p></div><span class="ef-challenge-scene-mark">Q.</span></div><div class="ef-challenge-scene-panel"><span>PASS MARK / 50%</span><strong>'+(r?'已練習 '+r.attempts+' 次':'尚未完成測驗')+'</strong><button class="btn full" data-act="sceneQuiz">開始理解測驗 <b>→</b></button></div></section><button class="btn ghost full" data-act="sceneList">返回情境列表</button></div>';
 }
 // ---- 渲染與事件
-const TABS=[['home','首頁','🏠'],['course','課程','📚'],['grammar','文法','⌘'],['review','複習','🔁'],['challenge','挑戰','⚔️'],['profile','我','🌙']];
+const TABS=[['home','首頁','home'],['course','課程','course'],['grammar','文法','grammar'],['review','複習','review'],['challenge','挑戰','challenge'],['profile','我','profile']];
+const NAV_GLYPHS={
+home:'<path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/>',
+course:'<path d="M4 4.5h13a3 3 0 0 1 3 3V20H7a3 3 0 0 1-3-3zM4 4.5v12.5a3 3 0 0 0 3 3M8 8h8M8 12h8"/>',
+grammar:'<path d="M12 3v18M3 12h18M5.5 5.5l13 13M18.5 5.5l-13 13"/><circle cx="12" cy="12" r="3"/>',
+review:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 9a7 7 0 0 1 11.5-2L20 12M4 12l2.3 5a7 7 0 0 0 11.5-2"/>',
+challenge:'<path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-5"/>',
+profile:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/>'
+};
 function render(keep){const a=$('#app');a.innerHTML=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();
-const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('');if(!keep)window.scrollTo(0,0)}
+const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep)window.scrollTo(0,0)}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
 function kana10(s){const pool=sh(D.kana.filter(c=>c.h!='を')).slice(0,10);const qs=pool.map((c,i)=>{const o=sh([c,...sh(D.kana.filter(x=>x!==c&&x.r!==c.r)).slice(0,3)]);const rev=i%2;return rev?{t:'mc',q:'哪一個是「'+c.r+'」？',opts:o.map(x=>x[s]),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}:{t:'mc',q:'「'+c[s]+'」怎麼念？',opts:o.map(x=>x.r),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}});
