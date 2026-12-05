@@ -44,7 +44,7 @@ function startQuiz(qs,title,onEnd,done,lessonCtx){Q={qs,i:0,ans:[],title,onEnd,d
 function enterQ(){const q=Q.qs[Q.i];Q.cur=null;Q.perm=null;if(['mc','listen','multi'].includes(q.t))Q.perm=sh(q.opts.map((_,i)=>i));if(q.t=='multi')Q.cur=[];if(q.t=='order'){Q.cur=[];Q.pool=sh(q.tiles)}if(q.t=='match'){Q.cur=q.pairs.map(()=>'');Q.perm=sh(q.pairs.map(p=>p[1]))}}
 function ready(){const q=Q.qs[Q.i],c=Q.cur;return q.t=='multi'?c.length>0:q.t=='order'?c.length==q.tiles.length:q.t=='match'?c.every(x=>x):q.t=='input'?!!(c&&c.trim()):c!==null}
 function quizV(){const q=Q.qs[Q.i],n=Q.qs.length,c=Q.cur;
-let h=`<div class="top"><button class="ghost" data-act="qquit">✕</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="mut">${Q.i+1}/${n}</span></div><div class="card"><span class="qtype">${TN[q.t]}</span><h2>${esc(q.q)}</h2>`;
+let h=`<div class="top"><button type="button" class="ghost na-icon-button" data-act="qquit" aria-label="離開測驗"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="mut">${Q.i+1}/${n}</span></div><div class="card"><span class="qtype">${TN[q.t]}</span><h2>${esc(q.q)}</h2>`;
 if(q.say)h+=`<button class="btn" data-say="${q.say}">${soundIcon} 播放（可重複）</button>`;
 if(q.t=='mc'||q.t=='listen')h+=Q.perm.map(i=>`<button class="opt ${c===i?'sel':''}" data-act="pick" data-k="${i}">${esc(q.opts[i])}</button>`).join('');
 if(q.t=='multi')h+=Q.perm.map(i=>`<button class="opt ${c.includes(i)?'sel':''}" data-act="pick" data-k="${i}">${c.includes(i)?'已選':'選取'} ${esc(q.opts[i])}</button>`).join('');
