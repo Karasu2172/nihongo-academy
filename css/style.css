@@ -5101,3 +5101,9 @@ button{touch-action:manipulation}
 .gg-search input::-webkit-search-cancel-button{filter:grayscale(1) brightness(2);cursor:pointer}
 #gg-results-container{min-height:80px}
 @media(max-width:600px){.ef-page-header h1,.gg-heading h1,.ef-review-heading h1,.ef-challenge-heading h1,.ef-profile-heading h1{font-size:22px!important}.ef-home .ef-section-heading h3,.ef-course .ef-section-heading h3{font-size:16px}.gg-search input{font-size:16px!important}}
+
+
+/* Remove full-panel diagonal overlay from the learning-status hero. */
+.ef-hero{background:linear-gradient(135deg,rgba(255,255,255,.075),transparent 52%),#292d2e!important}
+.ef-hero::before{right:18px;bottom:8px;left:auto;top:auto;width:auto;height:auto;background:none;color:rgba(245,224,0,.12);font:900 clamp(42px,12vw,88px)/.8 var(--ef-font-display);content:"NA / 01"}
+.ef-hero::after{opacity:.07!important}
