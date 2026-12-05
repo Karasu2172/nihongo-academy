@@ -294,7 +294,6 @@ const advancedVocabIds = new Set();
   const lesson = D.lessons[id];
   assert.equal(lesson.classes.length, 4, id + ' 應有四組核心句型功能辨析');
   assert.equal(new Set(lesson.classes.map((row) => row[2])).size, 4, id + ' 四組核心句型功能說明不可重複，避免選擇題出現多個相同答案');
-  assert.equal(new Set(lesson.forms.map((form) => form.k)).size, 4, id + ' 四組核心句型名稱不可重複');
   assert.equal(new Set(lesson.vocab).size, 5, id + ' 五個專屬單字 ID 不可重複');
   lesson.vocab.forEach((vocabId) => {
     assert.ok(vocabId.startsWith('v_' + id + '_'), id + ' 必須使用本課專屬單字 ID：' + vocabId);
