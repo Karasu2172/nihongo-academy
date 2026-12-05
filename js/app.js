@@ -240,22 +240,22 @@ function home(){
 
       <div class="ef-stat-grid">
         <div class="ef-stat">
-          <span class="ef-stat-icon">◷</span>
+          <span class="ef-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
           <b>${streak()}</b>
           <span>連續學習天數</span>
         </div>
         <div class="ef-stat">
-          <span class="ef-stat-icon">◴</span>
+          <span class="ef-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v8.5l6 3.5"/></svg></span>
           <b>${(totalSec()/3600).toFixed(1)}<small>h</small></b>
           <span>累積學習時間</span>
         </div>
         <div class="ef-stat">
-          <span class="ef-stat-icon">↻</span>
+          <span class="ef-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 11.5-2L20 12M4 12l2.5 5A7 7 0 0 0 18 15"/></svg></span>
           <b>${due}</b>
           <span>待複習項目</span>
         </div>
         <div class="ef-stat">
-          <span class="ef-stat-icon">◇</span>
+          <span class="ef-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 9-8 9-8-9z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></span>
           <b>${mastered()}</b>
           <span>已掌握單字</span>
         </div>
@@ -457,7 +457,7 @@ function review(){
   return`
   <div class="ef-review">
     <header class="ef-review-header">
-      <div class="ef-kicker">LEARNING OPERATIONS / 02</div>
+      <div class="ef-kicker">ACADEMY MODULE / 04 OF 06</div>
       <div class="ef-review-heading">
         <div>
           <h1>複習中心</h1>
@@ -591,7 +591,7 @@ function challenge(){
   const cleared=scenes.filter(s=>p.scenes[s.id]&&p.scenes[s.id].completed).length;
   const best=p.listening.best;
   return '<div class="ef-challenge">'+
-    '<header class="ef-challenge-header"><div class="ef-kicker">TRAINING FACILITY / 03</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">'+pageIndex(5)+'</div></div><div class="ef-challenge-line"></div></header>'+
+    '<header class="ef-challenge-header"><div class="ef-kicker">ACADEMY MODULE / 05 OF 06</div><div class="ef-challenge-heading"><div><h1>實戰訓練</h1><p>透過聽力測驗與情境演練，檢驗你的日語能力。</p></div><div class="ef-challenge-index">'+pageIndex(5)+'</div></div><div class="ef-challenge-line"></div></header>'+
     '<section class="ef-challenge-intro"><div class="ef-kicker">AVAILABLE OPERATIONS</div><h2>訓練項目</h2><p>選擇一項訓練，開始今天的實戰測試。</p></section>'+
     '<section class="ef-challenge-list">'+
     '<article class="ef-challenge-card"><div class="ef-challenge-card-top"><span class="ef-challenge-no">01</span><span class="ef-challenge-type">KATAKANA / READING</span><span class="ef-challenge-status">AVAILABLE</span></div><div class="ef-challenge-card-body"><div><h3>片假名速讀</h3><p>辨識片假名，測試你的反應與熟悉程度。</p></div><div class="ef-challenge-best"><span>PERSONAL BEST</span><strong>'+(S.best.kata==null?'—':S.best.kata+'/10')+'</strong></div></div><div class="ef-challenge-card-bottom"><span>10 QUESTIONS / 10 題</span><button class="btn" data-act="kana10" data-s="k">開始訓練 <b>→</b></button></div></article>'+
@@ -615,7 +615,7 @@ const accuracy=tt?Math.round(tc/tt*100):0;
 
 return`<div class="ef-profile">
   <header class="ef-profile-header">
-    <div class="ef-profile-code">PERSONAL TERMINAL / 05</div>
+    <div class="ef-profile-code">ACADEMY MODULE / 06 OF 06</div>
     <div class="ef-profile-heading">
       <div>
         <h1>個人檔案</h1>
@@ -829,7 +829,7 @@ profile:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/
 };
 let lastRenderKey='';
 function render(keep){const a=$('#app');const renderKey=V.type==='tab'?'tab:'+V.tab:V.type;const sameView=renderKey===lastRenderKey;const previousY=window.scrollY;let view=V.type=='tab'?({home,course,grammar,review,challenge,profile})[V.tab]():({lesson:lessonV,quiz:quizV,result:resultV,kana:kanaV,sceneList:sceneListV,scene:sceneV})[V.type]();if(V.type==='kana')view='<div class="ef-field-screen ef-kana-screen">'+view+'</div>';if(V.type==='sceneList'||V.type==='scene')view='<div class="ef-field-screen ef-simulation-screen">'+view+'</div>';a.innerHTML=view;a.classList.remove('ef-view-enter');if(!keep){void a.offsetWidth;a.classList.add('ef-view-enter')}
-const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep){if(sameView)window.scrollTo({top:previousY,behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'})}lastRenderKey=renderKey}
+const n=$('#nav');n.style.display=V.type=='tab'?'flex':'none';n.innerHTML=TABS.map(t=>`<button type="button" class="${V.tab==t[0]?'on':''}" data-act="tab" data-t="${t[0]}" aria-label="${t[1]}" aria-current="${V.tab==t[0]?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter">${NAV_GLYPHS[t[2]]}</g></svg><span>${t[1]}</span></button>`).join('');if(!keep){if(sameView){requestAnimationFrame(()=>window.scrollTo(0,previousY))}else{window.scrollTo(0,0)}}lastRenderKey=renderKey}
 const back=()=>{V={type:'tab',tab:TAB};L=null;render()};
 function pauseLesson(){if(L){S.last={id:L.id,stage:L.stage,max:L.max,elapsed:L.elapsed,flip:L.flip};save()}L=null}
 function kana10(s){const pool=sh(D.kana.filter(c=>c.h!='を')).slice(0,10);const qs=pool.map((c,i)=>{const o=sh([c,...sh(D.kana.filter(x=>x!==c&&x.r!==c.r)).slice(0,3)]);const rev=i%2;return rev?{t:'mc',q:'哪一個是「'+c.r+'」？',opts:o.map(x=>x[s]),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}:{t:'mc',q:'「'+c[s]+'」怎麼念？',opts:o.map(x=>x.r),a:o.indexOf(c),skill:'vocab',tag:'kana',why:c[s]+' 讀作 '+c.r}});
@@ -848,7 +848,7 @@ review(){const qs=reviewQs(sh(dueIds()).slice(0,15));if(!qs.length){toast('沒�
 listen10(){const qs=buildListeningQuiz();if(qs.length!==10){toast('聽力資料尚未準備完整，請稍後再試');return}startQuiz(qs,'聽力挑戰',res=>{const p=ensurePractice().listening,c=res.filter(r=>r.ok).length,score=Math.round(c/res.length*100);p.attempts++;p.lastScore=score;p.lastAt=today();p.best=p.best==null?score:Math.max(p.best,score);S.best.listen10=p.best;award('listen10:'+today(),10,'完成聽力挑戰');save();return '<div class="ef-challenge-scene-panel"><span>LISTENING RESULT</span><strong>'+score+'%　／　'+c+' of '+res.length+'</strong><p>已完成 '+p.attempts+' 次聽力訓練；個人最佳 '+p.best+'%。</p></div>'},back)},
 kana10(d){kana10(d.s)},kana(){V={type:'kana',k:'h',tab:V.tab};render()},kt(d){V.k=d.k;render(1)},back,scene(){V={type:'sceneList',tab:'challenge'};render()},sceneList(){V={type:'sceneList',tab:'challenge'};render()},sceneOpen(d){if(!(D.scenarios||[]).some(s=>s.id===d.id))return;V={type:'scene',tab:'challenge',sceneId:d.id,zh:false,showKana:true};render()},skana(){V.showKana=V.showKana===false;render(1)},sceneSpeakAll(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(s)say(s.lines.map(l=>l.kana).join('。'))},sceneQuiz(){const s=(D.scenarios||[]).find(x=>x.id===V.sceneId);if(!s)return;startQuiz(s.quiz,'情境理解：'+s.title,res=>{const p=ensurePractice(),r=p.scenes[s.id]||(p.scenes[s.id]={attempts:0,best:0,completed:false});const correct=res.filter(x=>x.ok).length,score=Math.round(correct/res.length*100),passed=score>=50;r.attempts++;r.best=Math.max(r.best,score);r.lastScore=score;r.lastAt=today();r.completed=r.completed||passed;if(passed)award('scene:'+s.id,20,'通過情境訓練');save();return '<div class="ef-challenge-scene-panel"><span>SCENARIO RESULT / '+(passed?'CLEARED':'TRY AGAIN')+'</span><strong>'+score+'%　／　'+correct+' of '+res.length+'</strong><p>'+(passed?'已通過此情境，可以繼續挑戰其他場景。':'至少答對一半即可通過，再試一次吧。')+'</p></div>'},()=>{V={type:'scene',tab:'challenge',sceneId:s.id,zh:false,showKana:true};render()})},export(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nihongo-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('已匯出備份')},
 import(){$('#imp').click()},copybk(){const t=JSON.stringify(S);const ta=$('#bk');ta.value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製備份文字'),()=>{ta.select();toast('已放入文字框，請手動全選複製')})},textimp(){importText($('#bk').value)},reset(){if(confirm('確定清除全部學習資料？此動作無法復原。')){S=blank();save();render()}}};
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t.dataset,t)});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.preventDefault();say(s.dataset.say);return}const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act]){e.preventDefault();A[t.dataset.act](t.dataset,t)}});
 document.addEventListener('input',e=>{if(e.target.id=='qi'&&Q){Q.cur=e.target.value;$('#qn').disabled=!ready()}if(e.target.id=='rt'){S.rate=+e.target.value;save()}if(e.target.id=='gg-search-input'){GRAMMAR_QUERY=e.target.value;const pos=e.target.selectionStart;render(1);const input=$('#gg-search-input');if(input){input.focus();input.setSelectionRange(pos,pos)}}});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.m!=null&&Q){Q.cur[+e.target.dataset.m]=e.target.value;$('#qn').disabled=!ready()}
 if(e.target.id=='imp'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{importText(r.result);e.target.value=''};r.readAsText(f)}});
