@@ -124,6 +124,7 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.quiz[1].opts[lesson.quiz[1].a], lesson.forms[1].zh, id + ' 第二題正解必須對應第二組句型翻譯');
   assert.equal(lesson.quiz[2].opts[lesson.quiz[2].a], lesson.classes[0][2], id + ' 第三題正解必須對應第一組句型功能');
   assert.equal(lesson.quiz[3].opts[lesson.quiz[3].a], lesson.classes[1][2], id + ' 第四題正解必須對應第二組句型功能');
+  assert.equal(new Set([0, 1, 2, 3, 8, 9].map((index) => lesson.quiz[index].a)).size, 4, id + ' 六題選擇與聽辨題的正解位置必須涵蓋四個選項');
   [0, 1, 2, 3, 8, 9].forEach((index) => {
     assert.equal(lesson.quiz[index].opts.length, 4, id + ' 第 ' + (index + 1) + ' 題必須提供四個辨析選項');
     assert.equal(new Set(lesson.quiz[index].opts).size, 4, id + ' 第 ' + (index + 1) + ' 題四個選項不可重複');
