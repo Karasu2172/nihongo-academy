@@ -35,8 +35,8 @@ const makeQuiz=(s)=>{
   tf('「'+s.forms[1][1]+'」可用來表達「'+zh[meaningForSecond]+'」。',meaningForSecond===1,meaningForSecond===1?'此敘述符合第二組核心句型的語意。':'此敘述混用了第一組句型的翻譯，與第二組句型不符。'),
   tf('「'+s.classes[0][0]+'」的功能是「'+func[functionForBoth]+'」。',functionForBoth===0,functionForBoth===0?'此敘述符合第一個句型的功能。':'此敘述將第一個句型與第二個句型的功能對調。'),
   tf('「'+s.classes[1][0]+'」的功能是「'+func[functionForBoth]+'」。',functionForBoth===1,functionForBoth===1?'此敘述符合第二個句型的功能。':'此敘述將第二個句型與第一個句型的功能對調。'),
-  listen(s.forms[0][2],zh,listen0.answer,'聽辨第一組核心句型。'),
-  listen(s.forms[1][2],zh,listen1.answer,'聽辨第二組核心句型。'),
+  listen(s.forms[0][2],listen0.opts,listen0.answer,'聽辨第一組核心句型。'),
+  listen(s.forms[1][2],listen1.opts,listen1.answer,'聽辨第二組核心句型。'),
   fill(0),fill(1),
   match(s.classes),
   mc('下列哪一項正確說明第一個核心句型「'+s.forms[0][0]+'」？',summaryOptions.opts,summaryOptions.answer,'本題聚焦第一個核心句型；請區分它與本課其他句型的語意焦點。')
