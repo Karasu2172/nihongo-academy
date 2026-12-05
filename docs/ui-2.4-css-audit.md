@@ -125,3 +125,16 @@ Added a CSS-only state and accessibility refinement:
 - Preserved all existing state generation and validation logic; no JavaScript, lesson content, quiz answers, XP, unlock calculations, or stored data was changed.
 
 Validation is source-level only: CSS structure and selector presence were checked after re-fetching the branch. This stylesheet pass does not add missing ARIA attributes to existing markup, and screen-reader/manual keyboard/device testing remains outstanding.
+
+
+## Phase 2.7 — CSS cleanup and regression review
+
+Reviewed the consolidated stylesheet and its integration points in `index.html` and `js/app.js`.
+
+- Recounted repeated selector blocks and inspected high-frequency cascade targets such as `#app`, `#nav`, `:root`, `.card`, `.btn`, `.ef-course-item`, and the six primary screen families. These are retained where they represent responsive, page-specific, or later design-system overrides; selector repetition alone is not evidence of dead code.
+- Found two byte-identical rule bodies. Removed only the later duplicate global `prefers-reduced-motion` rule; retained the repeated `.na-page-index b` declaration because it belongs to distinct media-query contexts.
+- Rechecked the Phase 2.6 state layer against the app's actual quiz and course state classes. No JavaScript or markup behavior was modified.
+- Kept the original single stylesheet entry in `index.html`; no asset or service-worker cache change was required.
+- Source validation after re-fetch: balanced CSS braces, phase blocks present, no remaining byte-identical rule bodies detected by the same conservative scan.
+
+Regression limitation: this was a source-level cascade and integration review. No rendered browser screenshots, real keyboard-only session, screen-reader pass, or physical iPhone/desktop visual test was performed. GitHub Actions results are reported separately and are not treated as passed until completed.
