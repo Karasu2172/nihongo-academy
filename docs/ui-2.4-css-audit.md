@@ -83,3 +83,16 @@ Removed three obsolete declarations after confirming that later rules in the sam
 - Removed two intermediate ghost/option-control radius overrides; the later canonical control-radius rule with equal-or-higher cascade priority remains authoritative.
 
 No functional state selectors, page-specific dimensions, progress fill behavior, or status colors were removed. This was a cascade-aware cleanup, not a global duplicate-selector deletion.
+
+
+## Phase 2.4 — Six-screen consistency refinement
+
+Applied a scoped refinement layer for the six primary screens: Home, Curriculum, Grammar, Review, Challenge, and Profile.
+
+- Standardized header spacing, kicker line-height, subtitle measure, and section rhythm using the canonical spacing tokens.
+- Added a consistent focus-visible treatment for in-screen links.
+- Normalized shared panel border semantics while leaving each component's own background, dimensions, and content layout intact.
+- Preserved screen identity through restrained signal placement: Home/accent, Curriculum/info, Grammar/accent, Review/success, Challenge/warning, Profile/info.
+- Added compact-screen spacing adjustments and reduced-motion-safe behavior.
+
+The refinement is CSS-only. It does not change HTML templates, JavaScript, curriculum records, quiz data, XP, unlock rules, learning history, storage schema, or PWA assets. This pass is source-level; visual screenshot/device verification remains pending.
