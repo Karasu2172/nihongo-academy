@@ -216,6 +216,13 @@ async function main() {
     if (id === 'n2_24') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N2 課程'), '完成 N2-24 後應顯示正確級別的完成訊息');
     if (id === 'n1_24') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N1 課程'), '完成 N1-24 後應顯示正確級別的完成訊息');
     await page.locator('button[data-act="resdone"]').click();
+    const nextLevel = { g23: 'n4_01', n4_37: 'n3_01', n3_24: 'n2_01', n2_24: 'n1_01' }[id];
+    if (nextLevel) {
+      await page.locator('button[data-act="tab"][data-t="course"]').click();
+      await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
+      assert.equal(await page.locator('button[data-act="start"][data-id="' + nextLevel + '"]').count(), 1,
+        id + ' 完成後必須正確解鎖下一級第一堂：' + nextLevel);
+    }
   }
 
   assert.equal(totalQuestions, expectedQuestions, '代表性課程的測驗題數應全部實際完成');
