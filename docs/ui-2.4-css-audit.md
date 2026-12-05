@@ -73,3 +73,13 @@ The canonical token root now also owns the legacy industrial theme aliases:
 - Legacy primary, secondary, and muted text aliases resolve to canonical text tokens.
 
 This avoids a risky mass replacement across older page rules: existing selectors keep their names and cascade order, while their shared palette values now inherit from one source of truth.
+
+
+## Phase 2.3 — Cascade redundancy cleanup
+
+Removed three obsolete declarations after confirming that later rules in the same stylesheet supersede every property they set:
+
+- Removed the early compact progress-track geometry rule; the later shared structural rule retains positioning/isolation/overflow, and the final design-system layer owns the track radius.
+- Removed two intermediate ghost/option-control radius overrides; the later canonical control-radius rule with equal-or-higher cascade priority remains authoritative.
+
+No functional state selectors, page-specific dimensions, progress fill behavior, or status colors were removed. This was a cascade-aware cleanup, not a global duplicate-selector deletion.
