@@ -113,7 +113,7 @@ n1Ids.forEach((id) => {
   assert.equal(lesson.sentences.length, 4, id + ' 應有四句拆解例句');
   assert.ok(lesson.wrong.length >= 3, id + ' 常見錯誤示範不足');
   assert.equal(new Set(lesson.wrong.map((row) => row[0])).size, lesson.wrong.length, id + ' 常見錯誤示範不可重複');
-  const normalizeWrongExample = (value) => String(value).normalize('NFKC').replace(/[\\s、。，．,.！？!?　]/gu, '');
+  const normalizeWrongExample = (value) => String(value).normalize('NFKC').replace(/[\s、。，．,.！？!?　]/gu, '');
   assert.ok(lesson.wrong.every((row) => row[0] !== row[1]), id + ' 錯誤示範不可把正確句子標成錯誤');
   assert.ok(lesson.wrong.every((row) => normalizeWrongExample(row[0]) !== normalizeWrongExample(row[1])), id + ' 易混淆示例不可只有標點或空白差異');
   assert.ok(lesson.classes.length >= 3, id + ' 規則整理不足');
