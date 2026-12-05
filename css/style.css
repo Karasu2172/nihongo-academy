@@ -3842,7 +3842,7 @@ input[type=range] { accent-color: var(--ef-yellow); }
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-#toast.on { transform: translate(-50%, 0); }
+
 
 /* Shared micro-label and progress language */
 .tag, .qtype {
