@@ -7294,3 +7294,14 @@ button:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
   --ef-line-strong: var(--na-color-border-strong);
   --na-ink: #171B1D;
 }
+
+
+/* Dashboard hero remains distinctive, but inherits the same surface material. */
+.ef-home .ef-hero {
+  color: var(--na-color-text) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.045), transparent 58%), var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-top: 2px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-panel) !important;
+  box-shadow: var(--na-shadow-panel) !important;
+}
