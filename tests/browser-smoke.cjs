@@ -27,6 +27,23 @@ async function clickTile(page, token) {
   }, token);
 }
 
+async function assertUiSurface(page, selector, label) {
+  const style = await page.locator(selector).first().evaluate((el) => {
+    const css = getComputedStyle(el);
+    return {
+      background: css.backgroundColor,
+      color: css.color,
+      radius: css.borderRadius,
+      width: el.clientWidth,
+      scrollWidth: el.scrollWidth
+    };
+  });
+  assert.equal(style.background, 'rgb(36, 43, 45)', label + ' 應使用統一石墨面板底色');
+  assert.equal(style.color, 'rgb(242, 244, 241)', label + ' 文字應使用主要文字色');
+  assert.equal(style.radius, '3px', label + ' 圓角應符合共用元件規格');
+  assert.ok(style.scrollWidth <= style.width + 1, label + ' 不應有面板內部水平溢位');
+}
+
 async function answerQuestion(page, lessonId, index, forceWrong = false) {
   const q = await page.evaluate(({ id, i }) => window.DATA.lessons[id].quiz[i], { id: lessonId, i: index });
 
@@ -111,6 +128,19 @@ async function main() {
 
   const navCount = await page.locator('#nav button').count();
   assert.equal(navCount, 6, '底部導覽應有六個分頁');
+  const navLabelStyle = await page.locator('#nav button span').first().evaluate((el) => getComputedStyle(el).textOverflow);
+  assert.equal(navLabelStyle, 'clip', '底部導覽標籤不應被省略號截斷');
+
+  // Verify the shared material and typography on all six primary screens.
+  await assertUiSurface(page, '.ef-home .ef-hero', '首頁主面板');
+  await page.locator('button[data-act="tab"][data-t="course"]').click();
+  await assertUiSurface(page, '.ef-course .ef-course-overview', '課程總覽');
+  await page.locator('button[data-act="tab"][data-t="grammar"]').click();
+  await assertUiSurface(page, '.gg-page .gg-search', '文法搜尋面板');
+  await page.locator('button[data-act="tab"][data-t="review"]').click();
+  await assertUiSurface(page, '.ef-review .ef-review-main', '複習主面板');
+  await page.locator('button[data-act="tab"][data-t="profile"]').click();
+  await assertUiSurface(page, '.ef-profile .ef-profile-identity', '個人檔案主面板');
 
   // Listening and scenario practice must work without prior course completion.
   await page.locator('button[data-act="tab"][data-t="challenge"]').click();
@@ -140,6 +170,14 @@ async function main() {
   await page.locator('button[data-act="scene"]').click();
   assert.equal(await page.locator('button[data-act="sceneOpen"]').count(), 18, '情境資料庫應提供 18 種可選場景');
   await page.locator('button[data-act="sceneOpen"][data-id="self-intro"]').click();
+  await assertUiSurface(page, '.ef-challenge .ef-challenge-card', '實戰對話面板');
+  await assertUiSurface(page, '.ef-challenge-scene', '實戰理解測驗面板');
+  const dialogueStyle = await page.locator('.bub .jp').first().evaluate((el) => ({
+    size: parseFloat(getComputedStyle(el).fontSize),
+    color: getComputedStyle(el).color
+  }));
+  assert.ok(dialogueStyle.size >= 18, '實戰日文主句字級至少 18px');
+  assert.equal(dialogueStyle.color, 'rgb(242, 244, 241)', '實戰日文主句應使用高對比文字色');
   assert.equal(await page.locator('.bub').count(), 4, '自我介紹情境應顯示四句對話');
   assert.equal(await page.locator('button[data-act="sceneSpeakAll"]').count(), 1, '情境應提供整段語音播放');
   assert.equal(await page.locator('button[data-say]').count(), 4, '每句對話應提供獨立語音播放');
