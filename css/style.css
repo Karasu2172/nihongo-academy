@@ -6340,3 +6340,37 @@ body {
   min-height: 42px;
   padding-block: 9px;
 }
+
+
+/* UI 2.5 contrast closeout for legacy empty states and secondary screens. */
+.ef-review .ef-review-limit,
+.ef-review .ef-review-empty,
+.ef-profile .ef-profile-empty,
+.ef-profile .ef-profile-achievement > b,
+.ef-profile .ef-profile-progress-foot,
+.ef-profile .ef-profile-metrics span,
+.ef-profile .ef-profile-section-head > span,
+.ef-home .ef-footer,
+.gg-page .gg-empty,
+.ef-field-screen > .top .mut {
+  color: var(--na-color-text-muted) !important;
+}
+.ef-review .ef-review-empty,
+.ef-profile .ef-profile-empty,
+.gg-page .gg-empty {
+  background: var(--na-color-surface-raised) !important;
+  border-color: var(--na-color-border) !important;
+}
+.ef-field-screen > .top {
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface) !important;
+  border-color: var(--na-color-border) !important;
+  border-left: 3px solid var(--na-color-accent) !important;
+  box-shadow: var(--na-shadow-panel) !important;
+}
+.ef-profile .ef-profile-achievement strong {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
