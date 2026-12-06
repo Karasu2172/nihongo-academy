@@ -6039,3 +6039,265 @@ button[aria-disabled="true"]:focus-visible {
     border-inline-start-color: Highlight;
   }
 }
+
+
+/* =========================================================
+   UI 2.5 — READABILITY, CONTRAST & MATERIAL CONSOLIDATION
+   Final cascade guard for all six primary screens.
+   Visual-only: no curriculum, state, or interaction logic changes.
+========================================================= */
+
+/* Keep browser chrome, native controls and the application on one dark theme. */
+:root {
+  color-scheme: dark;
+  --na-type-micro: 11px;
+  --na-type-caption: 12px;
+  --ef-size-micro: 11px;
+}
+html,
+body {
+  color-scheme: dark !important;
+  background-color: var(--na-color-canvas) !important;
+}
+
+/* Fix legacy dark ink that was left on the dark canvas. */
+.ef-brand,
+.ef-results > h1 {
+  color: var(--na-color-text) !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+
+/* All six screens share the same graphite surface family.
+   Accent borders remain page-specific to preserve navigation identity. */
+.ef-home .ef-record-panel,
+.ef-home .ef-chart-panel,
+.ef-home .ef-progress-list,
+.ef-home .ef-progress-track,
+.ef-course .ef-course-overview,
+.ef-review .ef-review-stat,
+.ef-review .ef-review-main,
+.ef-review .ef-review-action,
+.ef-review .ef-review-rule,
+.ef-challenge .ef-challenge-card,
+.ef-challenge .ef-challenge-scene-panel,
+.ef-challenge .ef-challenge-boss,
+.ef-profile .ef-profile-identity,
+.ef-profile .ef-profile-section,
+.gg-page .gg-search,
+.gg-page .gg-detail,
+.gg-page .gg-form,
+.gg-page .gg-overview > div,
+.gg-page .gg-level:not(.active),
+.gg-page .gg-node {
+  color: var(--na-color-text);
+  background: var(--na-color-surface);
+  border-color: var(--na-color-border);
+  box-shadow: var(--na-shadow-panel);
+}
+
+/* Nested modules use a restrained raised surface rather than unrelated legacy fills. */
+.ef-home .ef-chart-panel,
+.ef-review .ef-review-stat,
+.ef-challenge .ef-challenge-card,
+.gg-page .gg-level:not(.active),
+.gg-page .gg-node,
+.gg-page .gg-form {
+  background: var(--na-color-surface-raised);
+}
+.ef-mission-panel {
+  color: var(--na-color-text) !important;
+  background:
+    linear-gradient(110deg, transparent 0 96%, rgba(245,223,0,.12) 96% 100%),
+    var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-left: 3px solid var(--na-color-accent) !important;
+}
+.ef-mission-title,
+.ef-section-heading h3,
+.ef-course-section-heading h3,
+.ef-review-action-title h2,
+.ef-challenge-scene-heading h2,
+.ef-challenge-boss-title h2,
+.ef-profile-section-head h2,
+.gg-page .gg-detail h2,
+.gg-page .gg-detail h3 {
+  color: var(--na-color-text) !important;
+}
+.ef-mission-panel .ef-kicker,
+.ef-mission-meta,
+.ef-review-action-title p,
+.ef-review-rule > p,
+.ef-profile-section-head > span,
+.gg-page .gg-muted,
+.gg-page .gg-note,
+.gg-page .gg-relations {
+  color: var(--na-color-text-secondary) !important;
+}
+.ef-section-heading,
+.ef-course-section-heading,
+.ef-profile-section-head,
+.ef-challenge-card-bottom,
+.gg-section-title {
+  border-color: var(--na-color-border) !important;
+}
+
+/* Readable text floor: information labels stay legible on compact iPhone widths. */
+.ef-kicker,
+.gg-kicker,
+.ef-profile-code,
+.ef-section-index {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+.ef-home :is(.ef-status,.ef-hero-sub,.ef-muted,.ef-big-number small,
+  .ef-stat > span:last-child,.ef-record-panel small,.ef-chart-summary span,
+  .ef-chart-panel .bars div,.ef-footer),
+.ef-course :is(.ef-course-overview-stats span,.ef-course-item-status,
+  .ef-course-item-name,.ef-course-unit-title,.ef-course-group-info small,
+  .ef-course-tools p,.ef-course-empty),
+.gg-page :is(.gg-overview span,.gg-section-title span,.gg-level span,
+  .gg-note,.gg-muted,.gg-node-index,.gg-node-foot,.gg-detail ul,
+  .gg-form small,.gg-example small,.gg-relations,.gg-results-head p),
+.ef-review :is(.ef-review-stat-label,.ef-review-stat-note,
+  .ef-review-progress-head,.ef-review-progress-foot,.ef-review-limit,
+  .ef-review-intervals span,.ef-review-intervals i,.ef-review-rule > p,
+  .ef-review-empty),
+.ef-challenge :is(.ef-challenge-intro p,.ef-challenge-type,
+  .ef-challenge-status,.ef-challenge-card-body p,.ef-challenge-best span,
+  .ef-challenge-card-bottom > span,.ef-challenge-scene-heading p,
+  .ef-challenge-scene-panel > span,.ef-challenge-note,
+  .ef-challenge-boss-top > span,.ef-challenge-boss-title p,
+  .ef-challenge-boss-list span,.ef-challenge-boss-foot),
+.ef-profile :is(.ef-profile-identity-top,.ef-profile-label,.ef-profile-xp span,
+  .ef-profile-progress-foot,.ef-profile-metrics span,.ef-profile-section-head > span,
+  .ef-profile-skill-foot,.ef-profile-note,.ef-profile-error small,
+  .ef-profile-achievement span,.ef-profile-achievement > b,
+  .ef-profile-setting-foot > span,.ef-profile-backup-divider,
+  .ef-profile-danger > span) {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* Technical metadata remains compact, but never collapses to 6–9px. */
+.ef-home .ef-kicker,
+.ef-course .ef-kicker,
+.gg-page .gg-kicker,
+.ef-review .ef-kicker,
+.ef-challenge .ef-kicker,
+.ef-profile .ef-profile-code,
+.ef-profile-achievement > b,
+.ef-profile-label,
+.ef-profile-identity-top,
+.ef-profile-setting-foot > span,
+.ef-profile-backup-divider {
+  font-size: 11px !important;
+}
+.ef-review-stat-label,
+.ef-challenge-type,
+.ef-challenge-status,
+.ef-challenge-best span,
+.ef-challenge-card-bottom > span,
+.ef-profile-metrics span,
+.ef-profile-progress-foot,
+.ef-profile-section-head > span,
+.ef-profile-skill-foot {
+  font-size: 11px !important;
+}
+.ef-learning .step {
+  min-height: 70px;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere;
+}
+.ef-learning .step small {
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+.ef-learning .top b,
+.ef-assessment .top b {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.ef-learning .top .mut,
+.ef-assessment .top .mut {
+  flex: 0 0 auto;
+  font-size: 11px !important;
+}
+
+/* Navigation labels are fully visible rather than ellipsized or reduced to 7px. */
+#nav button {
+  min-width: 0;
+  min-height: 54px;
+  gap: 4px;
+  padding: 5px 2px;
+}
+#nav button span {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 11px !important;
+  line-height: 1.2;
+  text-align: center;
+}
+#nav button svg {
+  flex: 0 0 auto;
+}
+
+/* Avoid clipped focus rings inside intentionally clipped decorative surfaces. */
+.card :focus-visible,
+.ef-hero :focus-visible,
+.ef-mission-panel :focus-visible,
+.ef-challenge-card :focus-visible,
+.ef-challenge-scene-panel :focus-visible {
+  outline-offset: -3px !important;
+}
+.ef-course-group-content {
+  overflow: visible;
+}
+.ef-course-item-name,
+.ef-course-item-status,
+.ef-challenge-card-top > span,
+.ef-challenge-card-bottom > span,
+.ef-profile-achievement strong,
+.gg-node strong,
+.gg-form > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ef-course-item-status {
+  white-space: normal !important;
+}
+
+/* Small screens: allow natural wrapping instead of shrinking text. */
+@media (max-width: 420px) {
+  #nav button { min-height: 54px; }
+  #nav button span { font-size: 11px !important; }
+  .ef-learning .steps { gap: 3px; }
+  .ef-learning .step { min-height: 74px; padding: 6px 4px; }
+  .ef-learning .step small { font-size: 10px !important; }
+  .ef-review-stats,
+  .ef-profile-metrics,
+  .gg-overview { gap: 8px; }
+}
+@media (max-width: 360px) {
+  #app { padding-left: 10px; padding-right: 10px; }
+  #nav { gap: 0; }
+  #nav button { padding-inline: 1px; }
+  #nav button span { font-size: 10px !important; }
+  .ef-learning .steps { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .ef-learning .step { font-size: 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-home, .ef-course, .gg-page, .ef-review, .ef-challenge, .ef-profile,
+  .ef-learning, .ef-assessment, .ef-results, .ef-field-screen {
+    animation: none !important;
+    filter: none !important;
+  }
+}
