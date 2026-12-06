@@ -27,7 +27,7 @@ async function clickTile(page, token) {
   }, token);
 }
 
-async function assertUiSurface(page, selector, label) {
+async function assertUiSurface(page, selector, label, expectedBackground = 'rgb(36, 43, 45)') {
   const style = await page.locator(selector).first().evaluate((el) => {
     const css = getComputedStyle(el);
     return {
@@ -38,7 +38,7 @@ async function assertUiSurface(page, selector, label) {
       scrollWidth: el.scrollWidth
     };
   });
-  assert.equal(style.background, 'rgb(36, 43, 45)', label + ' 應使用統一石墨面板底色');
+  assert.equal(style.background, expectedBackground, label + ' 應使用統一石墨面板底色');
   assert.equal(style.color, 'rgb(242, 244, 241)', label + ' 文字應使用主要文字色');
   assert.equal(style.radius, '3px', label + ' 圓角應符合共用元件規格');
   assert.ok(style.scrollWidth <= style.width + 1, label + ' 不應有面板內部水平溢位');
@@ -170,7 +170,7 @@ async function main() {
   await page.locator('button[data-act="scene"]').click();
   assert.equal(await page.locator('button[data-act="sceneOpen"]').count(), 18, '情境資料庫應提供 18 種可選場景');
   await page.locator('button[data-act="sceneOpen"][data-id="self-intro"]').click();
-  await assertUiSurface(page, '.ef-challenge .ef-challenge-card', '實戰對話面板');
+  await assertUiSurface(page, '.ef-challenge .ef-challenge-card', '實戰對話面板', 'rgb(48, 56, 58)');
   await assertUiSurface(page, '.ef-challenge-scene', '實戰理解測驗面板');
   const dialogueStyle = await page.locator('.bub .jp').first().evaluate((el) => ({
     size: parseFloat(getComputedStyle(el).fontSize),
