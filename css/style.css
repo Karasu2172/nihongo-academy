@@ -6401,3 +6401,866 @@ body {
   height: 100%;
   background: var(--na-color-accent) !important;
 }
+
+
+
+/* =========================================================
+   UI 2.6 — COMPLETE DESIGN-SYSTEM NORMALIZATION
+   One final cascade for every screen and learning state.
+   Visual-only: curriculum, XP, progress and interaction logic are untouched.
+========================================================= */
+:root {
+  color-scheme: dark;
+  --na-color-canvas: #171B1D;
+  --na-color-surface: #242B2D;
+  --na-color-surface-raised: #30383A;
+  --na-color-surface-inset: #111617;
+  --na-color-text: #F2F4F1;
+  --na-color-text-secondary: #D5D9D5;
+  --na-color-text-muted: #AEB8B5;
+  --na-color-text-disabled: #77817E;
+  --na-color-accent: #F5DF00;
+  --na-color-accent-hover: #FFE95A;
+  --na-color-accent-pressed: #C8B700;
+  --na-color-border: rgba(213,217,213,.18);
+  --na-color-border-strong: rgba(213,217,213,.32);
+  --na-radius-panel: 3px;
+  --na-radius-control: 3px;
+  --na-shadow-panel: 0 8px 24px rgba(0,0,0,.22);
+  --na-type-micro: 11px;
+  --na-type-caption: 12px;
+  --na-type-body: 14px;
+  --na-type-reading: 16px;
+}
+html, body {
+  color-scheme: dark !important;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-canvas) !important;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -8%, rgba(245,223,0,.055), transparent 42%),
+    linear-gradient(180deg, #1B2123 0%, var(--na-color-canvas) 42%, #131719 100%) !important;
+}
+#app {
+  width: 100%;
+  max-width: 560px;
+  padding-left: clamp(12px, 3.5vw, 18px);
+  padding-right: clamp(12px, 3.5vw, 18px);
+  padding-bottom: calc(118px + env(safe-area-inset-bottom));
+}
+#app::before {
+  opacity: .075;
+  background-size: 36px 36px;
+}
+#app :where(h1,h2,h3,h4,p,span,b,strong,small,li,td,th,label) {
+  overflow-wrap: anywhere;
+}
+#app :where(button,input,select,textarea) {
+  font-family: var(--na-font-interface, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif);
+}
+#app :where(button) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#app :where(button:not(:disabled), summary, [role="button"]) {
+  cursor: pointer;
+}
+#app :where(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+/* Shared page frame and editorial hierarchy. */
+.ef-home, .ef-course, .gg-page, .ef-review, .ef-challenge, .ef-profile,
+.ef-learning, .ef-assessment, .ef-results, .ef-field-screen {
+  width: 100%;
+  max-width: 100%;
+  color: var(--na-color-text);
+  text-rendering: optimizeLegibility;
+}
+.ef-header, .ef-page-header, .gg-header, .ef-review-header,
+.ef-challenge-header, .ef-profile-header {
+  margin: 0 0 20px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--na-color-border);
+}
+.ef-kicker, .gg-kicker, .ef-profile-code, .ef-section-index,
+.ef-course-section-heading .ef-kicker {
+  color: var(--na-color-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .12em !important;
+}
+.ef-brand {
+  color: var(--na-color-text) !important;
+  font-size: clamp(21px, 5vw, 25px);
+  line-height: 1.25;
+  letter-spacing: .025em;
+}
+.ef-page-header h1, .gg-heading h1, .ef-review-heading h1,
+.ef-challenge-heading h1, .ef-profile-heading h1 {
+  display: block;
+  max-width: 100%;
+  margin: 5px 0 8px !important;
+  padding: 0 0 9px !important;
+  color: var(--na-color-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--na-color-accent) !important;
+  font-size: clamp(23px, 6vw, 28px) !important;
+  font-weight: 850 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.025em;
+  box-decoration-break: initial;
+  -webkit-box-decoration-break: initial;
+}
+.ef-page-header p, .gg-heading p, .ef-review-heading p,
+.ef-challenge-heading p, .ef-profile-heading p {
+  margin: 0;
+  color: var(--na-color-text-secondary) !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+.ef-section-heading, .ef-course-section-heading, .ef-profile-section-head,
+.ef-challenge-card-bottom, .gg-section-title {
+  border-color: var(--na-color-border) !important;
+}
+.ef-home .ef-section-heading h3, .ef-course .ef-section-heading h3,
+.ef-review h2, .ef-challenge h2, .ef-profile h2, .gg-results-head h2 {
+  color: var(--na-color-text) !important;
+  border-left: 2px solid var(--na-color-accent);
+  padding: 3px 0 3px 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.ef-section-heading h3, .ef-course-section-heading h3 {
+  color: var(--na-color-text) !important;
+}
+
+/* Shared panels: consistent graphite material, restrained borders and depth. */
+.ef-home .ef-hero, .ef-home .ef-record-panel, .ef-home .ef-chart-panel,
+.ef-home .ef-progress-list, .ef-home .ef-progress-track,
+.ef-course .ef-course-overview, .ef-course .ef-course-tools,
+.ef-review .ef-review-main, .ef-review .ef-review-stat,
+.ef-review .ef-review-action, .ef-review .ef-review-rule,
+.ef-challenge .ef-challenge-card, .ef-challenge .ef-challenge-boss,
+.ef-challenge .ef-challenge-scene, .ef-challenge .ef-challenge-scene-panel,
+.ef-profile .ef-profile-identity, .ef-profile .ef-profile-section,
+.gg-page .gg-search, .gg-page .gg-detail, .gg-page .gg-form,
+.gg-page .gg-overview > div, .gg-page .gg-level, .gg-page .gg-node,
+.ef-learning > .card, .ef-assessment > .card, .ef-results > .card,
+.ef-field-screen > .card, .ef-simulation-screen .ef-challenge-card {
+  color: var(--na-color-text);
+  background: var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-panel) !important;
+  box-shadow: var(--na-shadow-panel);
+}
+.ef-home .ef-chart-panel, .ef-review .ef-review-stat,
+.ef-challenge .ef-challenge-card, .ef-profile .ef-profile-section,
+.gg-page .gg-level:not(.active), .gg-page .gg-node,
+.ef-learning .card .card, .ef-assessment .card .card,
+.ef-results .card .card {
+  background: var(--na-color-surface-raised) !important;
+}
+.ef-hero, .ef-course-overview, .ef-review-main, .ef-profile-identity,
+.ef-challenge-boss, .ef-challenge-scene-panel {
+  isolation: isolate;
+}
+.ef-hero > *, .ef-course-overview > *, .ef-review-main > *,
+.ef-profile-identity > *, .ef-challenge-boss > *,
+.ef-challenge-scene-panel > * {
+  position: relative;
+  z-index: 1;
+}
+.ef-hero::after, .ef-record-panel::before, .ef-record-panel::after,
+.ef-progress-list::before, .ef-progress-list::after,
+.ef-progress-track::before, .ef-progress-track::after,
+.ef-mission-panel::before, .ef-mission-panel::after,
+.ef-course-overview::before, .ef-course-overview::after,
+.ef-review-main::before, .ef-review-main::after,
+.ef-profile-identity::before, .ef-profile-identity::after,
+.ef-challenge-boss::before, .ef-challenge-boss::after,
+.ef-challenge-scene-panel::before, .ef-challenge-scene-panel::after {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.ef-mission-panel {
+  color: var(--na-color-text) !important;
+  background: linear-gradient(110deg, transparent 0 96%, rgba(245,223,0,.10) 96% 100%), var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-left: 3px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-panel) !important;
+}
+.ef-mission-title, .ef-hero-title, .ef-record-top > span,
+.ef-course-group-title, .ef-review-action-title h2,
+.ef-challenge-scene-heading h2, .ef-challenge-boss-title h2,
+.ef-profile-section-head h2, .gg-page .gg-detail h2,
+.gg-page .gg-detail h3 {
+  color: var(--na-color-text) !important;
+}
+.ef-mission-meta, .ef-mission-panel .ef-kicker,
+.ef-review-action-title p, .ef-review-rule > p,
+.ef-profile-section-head > span, .gg-page .gg-muted,
+.gg-page .gg-note, .gg-page .gg-relations {
+  color: var(--na-color-text-secondary) !important;
+}
+.ef-empty, .ef-review-empty, .ef-profile-empty, .gg-empty {
+  color: var(--na-color-text-muted) !important;
+  background: var(--na-color-surface-raised) !important;
+  border: 1px dashed var(--na-color-border-strong) !important;
+  border-radius: var(--na-radius-panel);
+  padding: 14px;
+  line-height: 1.6;
+}
+
+/* Correct the legacy light-grey simulation panel and normalize dialogue. */
+.ef-challenge-scene {
+  margin: 0 0 18px !important;
+  padding: clamp(13px, 3vw, 18px) !important;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-top: 2px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-panel) !important;
+  box-shadow: var(--na-shadow-panel);
+}
+.ef-challenge-scene .ef-kicker,
+.ef-challenge-scene-heading p,
+.ef-challenge-note {
+  color: var(--na-color-text-muted) !important;
+}
+.ef-challenge-scene-heading {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.ef-challenge-scene-heading h2 {
+  color: var(--na-color-text) !important;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.ef-challenge-scene-mark {
+  color: rgba(245,223,0,.28) !important;
+}
+.ef-challenge-scene-panel {
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-inset) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-left: 3px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-control) !important;
+  box-shadow: none !important;
+}
+.ef-challenge-scene-panel > span {
+  color: var(--na-color-text-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.5;
+}
+.ef-challenge-scene-panel > strong {
+  color: var(--na-color-accent) !important;
+  font-size: 16px;
+}
+.ef-challenge-scene-panel .btn {
+  min-height: 46px;
+  color: var(--na-ink, #171B1D) !important;
+  background: var(--na-color-accent) !important;
+  border: 1px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-control) !important;
+  font-size: 13px !important;
+}
+.ef-challenge-note {
+  margin-top: 10px;
+  font-size: 12px !important;
+  line-height: 1.55;
+}
+.ef-simulation-screen .ef-challenge-card {
+  margin-bottom: 14px;
+}
+.ef-simulation-screen .ef-challenge-card-bottom {
+  gap: 8px;
+}
+.ef-simulation-screen .ef-challenge-card-bottom .btn {
+  flex: 1 1 130px;
+}
+.bub {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 14px 12px !important;
+  color: var(--na-color-text) !important;
+  background: linear-gradient(100deg, rgba(255,255,255,.035), transparent 75%), var(--na-color-surface-raised) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-left: 3px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-control) !important;
+}
+.bub + .bub {
+  margin-top: 9px !important;
+}
+.bub > div, .bub > div > div {
+  min-width: 0;
+}
+.bub .ef-kicker {
+  margin-bottom: 5px;
+  color: var(--na-color-text-muted) !important;
+  font-size: 11px !important;
+}
+.jp {
+  color: var(--na-color-text) !important;
+  font-family: var(--na-font-japanese, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif);
+  font-size: clamp(18px, 4.5vw, 21px) !important;
+  font-weight: 650 !important;
+  line-height: 1.7 !important;
+  overflow-wrap: anywhere;
+}
+.kana {
+  margin-top: 3px;
+  color: var(--na-color-accent) !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+.zh {
+  display: block;
+  margin-top: 6px;
+  padding: 0 !important;
+  color: var(--na-color-text-secondary) !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+}
+.ro, .mut, .ef-muted {
+  color: var(--na-color-text-muted) !important;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.hid { display: none !important; }
+
+/* Course archive, progress and state semantics. */
+.ef-course-overview, .ef-course-tools {
+  padding: 16px !important;
+}
+.ef-course-group {
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-panel) !important;
+}
+.ef-course-group summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px !important;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface) !important;
+}
+.ef-course-group[open] summary {
+  border-bottom: 1px solid var(--na-color-border);
+}
+.ef-course-group-info { min-width: 0; flex: 1 1 auto; }
+.ef-course-group-info b { color: var(--na-color-text); line-height: 1.45; }
+.ef-course-group-info small {
+  display: block;
+  margin-top: 4px;
+  color: var(--na-color-text-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.45;
+}
+.ef-course-group-percent {
+  flex: 0 0 auto;
+  color: var(--na-color-accent);
+  font-variant-numeric: tabular-nums;
+}
+.ef-course-group-content {
+  overflow: visible !important;
+  padding: 10px;
+  background: var(--na-color-surface-inset);
+}
+.ef-course-unit { margin-bottom: 14px; }
+.ef-course-unit-title {
+  margin: 8px 0;
+  color: var(--na-color-text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 750;
+}
+.ef-course-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  margin: 6px 0;
+  padding: 10px !important;
+  color: var(--na-color-text);
+  background: var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-control) !important;
+}
+.ef-course-item-name {
+  flex: 1 1 145px;
+  min-width: 0;
+  color: var(--na-color-text) !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+.ef-course-item-status { color: var(--na-color-text-muted) !important; font-size: 12px !important; }
+.ef-course-item.is-done {
+  border-left: 3px solid var(--na-color-success) !important;
+}
+.ef-course-item.is-done .ef-course-item-status { color: var(--na-color-success) !important; }
+.ef-course-item.is-locked {
+  border-style: dashed !important;
+  background: rgba(255,255,255,.025) !important;
+}
+.ef-course-item.is-locked .ef-course-item-name,
+.ef-course-item.is-locked .ef-course-item-status { color: var(--na-color-text-muted) !important; }
+.ef-progress-track, .ef-review-track, .ef-profile-progress, .ef-profile-skill-track {
+  overflow: hidden;
+  height: 8px;
+  background: var(--na-color-surface-inset) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.ef-progress-track i, .ef-review-track i, .ef-profile-progress-fill,
+.ef-profile-skill-track i {
+  display: block;
+  height: 100%;
+  background: var(--na-color-accent) !important;
+}
+
+/* Lesson, quiz, result and kana screens use the same component language. */
+.ef-learning .top, .ef-assessment .top, .ef-field-screen > .top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 10px 0 13px;
+  color: var(--na-color-text);
+  background: transparent;
+  border-bottom: 1px solid var(--na-color-border);
+}
+.ef-learning .top b, .ef-assessment .top b {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--na-color-text);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ef-learning .top .mut, .ef-assessment .top .mut {
+  flex: 0 0 auto;
+  color: var(--na-color-text-muted) !important;
+  font-size: 11px !important;
+}
+.ef-learning .steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 12px 0 18px;
+  padding: 6px;
+  background: var(--na-color-surface-inset);
+  border: 1px solid var(--na-color-border);
+  border-radius: var(--na-radius-panel);
+}
+.ef-learning .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 76px !important;
+  padding: 7px 4px !important;
+  color: var(--na-color-text-muted) !important;
+  background: var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-control) !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  text-align: center;
+  white-space: normal;
+}
+.ef-learning .step s {
+  color: inherit;
+  font-size: 10px;
+  text-decoration: none;
+}
+.ef-learning .step small {
+  color: inherit !important;
+  font-size: 10px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0;
+}
+.ef-learning .step.on {
+  color: var(--na-ink) !important;
+  background: var(--na-color-accent) !important;
+  border-color: var(--na-color-accent) !important;
+  font-weight: 850;
+}
+.ef-learning .step.on small, .ef-learning .step.on s { color: var(--na-ink) !important; }
+.ef-learning .step.ok:not(.on) {
+  color: var(--na-color-success) !important;
+  border-color: rgba(169,207,101,.45) !important;
+}
+.ef-learning .card, .ef-assessment .card, .ef-results .card,
+.ef-field-screen .card {
+  margin: 0 0 12px !important;
+  padding: 15px !important;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-panel) !important;
+  box-shadow: var(--na-shadow-panel) !important;
+}
+.ef-learning .card .card, .ef-assessment .card .card,
+.ef-results .card .card {
+  padding: 12px !important;
+  background: var(--na-color-surface-raised) !important;
+  box-shadow: none !important;
+}
+.ef-learning .card h3, .ef-assessment .card h2,
+.ef-results .card h2, .ef-field-screen .card h3 {
+  color: var(--na-color-text) !important;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.ef-learning .f2, .ef-learning .vgrid {
+  gap: 9px;
+}
+.ef-learning .fc, .ef-learning .vc {
+  min-width: 0;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-raised) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-control) !important;
+  box-shadow: none !important;
+}
+.ef-learning .fc { padding: 12px !important; }
+.ef-learning .vc { min-height: 138px; padding: 12px !important; }
+.ef-learning .vc .jp, .ef-learning .fc .jp { font-size: 18px !important; }
+.ef-learning .foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+.ef-learning .foot .btn { flex: 1 1 130px; }
+.ef-assessment .bar {
+  height: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background: var(--na-color-surface-inset);
+  border: 1px solid var(--na-color-border);
+  border-radius: 2px;
+}
+.ef-assessment .bar i {
+  display: block;
+  height: 100%;
+  background: var(--na-color-accent);
+}
+.ef-results > h1 {
+  margin: 0 0 14px;
+  color: var(--na-color-text) !important;
+  font-size: 24px;
+}
+.ef-results .card.row {
+  align-items: center;
+  gap: 12px;
+}
+.ef-field-screen .kg {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px;
+  background: var(--na-color-surface);
+  border: 1px solid var(--na-color-border);
+  border-top: 2px solid var(--na-color-accent);
+  border-radius: var(--na-radius-panel);
+}
+.ef-field-screen .kg button {
+  min-width: 0;
+  min-height: 60px;
+  padding: 6px 3px;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-raised) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-radius: var(--na-radius-control) !important;
+  font-size: 21px !important;
+}
+.ef-field-screen .kg button small {
+  color: var(--na-color-text-muted) !important;
+  font-size: 10px !important;
+}
+
+/* Grammar graph, profile, review and dashboard secondary text. */
+.gg-page .gg-overview > div, .gg-page .gg-level, .gg-page .gg-node,
+.gg-page .gg-search, .gg-page .gg-detail, .gg-page .gg-form {
+  color: var(--na-color-text) !important;
+  border-color: var(--na-color-border) !important;
+}
+.gg-page .gg-overview span, .gg-page .gg-level span,
+.gg-page .gg-node-index, .gg-page .gg-node-foot,
+.gg-page .gg-results-head > span, .gg-page .gg-search label {
+  color: var(--na-color-text-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+.gg-page .gg-level.active {
+  color: var(--na-ink) !important;
+  background: var(--na-color-accent) !important;
+  border-color: var(--na-color-accent) !important;
+}
+.gg-page .gg-level.active :where(strong,span) { color: var(--na-ink) !important; }
+.gg-page .gg-search input {
+  min-height: 48px;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-inset) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-radius: var(--na-radius-control) !important;
+  font-size: 16px !important;
+}
+.ef-profile .ef-profile-label, .ef-profile .ef-profile-code,
+.ef-profile .ef-profile-section-head > span,
+.ef-profile .ef-profile-metrics span,
+.ef-profile .ef-profile-progress-foot,
+.ef-profile .ef-profile-note,
+.ef-review .ef-review-stat-label, .ef-review .ef-review-stat-note,
+.ef-review .ef-review-progress-foot, .ef-review .ef-review-limit {
+  color: var(--na-color-text-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+.ef-home .ef-muted, .ef-home .ef-footer,
+.ef-home .ef-stat > span:last-child,
+.ef-home .ef-chart-summary span {
+  color: var(--na-color-text-muted) !important;
+}
+.ef-profile .ef-profile-achievement strong {
+  color: var(--na-color-text) !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+.ef-review .ef-review-empty, .ef-profile .ef-profile-empty,
+.gg-page .gg-empty {
+  color: var(--na-color-text-muted) !important;
+}
+
+/* Shared controls: predictable size, shape, contrast and focus. */
+.btn, .ghost, button.opt, input:not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+  min-height: 44px;
+  border-radius: var(--na-radius-control) !important;
+  font-family: inherit;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: var(--na-ink) !important;
+  background: var(--na-color-accent) !important;
+  border: 1px solid var(--na-color-accent) !important;
+  box-shadow: none !important;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+.btn:hover:not(:disabled) {
+  color: var(--na-ink) !important;
+  background: var(--na-color-accent-hover) !important;
+  border-color: var(--na-color-accent-hover) !important;
+}
+.btn:active:not(:disabled) { background: var(--na-color-accent-pressed) !important; }
+.btn.ghost, .ghost {
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-raised) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  box-shadow: none !important;
+}
+.btn.ghost:hover:not(:disabled), .ghost:hover:not(:disabled) {
+  color: var(--na-color-text) !important;
+  background: #394346 !important;
+  border-color: var(--na-color-accent) !important;
+}
+.btn.sm, .ghost.sm { min-height: 40px; padding: 8px 11px; font-size: 12px; }
+.btn.full, .btn.full:only-child { width: 100%; }
+button.opt {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 7px 0;
+  padding: 11px 13px;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-raised) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-radius: var(--na-radius-control) !important;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+button.opt.sel, .opt.sel, button.opt[aria-pressed="true"] {
+  color: var(--na-ink) !important;
+  background: var(--na-color-accent) !important;
+  border-color: var(--na-color-accent) !important;
+  font-weight: 800;
+}
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  color: var(--na-color-text) !important;
+  background: var(--na-color-surface-inset) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.28) !important;
+  font-size: 16px !important;
+  line-height: 1.45;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--na-color-text-muted) !important;
+  opacity: 1;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--na-color-accent) !important;
+  outline-offset: 2px !important;
+}
+.na-icon-button {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+#nav {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  min-height: 62px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  gap: 3px;
+  background: rgba(20,25,27,.97) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-bottom: 0 !important;
+  border-radius: 4px 4px 0 0 !important;
+  box-shadow: 0 -8px 28px rgba(0,0,0,.32) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#nav button {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 1px;
+  color: var(--na-color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+#nav button.on {
+  color: var(--na-color-accent);
+  background: rgba(245,223,0,.08);
+  border-color: rgba(245,223,0,.2);
+}
+#nav button span {
+  display: block;
+  max-width: 100%;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  text-align: center;
+}
+#nav button svg { flex: 0 0 auto; width: 19px; height: 19px; }
+#toast {
+  color: var(--na-color-text) !important;
+  background: rgba(25,30,31,.98) !important;
+  border: 1px solid var(--na-color-border-strong) !important;
+  border-left: 3px solid var(--na-color-accent) !important;
+  border-radius: var(--na-radius-control) !important;
+  box-shadow: var(--na-shadow-floating) !important;
+  font-size: 13px !important;
+  line-height: 1.55;
+}
+
+/* Small-screen layout: wrap instead of shrinking or clipping content. */
+@media (max-width: 420px) {
+  #app { padding-left: 12px; padding-right: 12px; }
+  #nav { gap: 1px; }
+  #nav button { min-height: 48px; }
+  #nav button svg { width: 18px; height: 18px; }
+  .ef-review-heading, .ef-challenge-heading, .ef-profile-heading,
+  .gg-heading, .na-standard-heading {
+    align-items: flex-start !important;
+    gap: 9px;
+  }
+  .ef-review-heading > div:first-child, .ef-challenge-heading > div:first-child,
+  .ef-profile-heading > div:first-child, .gg-heading > div:first-child,
+  .na-standard-heading > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ef-challenge-card-top { flex-wrap: wrap; }
+  .ef-challenge-card-body { flex-wrap: wrap; }
+  .ef-challenge-card-body > div { min-width: 0; }
+  .ef-challenge-card-bottom { flex-wrap: wrap; }
+  .ef-challenge-card-bottom .btn { flex: 1 1 100%; width: 100%; }
+  .ef-course-item .btn { flex: 1 1 100%; width: 100%; }
+  .ef-learning .steps { gap: 3px; padding: 4px; }
+  .ef-learning .step { min-height: 78px !important; padding: 6px 2px !important; font-size: 10px !important; }
+  .ef-learning .step small { font-size: 9px !important; }
+  .ef-learning .f2, .ef-learning .vgrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .bub { grid-template-columns: 34px minmax(0,1fr); gap: 9px; padding: 12px 9px !important; }
+}
+@media (max-width: 360px) {
+  #app { padding-left: 10px; padding-right: 10px; }
+  #nav { gap: 0; padding-inline: 3px; }
+  #nav button span { font-size: 9px !important; }
+  .ef-learning .steps { gap: 2px; }
+  .ef-learning .step { min-height: 82px !important; font-size: 9px !important; }
+  .ef-learning .step small { font-size: 9px !important; }
+  .ef-field-screen .kg { gap: 4px; padding: 9px; }
+  .ef-field-screen .kg button { min-height: 56px; font-size: 19px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .ef-home, .ef-course, .gg-page, .ef-review, .ef-challenge, .ef-profile,
+  .ef-learning, .ef-assessment, .ef-results, .ef-field-screen,
+  .ef-course-group[open] > .ef-course-group-content,
+  .ef-home > section, .ef-course > section, .ef-review > section,
+  .ef-challenge > section, .ef-profile > section {
+    animation: none !important;
+    filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  .ef-course-item, .ef-profile-achievement, .gg-node, button.opt,
+  .ef-challenge-card, .ef-challenge-scene {
+    border-width: 2px !important;
+  }
+}
+@media (forced-colors: active) {
+  button:focus-visible, input:focus-visible, select:focus-visible,
+  textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}
