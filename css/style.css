@@ -6301,3 +6301,42 @@ body {
     filter: none !important;
   }
 }
+
+
+/* UI 2.5 follow-through: cover remaining legacy micro-label and button selectors. */
+.ef-home .ef-hero .ring div,
+.ef-course .ef-course-item .btn,
+.ef-review .ef-review-total span,
+.ef-review .ef-review-stat-label,
+.ef-challenge .ef-challenge-card-bottom .btn,
+.ef-challenge .ef-challenge-scene-panel .btn,
+.ef-profile .ef-profile-skill-top strong,
+.ef-profile .ef-profile-section-head > div > span,
+.ef-profile .ef-profile-empty,
+.ef-profile .ef-profile-setting-foot .btn,
+.gg-page .gg-heading > strong span,
+.gg-page .gg-search label,
+.gg-page .gg-results-head > span,
+.gg-page .gg-empty {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+.ef-home .ef-hero .ring div,
+.ef-review .ef-review-total span,
+.ef-profile .ef-profile-section-head > div > span,
+.gg-page .gg-heading > strong span,
+.gg-page .gg-search label,
+.gg-page .gg-results-head > span {
+  font-size: 11px !important;
+}
+.ef-profile .ef-profile-achievement strong {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+.ef-course .ef-course-item .btn,
+.ef-challenge .ef-challenge-card-bottom .btn,
+.ef-challenge .ef-challenge-scene-panel .btn,
+.ef-profile .ef-profile-setting-foot .btn {
+  min-height: 42px;
+  padding-block: 9px;
+}
