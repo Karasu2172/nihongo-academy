@@ -7264,3 +7264,33 @@ button:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
     outline: 2px solid Highlight !important;
   }
 }
+
+
+/* Legacy token bridge: older components now resolve to the same UI 2.6 palette. */
+:root {
+  --bg: var(--na-color-canvas);
+  --bg-deep: #131719;
+  --panel: var(--na-color-surface);
+  --panel-2: var(--na-color-surface-raised);
+  --panel-3: #394346;
+  --panel-4: #465052;
+  --white: var(--na-color-text);
+  --text: var(--na-color-text);
+  --muted: var(--na-color-text-muted);
+  --tertiary: #89938F;
+  --yellow: var(--na-color-accent);
+  --yellow-button: var(--na-color-accent);
+  --yellow-hover: var(--na-color-accent-hover);
+  --yellow-pressed: var(--na-color-accent-pressed);
+  --ef-bg: var(--na-color-canvas);
+  --ef-paper: var(--na-color-surface);
+  --ef-white: var(--na-color-surface-raised);
+  --ef-ink: var(--na-color-text);
+  --ef-ink-2: var(--na-color-text-secondary);
+  --ef-muted: var(--na-color-text-muted);
+  --ef-yellow: var(--na-color-accent);
+  --ef-yellow-2: var(--na-color-accent-hover);
+  --ef-line: var(--na-color-border);
+  --ef-line-strong: var(--na-color-border-strong);
+  --na-ink: #171B1D;
+}
