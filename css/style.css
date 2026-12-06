@@ -6374,3 +6374,16 @@ body {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+
+/* Ensure secondary index labels remain legible on the standardized graphite panels. */
+.gg-page .gg-overview span,
+.gg-page .gg-level span,
+.gg-page .gg-node-index,
+.gg-page .gg-node-foot,
+.gg-page .gg-results-head > span,
+.gg-page .gg-search label,
+.ef-profile .ef-profile-label,
+.ef-profile .ef-profile-section-head > div > span {
+  color: var(--na-color-text-muted) !important;
+}
