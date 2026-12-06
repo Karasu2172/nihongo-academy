@@ -6387,3 +6387,17 @@ body {
 .ef-profile .ef-profile-section-head > div > span {
   color: var(--na-color-text-muted) !important;
 }
+
+
+/* Preserve progress-bar semantics while keeping its track in the shared inset material. */
+.ef-home .ef-progress-track {
+  height: 8px !important;
+  background: var(--na-color-surface-inset) !important;
+  border: 1px solid var(--na-color-border) !important;
+  border-radius: var(--na-radius-control);
+  box-shadow: none !important;
+}
+.ef-home .ef-progress-track i {
+  height: 100%;
+  background: var(--na-color-accent) !important;
+}
