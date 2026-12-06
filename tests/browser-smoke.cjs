@@ -135,6 +135,9 @@ async function main() {
   await assertUiSurface(page, '.ef-home .ef-hero', '首頁主面板');
   await page.locator('button[data-act="tab"][data-t="course"]').click();
   await assertUiSurface(page, '.ef-course .ef-course-overview', '課程總覽');
+  await page.locator('button[data-act="kana"]').click();
+  await assertUiSurface(page, '.ef-field-screen .kg', '假名資料庫');
+  await page.locator('button[data-act="back"]').click();
   await page.locator('button[data-act="tab"][data-t="grammar"]').click();
   await assertUiSurface(page, '.gg-page .gg-search', '文法搜尋面板');
   await page.locator('button[data-act="tab"][data-t="review"]').click();
@@ -184,6 +187,7 @@ async function main() {
   await page.locator('button[data-act="skana"]').click();
   await page.locator('button[data-act="szh2"]').click();
   await page.locator('button[data-act="sceneQuiz"]').click();
+  await assertUiSurface(page, '.ef-assessment .card', '實戰測驗題目');
   const scenarioQuestions = await page.evaluate(() => window.DATA.scenarios.find((s) => s.id === 'self-intro').quiz);
   for (const q of scenarioQuestions) {
     await page.locator('button[data-act="pick"][data-k="' + q.a + '"]').click();
@@ -215,6 +219,7 @@ async function main() {
   for (const id of smokeIds) {
     await page.locator('details').evaluateAll((nodes) => nodes.forEach((node) => { node.open = true; }));
     await page.locator('button[data-act="start"][data-id="' + id + '"]').click();
+    if (id === 'b01') await assertUiSurface(page, '.ef-learning .card', '課程教學卡片');
     assert.equal(await page.locator('.steps .step').count(), 5, id + ' 應有五個教學階段');
 
     // Stage 1: scenario input.
@@ -242,12 +247,14 @@ async function main() {
     // Stage 4: test and summary.
     await page.locator('button[data-act="next"]').click();
     await page.locator('button[data-act="startq"]').click();
+    if (id === 'b01') await assertUiSurface(page, '.ef-assessment .card', '課程測驗題目');
     const count = await page.evaluate((lessonId) => window.DATA.lessons[lessonId].quiz.length, id);
     totalQuestions += count;
 
     for (let i = 0; i < count; i++) await answerQuestion(page, id, i);
 
     assert.ok((await page.locator('#app').innerText()).includes('100%'), id + ' 全答對後應顯示 100%');
+    if (id === 'b01') await assertUiSurface(page, '.ef-results .card', '課程測驗結果');
     if (id === 'g23') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N5 課程'), '完成 G23 後應顯示正確級別的完成訊息');
     if (id === 'n4_37') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N4 課程'), '完成 N4-37 後應顯示正確級別的完成訊息');
     if (id === 'n3_24') assert.ok((await page.locator('#app').innerText()).includes('已完成目前所有 N3 課程'), '完成 N3-24 後應顯示正確級別的完成訊息');
